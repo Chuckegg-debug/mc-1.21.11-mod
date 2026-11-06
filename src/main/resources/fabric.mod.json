@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "hytrack_player_count",
+  "version": "${version}",
+  "name": "HyTrack Player Count HUD",
+  "description": "Displays the live Sheep Wars player count from a HyTrack status endpoint.",
+  "authors": [
+    "Chuckegg"
+  ],
+  "environment": "client",
+
+  "entrypoints": {
+    "client": [
+      "com.chuckegg.hytrackhud.HyTrackPlayerCountHudClient"
+    ],
+    "modmenu": [
+      "com.chuckegg.hytrackhud.HyTrackModMenu"
+    ]
+  },
+
+  "mixins": [
+    "hytrack_player_count.mixins.json"
+  ],
+
+
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "fabric-api": ">=0.141.1"
+  },
+
+  "suggests": {
+    "modmenu": ">=17.0.0"
+  }
+}

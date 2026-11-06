@@ -1,0 +1,116 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.14.10'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modCompileOnly "maven.modrinth:mOgUt4GM:Tyk71iSw"
+}
+
+processResources {
+    inputs.property "version", project.version
+
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}
+
+jar {
+    from("LICENSE") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+def lunarModsDir = "C:/Users/Timothy/.lunarclient/profiles/1.21/mods/fabric-1.21.11"
+
+tasks.register('deployToLunar') {
+    group = 'build'
+    description = 'Copies the built mod jar into the Lunar Client mods folder, backing up the previous jar as .old.disabled'
+
+    dependsOn 'remapJar'
+
+    def prodJar = tasks.named('remapJar').flatMap { it.archiveFile }
+
+    inputs.file(prodJar)
+
+    doLast {
+        File dir = file(lunarModsDir)
+        dir.mkdirs()
+
+        String jarName = "${project.archives_base_name}-${project.mod_version}.jar"
+        File target = new File(dir, jarName)
+        File backup = new File(dir, jarName + ".old.disabled")
+
+        try {
+            if (target.exists()) {
+                if (backup.exists()) {
+                    backup.delete()
+                }
+
+                if (!target.renameTo(backup)) {
+                    throw new IOException(
+                            "could not move the installed jar aside - is Lunar Client running?"
+                    )
+                }
+            }
+
+            java.nio.file.Files.copy(
+                    prodJar.get().asFile.toPath(),
+                    target.toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING
+            )
+
+            println "Deployed ${jarName} to ${dir}"
+        } catch (Exception e) {
+            println ""
+            println "=========================================================="
+            println " DEPLOY SKIPPED: ${e.message}"
+            println " The jar was built at build/libs/${jarName}"
+            println " Close Lunar Client, then run:"
+            println "     gradlew deployToLunar"
+            println "=========================================================="
+            println ""
+        }
+    }
+}
+
+tasks.named('build') {
+    finalizedBy 'deployToLunar'
+}

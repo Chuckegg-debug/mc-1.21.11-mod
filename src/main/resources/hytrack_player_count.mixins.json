@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "com.chuckegg.hytrackhud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PlayerListHudMixin",
+    "EntityRendererMixin",
+    "PlayerEntityMixin",
+    "ClientPlayerEntityMixin",
+    "LivingEntityAccessor",
+    "WorldRendererMixin",
+    "GameRendererMixin",
+    "ShaderLoaderMixin",
+    "ShaderLoaderAccessor",
+    "ModelCommandRendererMixin",
+    "OutlineVertexConsumerProviderMixin",
+    "RenderLayerAccessor",
+    "RenderSetupAccessor",
+    "TextureSpecAccessor",
+    "StatusEffectFogModifierMixin",
+    "MixinClientConnection",
+    "MixinFastPlace"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "key.hytrack_player_count.toggle": "Toggle Player Count HUD",
+  "key.hytrack_player_count.murderer_toggle": "Toggle Murderer Finder",
+  "category.hytrack_player_count": "HyTrack Player Count"
+}

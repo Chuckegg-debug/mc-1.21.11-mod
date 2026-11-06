@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+
+# Minecraft development runtime
+run/
+
+# Compiled Java files
+*.class
+
+# JVM crash reports and logs
+hs_err_pid*.log
+replay_pid*.log
+
+# Temporary build/debug files
+build_errors.txt
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files and backups
+133+1
+2137+1
+619+1
+80+1
+83+1
+*.bak
