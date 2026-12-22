@@ -1,0 +1,226 @@
+﻿Compiled from "OutlinePipelineHelper.java"
+public final class com.chuckegg.hytrackhud.OutlinePipelineHelper {
+  private static final net.minecraft.class_2960 SWAP_ID;
+
+  private static final net.minecraft.class_2960 ENTITY_OUTLINE_ID;
+
+  private static final net.minecraft.class_2960 SCREENQUAD_ID;
+
+  private static final net.minecraft.class_2960 THICK_SHADER_ID;
+
+  private static final net.minecraft.class_2960 BLIT_SHADER_ID;
+
+  private static final java.util.Map<java.lang.String, net.minecraft.class_279> PROCESSORS;
+
+  private com.chuckegg.hytrackhud.OutlinePipelineHelper();
+    Code:
+       0: aload_0
+       1: invokespecial #42                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static net.minecraft.class_279 getOrBuild(net.minecraft.class_10151, net.minecraft.class_2960, java.util.Set<net.minecraft.class_2960>);
+    Code:
+       0: iconst_1
+       1: bipush        6
+       3: getstatic     #58                 // Field com/chuckegg/hytrackhud/HyTrackConfig.espThickness:I
+       6: invokestatic  #64                 // Method java/lang/Math.min:(II)I
+       9: invokestatic  #67                 // Method java/lang/Math.max:(II)I
+      12: istore_3
+      13: invokestatic  #71                 // Method com/chuckegg/hytrackhud/HyTrackConfig.getItemFillRgba:()I
+      16: istore        4
+      18: invokestatic  #74                 // Method com/chuckegg/hytrackhud/HyTrackConfig.getItemOutlineRgba:()I
+      21: istore        5
+      23: iload_3
+      24: iload         4
+      26: iload         5
+      28: invokedynamic #86,  0             // InvokeDynamic #0:makeConcatWithConstants:(III)Ljava/lang/String;
+      33: astore        6
+      35: getstatic     #88                 // Field PROCESSORS:Ljava/util/Map;
+      38: aload         6
+      40: invokeinterface #94,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      45: checkcast     #96                 // class net/minecraft/class_279
+      48: astore        7
+      50: aload         7
+      52: ifnull        58
+      55: aload         7
+      57: areturn
+      58: aload_0
+      59: checkcast     #106                // class com/chuckegg/hytrackhud/mixin/ShaderLoaderAccessor
+      62: astore        8
+      64: aload         8
+      66: invokeinterface #110,  1          // InterfaceMethod com/chuckegg/hytrackhud/mixin/ShaderLoaderAccessor.getTextureManager:()Lnet/minecraft/class_1060;
+      71: astore        9
+      73: aload         8
+      75: invokeinterface #114,  1          // InterfaceMethod com/chuckegg/hytrackhud/mixin/ShaderLoaderAccessor.getProjectionMatrix:()Lnet/minecraft/class_11278;
+      80: astore        10
+      82: aload         9
+      84: ifnull        92
+      87: aload         10
+      89: ifnonnull     94
+      92: aconst_null
+      93: areturn
+      94: getstatic     #120                // Field SWAP_ID:Lnet/minecraft/class_2960;
+      97: new           #7                  // class net/minecraft/class_9962$class_9966
+     100: dup
+     101: invokestatic  #126                // Method java/util/Optional.empty:()Ljava/util/Optional;
+     104: invokestatic  #126                // Method java/util/Optional.empty:()Ljava/util/Optional;
+     107: iconst_0
+     108: iconst_0
+     109: invokespecial #129                // Method net/minecraft/class_9962$class_9966."<init>":(Ljava/util/Optional;Ljava/util/Optional;ZI)V
+     112: invokestatic  #133                // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+     115: astore        11
+     117: new           #12                 // class net/minecraft/class_9962$class_9967
+     120: dup
+     121: getstatic     #135                // Field SCREENQUAD_ID:Lnet/minecraft/class_2960;
+     124: getstatic     #137                // Field THICK_SHADER_ID:Lnet/minecraft/class_2960;
+     127: new           #15                 // class net/minecraft/class_9962$class_9968
+     130: dup
+     131: ldc           #139                // String In
+     133: getstatic     #141                // Field ENTITY_OUTLINE_ID:Lnet/minecraft/class_2960;
+     136: iconst_0
+     137: iconst_0
+     138: invokespecial #144                // Method net/minecraft/class_9962$class_9968."<init>":(Ljava/lang/String;Lnet/minecraft/class_2960;ZZ)V
+     141: invokestatic  #149                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+     144: getstatic     #120                // Field SWAP_ID:Lnet/minecraft/class_2960;
+     147: ldc           #151                // String OutlineConfig
+     149: new           #18                 // class net/minecraft/class_11287$class_11288
+     152: dup
+     153: iload_3
+     154: i2f
+     155: invokespecial #154                // Method net/minecraft/class_11287$class_11288."<init>":(F)V
+     158: new           #23                 // class net/minecraft/class_11287$class_11295
+     161: dup
+     162: iload         4
+     164: invokestatic  #158                // Method toVector:(I)Lorg/joml/Vector4f;
+     167: invokespecial #161                // Method net/minecraft/class_11287$class_11295."<init>":(Lorg/joml/Vector4fc;)V
+     170: new           #23                 // class net/minecraft/class_11287$class_11295
+     173: dup
+     174: iload         5
+     176: invokestatic  #158                // Method toVector:(I)Lorg/joml/Vector4f;
+     179: invokespecial #161                // Method net/minecraft/class_11287$class_11295."<init>":(Lorg/joml/Vector4fc;)V
+     182: invokestatic  #164                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     185: invokestatic  #133                // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+     188: invokespecial #167                // Method net/minecraft/class_9962$class_9967."<init>":(Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;Ljava/util/List;Lnet/minecraft/class_2960;Ljava/util/Map;)V
+     191: astore        12
+     193: new           #12                 // class net/minecraft/class_9962$class_9967
+     196: dup
+     197: getstatic     #135                // Field SCREENQUAD_ID:Lnet/minecraft/class_2960;
+     200: getstatic     #169                // Field BLIT_SHADER_ID:Lnet/minecraft/class_2960;
+     203: new           #15                 // class net/minecraft/class_9962$class_9968
+     206: dup
+     207: ldc           #139                // String In
+     209: getstatic     #120                // Field SWAP_ID:Lnet/minecraft/class_2960;
+     212: iconst_0
+     213: iconst_0
+     214: invokespecial #144                // Method net/minecraft/class_9962$class_9968."<init>":(Ljava/lang/String;Lnet/minecraft/class_2960;ZZ)V
+     217: invokestatic  #149                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+     220: getstatic     #141                // Field ENTITY_OUTLINE_ID:Lnet/minecraft/class_2960;
+     223: ldc           #171                // String BlitConfig
+     225: new           #23                 // class net/minecraft/class_11287$class_11295
+     228: dup
+     229: new           #173                // class org/joml/Vector4f
+     232: dup
+     233: fconst_1
+     234: fconst_1
+     235: fconst_1
+     236: fconst_1
+     237: invokespecial #176                // Method org/joml/Vector4f."<init>":(FFFF)V
+     240: invokespecial #161                // Method net/minecraft/class_11287$class_11295."<init>":(Lorg/joml/Vector4fc;)V
+     243: invokestatic  #149                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;)Ljava/util/List;
+     246: invokestatic  #133                // InterfaceMethod java/util/Map.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/Map;
+     249: invokespecial #167                // Method net/minecraft/class_9962$class_9967."<init>":(Lnet/minecraft/class_2960;Lnet/minecraft/class_2960;Ljava/util/List;Lnet/minecraft/class_2960;Ljava/util/Map;)V
+     252: astore        13
+     254: new           #9                  // class net/minecraft/class_9962
+     257: dup
+     258: aload         11
+     260: aload         12
+     262: aload         13
+     264: invokestatic  #179                // InterfaceMethod java/util/List.of:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;
+     267: invokespecial #182                // Method net/minecraft/class_9962."<init>":(Ljava/util/Map;Ljava/util/List;)V
+     270: astore        14
+     272: aload         14
+     274: aload         9
+     276: aload_2
+     277: aload_1
+     278: aload         10
+     280: invokestatic  #186                // Method net/minecraft/class_279.method_1256:(Lnet/minecraft/class_9962;Lnet/minecraft/class_1060;Ljava/util/Set;Lnet/minecraft/class_2960;Lnet/minecraft/class_11278;)Lnet/minecraft/class_279;
+     283: astore        15
+     285: getstatic     #88                 // Field PROCESSORS:Ljava/util/Map;
+     288: aload         6
+     290: aload         15
+     292: invokeinterface #190,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     297: pop
+     298: aload         15
+     300: areturn
+     301: astore        15
+     303: aconst_null
+     304: areturn
+    Exception table:
+       from    to  target type
+         272   300   301   Class java/lang/Exception
+
+  private static org.joml.Vector4f toVector(int);
+    Code:
+       0: new           #173                // class org/joml/Vector4f
+       3: dup
+       4: iload_0
+       5: bipush        24
+       7: iushr
+       8: sipush        255
+      11: iand
+      12: i2f
+      13: ldc           #218                // float 255.0f
+      15: fdiv
+      16: iload_0
+      17: bipush        16
+      19: iushr
+      20: sipush        255
+      23: iand
+      24: i2f
+      25: ldc           #218                // float 255.0f
+      27: fdiv
+      28: iload_0
+      29: bipush        8
+      31: iushr
+      32: sipush        255
+      35: iand
+      36: i2f
+      37: ldc           #218                // float 255.0f
+      39: fdiv
+      40: iload_0
+      41: sipush        255
+      44: iand
+      45: i2f
+      46: ldc           #218                // float 255.0f
+      48: fdiv
+      49: invokespecial #176                // Method org/joml/Vector4f."<init>":(FFFF)V
+      52: areturn
+
+  static {};
+    Code:
+       0: ldc           #221                // String hytrack_player_count
+       2: ldc           #223                // String swap
+       4: invokestatic  #227                // Method net/minecraft/class_2960.method_60655:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/class_2960;
+       7: putstatic     #120                // Field SWAP_ID:Lnet/minecraft/class_2960;
+      10: ldc           #229                // String minecraft
+      12: ldc           #231                // String entity_outline
+      14: invokestatic  #227                // Method net/minecraft/class_2960.method_60655:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/class_2960;
+      17: putstatic     #141                // Field ENTITY_OUTLINE_ID:Lnet/minecraft/class_2960;
+      20: ldc           #229                // String minecraft
+      22: ldc           #233                // String core/screenquad
+      24: invokestatic  #227                // Method net/minecraft/class_2960.method_60655:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/class_2960;
+      27: putstatic     #135                // Field SCREENQUAD_ID:Lnet/minecraft/class_2960;
+      30: ldc           #221                // String hytrack_player_count
+      32: ldc           #235                // String post/entity_outline_thick
+      34: invokestatic  #227                // Method net/minecraft/class_2960.method_60655:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/class_2960;
+      37: putstatic     #137                // Field THICK_SHADER_ID:Lnet/minecraft/class_2960;
+      40: ldc           #229                // String minecraft
+      42: ldc           #237                // String post/blit
+      44: invokestatic  #227                // Method net/minecraft/class_2960.method_60655:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/class_2960;
+      47: putstatic     #169                // Field BLIT_SHADER_ID:Lnet/minecraft/class_2960;
+      50: new           #239                // class java/util/HashMap
+      53: dup
+      54: invokespecial #240                // Method java/util/HashMap."<init>":()V
+      57: putstatic     #88                 // Field PROCESSORS:Ljava/util/Map;
+      60: return
+}

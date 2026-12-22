@@ -1,0 +1,23 @@
+﻿Compiled from "MixinClientCommonNetworkHandler.java"
+public class com.chuckegg.hytrackhud.mixin.MixinClientCommonNetworkHandler {
+  public com.chuckegg.hytrackhud.mixin.MixinClientCommonNetworkHandler();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$onSendPacket(net.minecraft.class_2596<?>, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: getstatic     #33                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+       3: ifeq          23
+       6: getstatic     #37                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkMode:I
+       9: istore_3
+      10: iload_3
+      11: ifeq          19
+      14: iload_3
+      15: iconst_2
+      16: if_icmpne     23
+      19: aload_2
+      20: invokevirtual #42                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.cancel:()V
+      23: return
+}

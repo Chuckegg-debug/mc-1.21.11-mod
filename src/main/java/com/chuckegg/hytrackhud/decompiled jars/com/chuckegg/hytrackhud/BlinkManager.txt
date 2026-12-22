@@ -1,0 +1,106 @@
+﻿Compiled from "BlinkManager.java"
+public final class com.chuckegg.hytrackhud.BlinkManager {
+  public static final java.util.concurrent.ConcurrentLinkedQueue<com.chuckegg.hytrackhud.BlinkManager$PacketSnapshot> packetQueue;
+
+  private static net.minecraft.class_2535 connection;
+
+  public com.chuckegg.hytrackhud.BlinkManager();
+    Code:
+       0: aload_0
+       1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void setConnection(net.minecraft.class_2535);
+    Code:
+       0: aload_0
+       1: putstatic     #27                 // Field connection:Lnet/minecraft/class_2535;
+       4: return
+
+  public static void queue(net.minecraft.class_2596<?>, com.chuckegg.hytrackhud.BlinkManager$TransferOrigin);
+    Code:
+       0: getstatic     #34                 // Field packetQueue:Ljava/util/concurrent/ConcurrentLinkedQueue;
+       3: new           #7                  // class com/chuckegg/hytrackhud/BlinkManager$PacketSnapshot
+       6: dup
+       7: aload_0
+       8: aload_1
+       9: invokestatic  #40                 // Method java/lang/System.currentTimeMillis:()J
+      12: invokespecial #43                 // Method com/chuckegg/hytrackhud/BlinkManager$PacketSnapshot."<init>":(Lnet/minecraft/class_2596;Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;J)V
+      15: invokevirtual #49                 // Method java/util/concurrent/ConcurrentLinkedQueue.add:(Ljava/lang/Object;)Z
+      18: pop
+      19: return
+
+  public static void flush();
+    Code:
+       0: getstatic     #27                 // Field connection:Lnet/minecraft/class_2535;
+       3: ifnonnull     13
+       6: getstatic     #34                 // Field packetQueue:Ljava/util/concurrent/ConcurrentLinkedQueue;
+       9: invokevirtual #58                 // Method java/util/concurrent/ConcurrentLinkedQueue.clear:()V
+      12: return
+      13: getstatic     #27                 // Field connection:Lnet/minecraft/class_2535;
+      16: invokevirtual #64                 // Method net/minecraft/class_2535.method_10744:()Lnet/minecraft/class_2547;
+      19: instanceof    #66                 // class net/minecraft/class_2602
+      22: ifne          32
+      25: getstatic     #34                 // Field packetQueue:Ljava/util/concurrent/ConcurrentLinkedQueue;
+      28: invokevirtual #58                 // Method java/util/concurrent/ConcurrentLinkedQueue.clear:()V
+      31: return
+      32: getstatic     #34                 // Field packetQueue:Ljava/util/concurrent/ConcurrentLinkedQueue;
+      35: invokevirtual #70                 // Method java/util/concurrent/ConcurrentLinkedQueue.poll:()Ljava/lang/Object;
+      38: checkcast     #7                  // class com/chuckegg/hytrackhud/BlinkManager$PacketSnapshot
+      41: dup
+      42: astore_0
+      43: ifnull        102
+      46: aload_0
+      47: invokevirtual #73                 // Method com/chuckegg/hytrackhud/BlinkManager$PacketSnapshot.origin:()Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      50: getstatic     #76                 // Field com/chuckegg/hytrackhud/BlinkManager$TransferOrigin.OUTGOING:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      53: if_acmpne     69
+      56: getstatic     #27                 // Field connection:Lnet/minecraft/class_2535;
+      59: aload_0
+      60: invokevirtual #79                 // Method com/chuckegg/hytrackhud/BlinkManager$PacketSnapshot.packet:()Lnet/minecraft/class_2596;
+      63: invokevirtual #83                 // Method net/minecraft/class_2535.method_10743:(Lnet/minecraft/class_2596;)V
+      66: goto          95
+      69: getstatic     #27                 // Field connection:Lnet/minecraft/class_2535;
+      72: invokevirtual #64                 // Method net/minecraft/class_2535.method_10744:()Lnet/minecraft/class_2547;
+      75: astore_1
+      76: aload_1
+      77: ifnull        95
+      80: aload_0
+      81: invokevirtual #79                 // Method com/chuckegg/hytrackhud/BlinkManager$PacketSnapshot.packet:()Lnet/minecraft/class_2596;
+      84: checkcast     #85                 // class net/minecraft/class_2596
+      87: astore_2
+      88: aload_2
+      89: aload_1
+      90: invokeinterface #89,  2           // InterfaceMethod net/minecraft/class_2596.method_65081:(Lnet/minecraft/class_2547;)V
+      95: goto          32
+      98: astore_1
+      99: goto          32
+     102: return
+    Exception table:
+       from    to  target type
+          46    95    98   Class java/lang/Exception
+
+  public static void clear();
+    Code:
+       0: getstatic     #34                 // Field packetQueue:Ljava/util/concurrent/ConcurrentLinkedQueue;
+       3: invokevirtual #58                 // Method java/util/concurrent/ConcurrentLinkedQueue.clear:()V
+       6: return
+
+  public static boolean isLagging();
+    Code:
+       0: getstatic     #34                 // Field packetQueue:Ljava/util/concurrent/ConcurrentLinkedQueue;
+       3: invokevirtual #100                // Method java/util/concurrent/ConcurrentLinkedQueue.isEmpty:()Z
+       6: ifne          13
+       9: iconst_1
+      10: goto          14
+      13: iconst_0
+      14: ireturn
+
+  static {};
+    Code:
+       0: new           #45                 // class java/util/concurrent/ConcurrentLinkedQueue
+       3: dup
+       4: invokespecial #102                // Method java/util/concurrent/ConcurrentLinkedQueue."<init>":()V
+       7: putstatic     #34                 // Field packetQueue:Ljava/util/concurrent/ConcurrentLinkedQueue;
+      10: aconst_null
+      11: putstatic     #27                 // Field connection:Lnet/minecraft/class_2535;
+      14: return
+}

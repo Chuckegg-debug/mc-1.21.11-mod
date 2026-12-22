@@ -1,0 +1,60 @@
+﻿Compiled from "BlinkManager.java"
+public final class com.chuckegg.hytrackhud.BlinkManager$PacketSnapshot extends java.lang.Record {
+  private final net.minecraft.class_2596<?> packet;
+
+  private final com.chuckegg.hytrackhud.BlinkManager$TransferOrigin origin;
+
+  private final long timestamp;
+
+  public com.chuckegg.hytrackhud.BlinkManager$PacketSnapshot(net.minecraft.class_2596<?>, com.chuckegg.hytrackhud.BlinkManager$TransferOrigin, long);
+    Code:
+       0: aload_0
+       1: invokespecial #29                 // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #31                 // Field packet:Lnet/minecraft/class_2596;
+       9: aload_0
+      10: aload_2
+      11: putfield      #33                 // Field origin:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      14: aload_0
+      15: lload_3
+      16: putfield      #35                 // Field timestamp:J
+      19: return
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #54,  0             // InvokeDynamic #0:toString:(Lcom/chuckegg/hytrackhud/BlinkManager$PacketSnapshot;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #59,  0             // InvokeDynamic #0:hashCode:(Lcom/chuckegg/hytrackhud/BlinkManager$PacketSnapshot;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #65,  0             // InvokeDynamic #0:equals:(Lcom/chuckegg/hytrackhud/BlinkManager$PacketSnapshot;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public net.minecraft.class_2596<?> packet();
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field packet:Lnet/minecraft/class_2596;
+       4: areturn
+
+  public com.chuckegg.hytrackhud.BlinkManager$TransferOrigin origin();
+    Code:
+       0: aload_0
+       1: getfield      #33                 // Field origin:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+       4: areturn
+
+  public long timestamp();
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field timestamp:J
+       4: lreturn
+}

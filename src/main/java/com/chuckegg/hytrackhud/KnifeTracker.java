@@ -7,6 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.Camera;
@@ -555,7 +556,8 @@ private static void hytrack$ringBells(
 }
 
 public static void render(
-        DrawContext context
+        DrawContext context,
+        float tickDelta
 ) {
 
     MinecraftClient client =
@@ -617,9 +619,7 @@ public static void render(
                     | HyTrackConfig
                     .getOutlineMurderer();
 
-    float tickDelta =
-            client.getRenderTickCounter()
-                    .getTickProgress(false);
+    // Removed manual tickDelta calculation as it is now passed as an argument
 
 
 
@@ -973,6 +973,10 @@ private static void hytrack$fillQuad(
                 color
         );
     }
+}
+
+public static void renderWorld(WorldRenderContext context) {
+    return;
 }
 
 }

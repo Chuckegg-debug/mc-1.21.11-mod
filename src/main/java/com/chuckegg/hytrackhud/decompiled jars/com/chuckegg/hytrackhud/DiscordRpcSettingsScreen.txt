@@ -1,0 +1,157 @@
+﻿Compiled from "DiscordRpcSettingsScreen.java"
+public class com.chuckegg.hytrackhud.DiscordRpcSettingsScreen extends net.minecraft.class_437 {
+  private final net.minecraft.class_437 parent;
+
+  private net.minecraft.class_4185 toggleButton;
+
+  public com.chuckegg.hytrackhud.DiscordRpcSettingsScreen(net.minecraft.class_437);
+    Code:
+       0: aload_0
+       1: ldc           #26                 // String Discord RPC Settings
+       3: invokestatic  #32                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+       6: invokespecial #35                 // Method net/minecraft/class_437."<init>":(Lnet/minecraft/class_2561;)V
+       9: aload_0
+      10: aload_1
+      11: putfield      #37                 // Field parent:Lnet/minecraft/class_437;
+      14: return
+
+  protected void method_25426();
+    Code:
+       0: aload_0
+       1: invokespecial #43                 // Method net/minecraft/class_437.method_25426:()V
+       4: aload_0
+       5: getfield      #47                 // Field field_22789:I
+       8: iconst_2
+       9: idiv
+      10: istore_1
+      11: sipush        300
+      14: istore_2
+      15: iload_1
+      16: iload_2
+      17: iconst_2
+      18: idiv
+      19: isub
+      20: istore_3
+      21: bipush        40
+      23: istore        4
+      25: aload_0
+      26: aload_0
+      27: invokevirtual #51                 // Method toggleText:()Lnet/minecraft/class_2561;
+      30: aload_0
+      31: invokedynamic #68,  0             // InvokeDynamic #0:onPress:(Lcom/chuckegg/hytrackhud/DiscordRpcSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+      36: invokestatic  #72                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      39: iload_3
+      40: iload         4
+      42: iload_2
+      43: bipush        20
+      45: invokevirtual #76                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+      48: invokevirtual #80                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+      51: putfield      #82                 // Field toggleButton:Lnet/minecraft/class_4185;
+      54: aload_0
+      55: aload_0
+      56: getfield      #82                 // Field toggleButton:Lnet/minecraft/class_4185;
+      59: invokevirtual #86                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+      62: pop
+      63: iinc          4, 40
+      66: aload_0
+      67: ldc           #88                 // String Done
+      69: invokestatic  #32                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      72: aload_0
+      73: invokedynamic #93,  0             // InvokeDynamic #1:onPress:(Lcom/chuckegg/hytrackhud/DiscordRpcSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+      78: invokestatic  #72                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      81: iload_1
+      82: bipush        50
+      84: isub
+      85: iload         4
+      87: bipush        100
+      89: bipush        20
+      91: invokevirtual #76                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+      94: invokevirtual #80                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+      97: invokevirtual #86                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     100: pop
+     101: return
+
+  private net.minecraft.class_2561 toggleText();
+    Code:
+       0: getstatic     #103                // Field com/chuckegg/hytrackhud/HyTrackConfig.discordRpcEnabled:Z
+       3: ifeq          11
+       6: ldc           #105                // String ON
+       8: goto          13
+      11: ldc           #107                // String OFF
+      13: invokedynamic #121,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #32                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private void goBack();
+    Code:
+       0: invokestatic  #125                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+       3: aload_0
+       4: getfield      #129                // Field field_22787:Lnet/minecraft/class_310;
+       7: ifnull        21
+      10: aload_0
+      11: getfield      #129                // Field field_22787:Lnet/minecraft/class_310;
+      14: aload_0
+      15: getfield      #37                 // Field parent:Lnet/minecraft/class_437;
+      18: invokevirtual #134                // Method net/minecraft/class_310.method_1507:(Lnet/minecraft/class_437;)V
+      21: return
+
+  public void method_25419();
+    Code:
+       0: aload_0
+       1: invokevirtual #137                // Method goBack:()V
+       4: return
+
+  public void method_25394(net.minecraft.class_332, int, int, float);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #147                // Field field_22793:Lnet/minecraft/class_327;
+       5: aload_0
+       6: getfield      #151                // Field field_22785:Lnet/minecraft/class_2561;
+       9: aload_0
+      10: getfield      #47                 // Field field_22789:I
+      13: iconst_2
+      14: idiv
+      15: bipush        15
+      17: iconst_m1
+      18: invokevirtual #157                // Method net/minecraft/class_332.method_27534:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      21: aload_0
+      22: aload_1
+      23: iload_2
+      24: iload_3
+      25: fload         4
+      27: invokespecial #159                // Method net/minecraft/class_437.method_25394:(Lnet/minecraft/class_332;IIF)V
+      30: return
+
+  public boolean method_25421();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private void lambda$init$1(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: invokevirtual #137                // Method goBack:()V
+       4: return
+
+  private void lambda$init$0(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #103                // Field com/chuckegg/hytrackhud/HyTrackConfig.discordRpcEnabled:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #103                // Field com/chuckegg/hytrackhud/HyTrackConfig.discordRpcEnabled:Z
+      14: invokestatic  #125                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: getstatic     #103                // Field com/chuckegg/hytrackhud/HyTrackConfig.discordRpcEnabled:Z
+      20: ifeq          29
+      23: invokestatic  #169                // Method com/chuckegg/hytrackhud/DiscordRPC.connect:()V
+      26: goto          32
+      29: invokestatic  #172                // Method com/chuckegg/hytrackhud/DiscordRPC.disconnect:()V
+      32: aload_0
+      33: getfield      #82                 // Field toggleButton:Lnet/minecraft/class_4185;
+      36: aload_0
+      37: invokevirtual #51                 // Method toggleText:()Lnet/minecraft/class_2561;
+      40: invokevirtual #175                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      43: return
+}

@@ -1,0 +1,44 @@
+﻿Compiled from "ShaderLoaderMixin.java"
+public class com.chuckegg.hytrackhud.mixin.ShaderLoaderMixin {
+  public com.chuckegg.hytrackhud.mixin.ShaderLoaderMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$useCustomOutlineChain(net.minecraft.class_2960, java.util.Set<net.minecraft.class_2960>, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.class_279>);
+    Code:
+       0: ldc           #35                 // String minecraft
+       2: aload_1
+       3: invokevirtual #41                 // Method net/minecraft/class_2960.method_12836:()Ljava/lang/String;
+       6: invokevirtual #47                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       9: ifne          13
+      12: return
+      13: ldc           #49                 // String entity_outline
+      15: aload_1
+      16: invokevirtual #52                 // Method net/minecraft/class_2960.method_12832:()Ljava/lang/String;
+      19: invokevirtual #47                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      22: ifne          26
+      25: return
+      26: iconst_1
+      27: bipush        6
+      29: getstatic     #58                 // Field com/chuckegg/hytrackhud/HyTrackConfig.espThickness:I
+      32: invokestatic  #64                 // Method java/lang/Math.min:(II)I
+      35: invokestatic  #67                 // Method java/lang/Math.max:(II)I
+      38: istore        4
+      40: aload_0
+      41: checkcast     #69                 // class net/minecraft/class_10151
+      44: ldc           #71                 // String hytrack_player_count
+      46: iload         4
+      48: invokedynamic #83,  0             // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+      53: invokestatic  #87                 // Method net/minecraft/class_2960.method_60655:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/class_2960;
+      56: aload_2
+      57: invokestatic  #93                 // Method com/chuckegg/hytrackhud/OutlinePipelineHelper.getOrBuild:(Lnet/minecraft/class_10151;Lnet/minecraft/class_2960;Ljava/util/Set;)Lnet/minecraft/class_279;
+      60: astore        5
+      62: aload         5
+      64: ifnull        73
+      67: aload_3
+      68: aload         5
+      70: invokevirtual #99                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      73: return
+}

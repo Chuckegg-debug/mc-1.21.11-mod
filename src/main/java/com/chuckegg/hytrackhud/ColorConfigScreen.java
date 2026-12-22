@@ -19,6 +19,7 @@ private TextFieldWidget itemOutlineField;
 private TextFieldWidget passiveMobField;
 private TextFieldWidget bowBoxField;
 private TextFieldWidget powerupBoxField;
+private TextFieldWidget powerupTracerField;
 
 public ColorConfigScreen(Screen parent) {
     super(
@@ -53,57 +54,64 @@ protected void init() {
     murdererField =
             colorField(
                     left,
-                    95,
+                    88,
                     HyTrackConfig.murdererOutlineColor
             );
 
     bowField =
             colorField(
                     left,
-                    145,
+                    131,
                     HyTrackConfig.bowOutlineColor
             );
 
     bothField =
             colorField(
                     left,
-                    195,
+                    174,
                     HyTrackConfig.bothOutlineColor
             );
 
     itemFillField =
             colorField(
                     left,
-                    245,
+                    217,
                     HyTrackConfig.itemFillColor
             );
 
     itemOutlineField =
             colorField(
                     left,
-                    295,
+                    260,
                     HyTrackConfig.itemOutlineColor
             );
 
     passiveMobField =
             colorField(
                     left,
-                    345,
+                    303,
                     HyTrackConfig.passiveMobOutlineColor
             );
 
     bowBoxField =
             colorField(
                     left,
-                    395,
+                    346,
                     HyTrackConfig.bowBoxOutlineColor
             );
 
     powerupBoxField =
             colorField(
                     left,
-                    445,
+                    389,
                     HyTrackConfig.powerupBoxOutlineColor
+            );
+
+    powerupTracerField =
+            colorField(
+                    left,
+                    432,
+                    HyTrackConfig.powerupTracerColor
             );
 
     // Reset
@@ -114,7 +122,7 @@ protected void init() {
                             resetFields()
             ).dimensions(
                     centerX - 155,
-                    430,
+                    470,
                     100,
                     20
             ).build()
@@ -128,7 +136,7 @@ protected void init() {
                             saveAndClose()
             ).dimensions(
                     centerX + 55,
-                    430,
+                    470,
                     100,
                     20
             ).build()
@@ -199,6 +207,10 @@ private void resetFields() {
     powerupBoxField.setText(
             HyTrackConfig.powerupBoxOutlineColor
     );
+
+    powerupTracerField.setText(
+            HyTrackConfig.powerupTracerColor
+    );
 }
 
 private void saveAndClose() {
@@ -255,6 +267,12 @@ private void saveAndClose() {
             applyRgb(
                     powerupBoxField,
                     HyTrackConfig.DEFAULT_POWERUP_BOX_OUTLINE
+            );
+
+    HyTrackConfig.powerupTracerColor =
+            applyRgb(
+                    powerupTracerField,
+                    HyTrackConfig.DEFAULT_POWERUP_TRACER_COLOR
             );
 
     HyTrackConfig.save();
@@ -344,7 +362,7 @@ public void render(
                     "Murderer outline (#RRGGBB)"
             ),
             centerX - 150,
-            82,
+            75,
             0xFFAAAAAA
     );
 
@@ -354,7 +372,7 @@ public void render(
                     "Bow outline (#RRGGBB)"
             ),
             centerX - 150,
-            132,
+            118,
             0xFFAAAAAA
     );
 
@@ -364,7 +382,7 @@ public void render(
                     "Murderer + bow outline (#RRGGBB)"
             ),
             centerX - 150,
-            182,
+            161,
             0xFFAAAAAA
     );
 
@@ -374,7 +392,7 @@ public void render(
                     "Item ESP fill (#RRGGBBAA)"
             ),
             centerX - 150,
-            232,
+            204,
             0xFFAAAAAA
     );
 
@@ -384,7 +402,7 @@ public void render(
                     "Item ESP outline (#RRGGBBAA)"
             ),
             centerX - 150,
-            282,
+            247,
             0xFFAAAAAA
     );
 
@@ -394,7 +412,7 @@ public void render(
                     "Passive mob outline (#RRGGBB)"
             ),
             centerX - 150,
-            332,
+            290,
             0xFFAAAAAA
     );
 
@@ -404,7 +422,7 @@ public void render(
                     "Bow box outline (#RRGGBB)"
             ),
             centerX - 150,
-            382,
+            333,
             0xFFAAAAAA
     );
 
@@ -414,7 +432,17 @@ public void render(
                     "Powerup box outline (#RRGGBB)"
             ),
             centerX - 150,
-            432,
+            376,
+            0xFFAAAAAA
+    );
+
+    context.drawTextWithShadow(
+            this.textRenderer,
+            Text.literal(
+                    "Powerup tracer (#RRGGBB)"
+            ),
+            centerX - 150,
+            419,
             0xFFAAAAAA
     );
 
@@ -424,7 +452,7 @@ public void render(
                     "Item fill default R243 G255 B25 A127, outline R255 G25 B255 A255"
             ),
             centerX - 150,
-            520,
+            500,
             0xFFAAAAAA
     );
 

@@ -1,0 +1,256 @@
+﻿Compiled from "ModelCommandRendererMixin.java"
+public class com.chuckegg.hytrackhud.mixin.ModelCommandRendererMixin {
+  public com.chuckegg.hytrackhud.mixin.ModelCommandRendererMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #37                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$logOutlineCommand(net.minecraft.class_11661$class_11670<?>, net.minecraft.class_1921, net.minecraft.class_4588, net.minecraft.class_4618, net.minecraft.class_4597$class_4598, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokestatic  #58                 // Method hytrack$chams:(Lnet/minecraft/class_11661$class_11670;Lnet/minecraft/class_1921;)V
+       5: aload_1
+       6: invokevirtual #62                 // Method net/minecraft/class_11661$class_11670.comp_4511:()I
+       9: istore        7
+      11: iload         7
+      13: ifne          17
+      16: return
+      17: aload_1
+      18: invokevirtual #66                 // Method net/minecraft/class_11661$class_11670.comp_4504:()Lnet/minecraft/class_4587$class_4665;
+      21: astore        8
+      23: aload         8
+      25: invokevirtual #70                 // Method net/minecraft/class_4587$class_4665.method_23761:()Lorg/joml/Matrix4f;
+      28: invokevirtual #76                 // Method org/joml/Matrix4f.m30:()F
+      31: fstore        9
+      33: aload         8
+      35: invokevirtual #70                 // Method net/minecraft/class_4587$class_4665.method_23761:()Lorg/joml/Matrix4f;
+      38: invokevirtual #79                 // Method org/joml/Matrix4f.m31:()F
+      41: fstore        10
+      43: aload         8
+      45: invokevirtual #70                 // Method net/minecraft/class_4587$class_4665.method_23761:()Lorg/joml/Matrix4f;
+      48: invokevirtual #82                 // Method org/joml/Matrix4f.m32:()F
+      51: fstore        11
+      53: fload         9
+      55: fload         9
+      57: fmul
+      58: fload         10
+      60: fload         10
+      62: fmul
+      63: fadd
+      64: fload         11
+      66: fload         11
+      68: fmul
+      69: fadd
+      70: f2d
+      71: invokestatic  #88                 // Method java/lang/Math.sqrt:(D)D
+      74: dstore        12
+      76: ldc           #90                 // String outline_cmd
+      78: ldc           #92                 // String %.1f
+      80: iconst_1
+      81: anewarray     #4                  // class java/lang/Object
+      84: dup
+      85: iconst_0
+      86: dload         12
+      88: invokestatic  #98                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      91: aastore
+      92: invokestatic  #104                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      95: iload         7
+      97: invokestatic  #110                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+     100: invokedynamic #122,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     105: invokestatic  #128                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     108: return
+
+  private static <S> void hytrack$chams(net.minecraft.class_11661$class_11670<S>, net.minecraft.class_1921);
+    Code:
+       0: getstatic     #152                // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+       3: ifeq          12
+       6: getstatic     #155                // Field com/chuckegg/hytrackhud/HyTrackConfig.chamsEnabled:Z
+       9: ifne          13
+      12: return
+      13: aload_0
+      14: invokevirtual #62                 // Method net/minecraft/class_11661$class_11670.comp_4511:()I
+      17: ifne          21
+      20: return
+      21: aload_0
+      22: invokevirtual #159                // Method net/minecraft/class_11661$class_11670.comp_4506:()Ljava/lang/Object;
+      25: astore_3
+      26: aload_3
+      27: instanceof    #161                // class net/minecraft/class_10055
+      30: ifeq          41
+      33: aload_3
+      34: checkcast     #161                // class net/minecraft/class_10055
+      37: astore_2
+      38: goto          42
+      41: return
+      42: invokestatic  #167                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      45: astore_3
+      46: aload_3
+      47: getfield      #171                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      50: ifnull        68
+      53: aload_2
+      54: getfield      #174                // Field net/minecraft/class_10055.field_53528:I
+      57: aload_3
+      58: getfield      #171                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      61: invokevirtual #179                // Method net/minecraft/class_746.method_5628:()I
+      64: if_icmpne     68
+      67: return
+      68: aload_1
+      69: ifnonnull     73
+      72: return
+      73: aload_1
+      74: invokevirtual #185                // Method net/minecraft/class_1921.method_24295:()Z
+      77: ifeq          101
+      80: ldc           #187                // String chams_err
+      82: aload_1
+      83: invokevirtual #191                // Method net/minecraft/class_1921.toString:()Ljava/lang/String;
+      86: getstatic     #197                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      89: invokevirtual #201                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+      92: invokedynamic #206,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      97: invokestatic  #128                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     100: return
+     101: aload_1
+     102: invokestatic  #210                // Method hytrack$layerTransform:(Lnet/minecraft/class_1921;)Lnet/minecraft/class_12250;
+     105: astore        4
+     107: aload_1
+     108: invokevirtual #191                // Method net/minecraft/class_1921.toString:()Ljava/lang/String;
+     111: getstatic     #197                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+     114: invokevirtual #201                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+     117: astore        5
+     119: aload         5
+     121: ldc           #212                // String glint
+     123: invokevirtual #216                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     126: ifeq          135
+     129: aload         4
+     131: ifnonnull     135
+     134: return
+     135: aload_1
+     136: aload_2
+     137: getfield      #222                // Field net/minecraft/class_10055.field_53520:Lnet/minecraft/class_8685;
+     140: invokevirtual #228                // Method net/minecraft/class_8685.comp_1626:()Lnet/minecraft/class_12079$class_12081;
+     143: invokeinterface #232,  1          // InterfaceMethod net/minecraft/class_12079$class_12081.comp_3627:()Lnet/minecraft/class_2960;
+     148: invokestatic  #236                // Method hytrack$layerTexture:(Lnet/minecraft/class_1921;Lnet/minecraft/class_2960;)Lnet/minecraft/class_2960;
+     151: astore        6
+     153: ldc           #238                // String chams_tex
+     155: aload         5
+     157: aload         6
+     159: invokestatic  #241                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     162: aload_0
+     163: invokevirtual #62                 // Method net/minecraft/class_11661$class_11670.comp_4511:()I
+     166: invokestatic  #110                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+     169: aload_0
+     170: invokevirtual #244                // Method net/minecraft/class_11661$class_11670.comp_4509:()I
+     173: invokestatic  #110                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+     176: invokedynamic #249,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     181: invokestatic  #128                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     184: aload_0
+     185: invokevirtual #66                 // Method net/minecraft/class_11661$class_11670.comp_4504:()Lnet/minecraft/class_4587$class_4665;
+     188: aload_0
+     189: invokevirtual #253                // Method net/minecraft/class_11661$class_11670.comp_4505:()Lnet/minecraft/class_3879;
+     192: aload_0
+     193: invokevirtual #159                // Method net/minecraft/class_11661$class_11670.comp_4506:()Ljava/lang/Object;
+     196: aload_1
+     197: aload_2
+     198: getfield      #222                // Field net/minecraft/class_10055.field_53520:Lnet/minecraft/class_8685;
+     201: invokevirtual #228                // Method net/minecraft/class_8685.comp_1626:()Lnet/minecraft/class_12079$class_12081;
+     204: invokeinterface #232,  1          // InterfaceMethod net/minecraft/class_12079$class_12081.comp_3627:()Lnet/minecraft/class_2960;
+     209: aload_0
+     210: invokevirtual #256                // Method net/minecraft/class_11661$class_11670.comp_4507:()I
+     213: aload_0
+     214: invokevirtual #259                // Method net/minecraft/class_11661$class_11670.comp_4508:()I
+     217: aload_0
+     218: invokevirtual #244                // Method net/minecraft/class_11661$class_11670.comp_4509:()I
+     221: aload_0
+     222: invokevirtual #263                // Method net/minecraft/class_11661$class_11670.comp_4510:()Lnet/minecraft/class_1058;
+     225: invokestatic  #269                // Method com/chuckegg/hytrackhud/Chams.capture:(Lnet/minecraft/class_4587$class_4665;Lnet/minecraft/class_3879;Ljava/lang/Object;Lnet/minecraft/class_1921;Lnet/minecraft/class_2960;IIILnet/minecraft/class_1058;)V
+     228: return
+
+  private static net.minecraft.class_12250 hytrack$layerTransform(net.minecraft.class_1921);
+    Code:
+       0: aload_0
+       1: checkcast     #284                // class com/chuckegg/hytrackhud/mixin/RenderLayerAccessor
+       4: invokeinterface #288,  1          // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderLayerAccessor.hytrack$getRenderSetup:()Lnet/minecraft/class_12247;
+       9: astore_1
+      10: aload_1
+      11: ifnonnull     16
+      14: aconst_null
+      15: areturn
+      16: aload_1
+      17: checkcast     #292                // class com/chuckegg/hytrackhud/mixin/RenderSetupAccessor
+      20: invokeinterface #296,  1          // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$getTextureTransform:()Lnet/minecraft/class_12250;
+      25: areturn
+      26: astore_1
+      27: aconst_null
+      28: areturn
+    Exception table:
+       from    to  target type
+           0    15    26   Class java/lang/Throwable
+          16    25    26   Class java/lang/Throwable
+
+  private static net.minecraft.class_2960 hytrack$layerTexture(net.minecraft.class_1921, net.minecraft.class_2960);
+    Code:
+       0: aload_0
+       1: ifnonnull     6
+       4: aload_1
+       5: areturn
+       6: aload_0
+       7: checkcast     #284                // class com/chuckegg/hytrackhud/mixin/RenderLayerAccessor
+      10: invokeinterface #288,  1          // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderLayerAccessor.hytrack$getRenderSetup:()Lnet/minecraft/class_12247;
+      15: astore_2
+      16: aload_2
+      17: ifnonnull     22
+      20: aload_1
+      21: areturn
+      22: aload_2
+      23: checkcast     #292                // class com/chuckegg/hytrackhud/mixin/RenderSetupAccessor
+      26: invokeinterface #304,  1          // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$getTextures:()Ljava/util/Map;
+      31: astore_3
+      32: aload_3
+      33: ifnull        45
+      36: aload_3
+      37: invokeinterface #309,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+      42: ifeq          47
+      45: aload_1
+      46: areturn
+      47: aload_3
+      48: ldc_w         #311                // String Sampler0
+      51: invokeinterface #315,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      56: astore        4
+      58: aload         4
+      60: ifnonnull     81
+      63: aload_3
+      64: invokeinterface #319,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      69: invokeinterface #325,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      74: invokeinterface #330,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      79: astore        4
+      81: aload         4
+      83: ifnonnull     88
+      86: aload_1
+      87: areturn
+      88: aload         4
+      90: checkcast     #332                // class com/chuckegg/hytrackhud/mixin/TextureSpecAccessor
+      93: astore        5
+      95: aload         5
+      97: invokeinterface #335,  1          // InterfaceMethod com/chuckegg/hytrackhud/mixin/TextureSpecAccessor.hytrack$getLocation:()Lnet/minecraft/class_2960;
+     102: astore        6
+     104: aload         6
+     106: ifnull        112
+     109: aload         6
+     111: areturn
+     112: goto          130
+     115: astore_2
+     116: ldc           #187                // String chams_err
+     118: aload_2
+     119: invokestatic  #241                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     122: invokedynamic #338,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     127: invokestatic  #128                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     130: aload_1
+     131: areturn
+    Exception table:
+       from    to  target type
+           6    21   115   Class java/lang/Throwable
+          22    46   115   Class java/lang/Throwable
+          47    87   115   Class java/lang/Throwable
+          88   111   115   Class java/lang/Throwable
+}

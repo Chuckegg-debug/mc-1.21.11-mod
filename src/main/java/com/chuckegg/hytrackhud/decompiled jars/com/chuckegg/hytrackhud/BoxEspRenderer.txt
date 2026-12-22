@@ -1,0 +1,948 @@
+﻿Compiled from "BoxEspRenderer.java"
+public final class com.chuckegg.hytrackhud.BoxEspRenderer {
+  private com.chuckegg.hytrackhud.BoxEspRenderer();
+    Code:
+       0: aload_0
+       1: invokespecial #9                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void render(net.minecraft.class_332);
+    Code:
+       0: invokestatic  #20                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+       3: astore_1
+       4: getstatic     #26                 // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+       7: ifne          11
+      10: return
+      11: getstatic     #29                 // Field com/chuckegg/hytrackhud/HyTrackConfig.boxEspEnabled:Z
+      14: ifne          24
+      17: getstatic     #32                 // Field com/chuckegg/hytrackhud/HyTrackConfig.droppedBowBoxEnabled:Z
+      20: ifne          24
+      23: return
+      24: aload_1
+      25: getfield      #36                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      28: ifnull        38
+      31: aload_1
+      32: getfield      #40                 // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      35: ifnonnull     39
+      38: return
+      39: aload_1
+      40: getfield      #44                 // Field net/minecraft/class_310.field_1773:Lnet/minecraft/class_757;
+      43: invokevirtual #50                 // Method net/minecraft/class_757.method_19418:()Lnet/minecraft/class_4184;
+      46: astore_2
+      47: aload_2
+      48: invokevirtual #56                 // Method net/minecraft/class_4184.method_71156:()Lnet/minecraft/class_243;
+      51: astore_3
+      52: new           #58                 // class org/joml/Quaternionf
+      55: dup
+      56: aload_2
+      57: invokevirtual #62                 // Method net/minecraft/class_4184.method_23767:()Lorg/joml/Quaternionf;
+      60: invokespecial #65                 // Method org/joml/Quaternionf."<init>":(Lorg/joml/Quaternionfc;)V
+      63: invokevirtual #68                 // Method org/joml/Quaternionf.conjugate:()Lorg/joml/Quaternionf;
+      66: astore        4
+      68: invokestatic  #74                 // Method com/chuckegg/hytrackhud/ProjectionCapture.tanHalfFov:()F
+      71: fstore        5
+      73: fload         5
+      75: ldc           #75                 // float 1.0E-4f
+      77: fcmpg
+      78: ifgt          82
+      81: return
+      82: fconst_1
+      83: fload         5
+      85: fdiv
+      86: fstore        6
+      88: aload_0
+      89: invokevirtual #83                 // Method net/minecraft/class_332.method_51421:()I
+      92: istore        7
+      94: aload_0
+      95: invokevirtual #86                 // Method net/minecraft/class_332.method_51443:()I
+      98: istore        8
+     100: iload         7
+     102: ifle          110
+     105: iload         8
+     107: ifgt          111
+     110: return
+     111: iload         7
+     113: iload         8
+     115: invokestatic  #90                 // Method com/chuckegg/hytrackhud/ProjectionCapture.aspect:(II)F
+     118: fstore        9
+     120: aload_1
+     121: invokevirtual #94                 // Method net/minecraft/class_310.method_61966:()Lnet/minecraft/class_9779;
+     124: iconst_0
+     125: invokeinterface #100,  2          // InterfaceMethod net/minecraft/class_9779.method_60637:(Z)F
+     130: fstore        10
+     132: getstatic     #32                 // Field com/chuckegg/hytrackhud/HyTrackConfig.droppedBowBoxEnabled:Z
+     135: ifeq          223
+     138: ldc           #101                // int -16777216
+     140: invokestatic  #104                // Method com/chuckegg/hytrackhud/HyTrackConfig.getBowBoxOutline:()I
+     143: ior
+     144: istore        11
+     146: aload_1
+     147: getfield      #40                 // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+     150: invokevirtual #110                // Method net/minecraft/class_638.method_18112:()Ljava/lang/Iterable;
+     153: invokeinterface #116,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     158: astore        12
+     160: aload         12
+     162: invokeinterface #122,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     167: ifeq          223
+     170: aload         12
+     172: invokeinterface #126,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     177: checkcast     #128                // class net/minecraft/class_1297
+     180: astore        13
+     182: aload         13
+     184: invokestatic  #132                // Method hytrack$droppedBowBox:(Lnet/minecraft/class_1297;)Lnet/minecraft/class_238;
+     187: astore        14
+     189: aload         14
+     191: ifnonnull     197
+     194: goto          160
+     197: aload_0
+     198: aload         14
+     200: aload         13
+     202: aload_3
+     203: aload         4
+     205: fload         10
+     207: iload         11
+     209: fload         6
+     211: fload         9
+     213: iload         7
+     215: iload         8
+     217: invokestatic  #138                // Method drawBoxEdges:(Lnet/minecraft/class_332;Lnet/minecraft/class_238;Lnet/minecraft/class_1297;Lnet/minecraft/class_243;Lorg/joml/Quaternionf;FIFFII)V
+     220: goto          160
+     223: getstatic     #29                 // Field com/chuckegg/hytrackhud/HyTrackConfig.boxEspEnabled:Z
+     226: ifne          230
+     229: return
+     230: aload_1
+     231: getfield      #40                 // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+     234: invokevirtual #142                // Method net/minecraft/class_638.method_18456:()Ljava/util/List;
+     237: invokeinterface #145,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     242: astore        11
+     244: aload         11
+     246: invokeinterface #122,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     251: ifeq          990
+     254: aload         11
+     256: invokeinterface #126,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     261: checkcast     #147                // class net/minecraft/class_1657
+     264: astore        12
+     266: aload         12
+     268: aload_1
+     269: getfield      #36                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     272: if_acmpne     278
+     275: goto          244
+     278: aload         12
+     280: invokevirtual #151                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+     283: astore        13
+     285: aload         13
+     287: ifnull        244
+     290: aload         13
+     292: invokevirtual #157                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     295: ifnonnull     301
+     298: goto          244
+     301: aload         13
+     303: invokevirtual #157                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     306: astore        14
+     308: getstatic     #160                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+     311: ifeq          324
+     314: getstatic     #163                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+     317: ifeq          324
+     320: iconst_1
+     321: goto          325
+     324: iconst_0
+     325: istore        15
+     327: iload         15
+     329: ifeq          349
+     332: getstatic     #171                // Field com/chuckegg/hytrackhud/MurdererFinder.MURDERERS:Ljava/util/Set;
+     335: aload         14
+     337: invokeinterface #177,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     342: ifeq          349
+     345: iconst_1
+     346: goto          350
+     349: iconst_0
+     350: istore        16
+     352: iload         15
+     354: ifeq          374
+     357: getstatic     #180                // Field com/chuckegg/hytrackhud/MurdererFinder.BOW_HOLDERS:Ljava/util/Set;
+     360: aload         14
+     362: invokeinterface #177,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     367: ifeq          374
+     370: iconst_1
+     371: goto          375
+     374: iconst_0
+     375: istore        17
+     377: iload         15
+     379: ifeq          395
+     382: iload         16
+     384: ifne          395
+     387: iload         17
+     389: ifne          395
+     392: goto          244
+     395: aload         12
+     397: fload         10
+     399: invokevirtual #184                // Method net/minecraft/class_1657.method_30950:(F)Lnet/minecraft/class_243;
+     402: astore        18
+     404: aload         12
+     406: invokevirtual #188                // Method net/minecraft/class_1657.method_5829:()Lnet/minecraft/class_238;
+     409: aload         18
+     411: getfield      #192                // Field net/minecraft/class_243.field_1352:D
+     414: aload         12
+     416: invokevirtual #196                // Method net/minecraft/class_1657.method_23317:()D
+     419: dsub
+     420: aload         18
+     422: getfield      #199                // Field net/minecraft/class_243.field_1351:D
+     425: aload         12
+     427: invokevirtual #202                // Method net/minecraft/class_1657.method_23318:()D
+     430: dsub
+     431: aload         18
+     433: getfield      #205                // Field net/minecraft/class_243.field_1350:D
+     436: aload         12
+     438: invokevirtual #208                // Method net/minecraft/class_1657.method_23321:()D
+     441: dsub
+     442: invokevirtual #212                // Method net/minecraft/class_238.method_989:(DDD)Lnet/minecraft/class_238;
+     445: astore        19
+     447: bipush        8
+     449: anewarray     #214                // class org/joml/Vector3f
+     452: astore        20
+     454: aload         20
+     456: iconst_0
+     457: aload         19
+     459: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+     462: aload         19
+     464: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+     467: aload         19
+     469: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+     472: aload_3
+     473: aload         4
+     475: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     478: aastore
+     479: aload         20
+     481: iconst_1
+     482: aload         19
+     484: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+     487: aload         19
+     489: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+     492: aload         19
+     494: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+     497: aload_3
+     498: aload         4
+     500: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     503: aastore
+     504: aload         20
+     506: iconst_2
+     507: aload         19
+     509: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+     512: aload         19
+     514: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     517: aload         19
+     519: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+     522: aload_3
+     523: aload         4
+     525: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     528: aastore
+     529: aload         20
+     531: iconst_3
+     532: aload         19
+     534: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+     537: aload         19
+     539: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     542: aload         19
+     544: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+     547: aload_3
+     548: aload         4
+     550: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     553: aastore
+     554: aload         20
+     556: iconst_4
+     557: aload         19
+     559: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+     562: aload         19
+     564: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+     567: aload         19
+     569: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     572: aload_3
+     573: aload         4
+     575: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     578: aastore
+     579: aload         20
+     581: iconst_5
+     582: aload         19
+     584: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+     587: aload         19
+     589: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+     592: aload         19
+     594: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     597: aload_3
+     598: aload         4
+     600: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     603: aastore
+     604: aload         20
+     606: bipush        6
+     608: aload         19
+     610: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+     613: aload         19
+     615: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     618: aload         19
+     620: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     623: aload_3
+     624: aload         4
+     626: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     629: aastore
+     630: aload         20
+     632: bipush        7
+     634: aload         19
+     636: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+     639: aload         19
+     641: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     644: aload         19
+     646: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     649: aload_3
+     650: aload         4
+     652: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     655: aastore
+     656: iload         15
+     658: ifne          672
+     661: ldc           #101                // int -16777216
+     663: invokestatic  #239                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineRegular:()I
+     666: ior
+     667: istore        21
+     669: goto          717
+     672: iload         16
+     674: ifeq          693
+     677: iload         17
+     679: ifeq          693
+     682: ldc           #101                // int -16777216
+     684: invokestatic  #244                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineBoth:()I
+     687: ior
+     688: istore        21
+     690: goto          717
+     693: iload         16
+     695: ifeq          709
+     698: ldc           #101                // int -16777216
+     700: invokestatic  #247                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineMurderer:()I
+     703: ior
+     704: istore        21
+     706: goto          717
+     709: ldc           #101                // int -16777216
+     711: invokestatic  #250                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineBow:()I
+     714: ior
+     715: istore        21
+     717: aload_0
+     718: aload         20
+     720: iconst_0
+     721: aaload
+     722: aload         20
+     724: iconst_1
+     725: aaload
+     726: iload         21
+     728: fload         6
+     730: fload         9
+     732: iload         7
+     734: iload         8
+     736: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     739: aload_0
+     740: aload         20
+     742: iconst_1
+     743: aaload
+     744: aload         20
+     746: iconst_3
+     747: aaload
+     748: iload         21
+     750: fload         6
+     752: fload         9
+     754: iload         7
+     756: iload         8
+     758: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     761: aload_0
+     762: aload         20
+     764: iconst_3
+     765: aaload
+     766: aload         20
+     768: iconst_2
+     769: aaload
+     770: iload         21
+     772: fload         6
+     774: fload         9
+     776: iload         7
+     778: iload         8
+     780: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     783: aload_0
+     784: aload         20
+     786: iconst_2
+     787: aaload
+     788: aload         20
+     790: iconst_0
+     791: aaload
+     792: iload         21
+     794: fload         6
+     796: fload         9
+     798: iload         7
+     800: iload         8
+     802: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     805: aload_0
+     806: aload         20
+     808: iconst_4
+     809: aaload
+     810: aload         20
+     812: iconst_5
+     813: aaload
+     814: iload         21
+     816: fload         6
+     818: fload         9
+     820: iload         7
+     822: iload         8
+     824: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     827: aload_0
+     828: aload         20
+     830: iconst_5
+     831: aaload
+     832: aload         20
+     834: bipush        7
+     836: aaload
+     837: iload         21
+     839: fload         6
+     841: fload         9
+     843: iload         7
+     845: iload         8
+     847: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     850: aload_0
+     851: aload         20
+     853: bipush        7
+     855: aaload
+     856: aload         20
+     858: bipush        6
+     860: aaload
+     861: iload         21
+     863: fload         6
+     865: fload         9
+     867: iload         7
+     869: iload         8
+     871: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     874: aload_0
+     875: aload         20
+     877: bipush        6
+     879: aaload
+     880: aload         20
+     882: iconst_4
+     883: aaload
+     884: iload         21
+     886: fload         6
+     888: fload         9
+     890: iload         7
+     892: iload         8
+     894: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     897: aload_0
+     898: aload         20
+     900: iconst_0
+     901: aaload
+     902: aload         20
+     904: iconst_4
+     905: aaload
+     906: iload         21
+     908: fload         6
+     910: fload         9
+     912: iload         7
+     914: iload         8
+     916: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     919: aload_0
+     920: aload         20
+     922: iconst_1
+     923: aaload
+     924: aload         20
+     926: iconst_5
+     927: aaload
+     928: iload         21
+     930: fload         6
+     932: fload         9
+     934: iload         7
+     936: iload         8
+     938: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     941: aload_0
+     942: aload         20
+     944: iconst_2
+     945: aaload
+     946: aload         20
+     948: bipush        6
+     950: aaload
+     951: iload         21
+     953: fload         6
+     955: fload         9
+     957: iload         7
+     959: iload         8
+     961: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     964: aload_0
+     965: aload         20
+     967: iconst_3
+     968: aaload
+     969: aload         20
+     971: bipush        7
+     973: aaload
+     974: iload         21
+     976: fload         6
+     978: fload         9
+     980: iload         7
+     982: iload         8
+     984: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     987: goto          244
+     990: return
+
+  static org.joml.Vector3f toCamera(double, double, double, net.minecraft.class_243, org.joml.Quaternionf);
+    Code:
+       0: new           #214                // class org/joml/Vector3f
+       3: dup
+       4: dload_0
+       5: aload         6
+       7: getfield      #192                // Field net/minecraft/class_243.field_1352:D
+      10: dsub
+      11: d2f
+      12: dload_2
+      13: aload         6
+      15: getfield      #199                // Field net/minecraft/class_243.field_1351:D
+      18: dsub
+      19: d2f
+      20: dload         4
+      22: aload         6
+      24: getfield      #205                // Field net/minecraft/class_243.field_1350:D
+      27: dsub
+      28: d2f
+      29: invokespecial #292                // Method org/joml/Vector3f."<init>":(FFF)V
+      32: astore        8
+      34: aload         8
+      36: aload         7
+      38: invokevirtual #296                // Method org/joml/Vector3f.rotate:(Lorg/joml/Quaternionfc;)Lorg/joml/Vector3f;
+      41: pop
+      42: aload         8
+      44: areturn
+
+  static void drawEdge(net.minecraft.class_332, org.joml.Vector3f, org.joml.Vector3f, int, float, float, int, int);
+    Code:
+       0: aload_1
+       1: fload         4
+       3: fload         5
+       5: iload         6
+       7: iload         7
+       9: invokestatic  #304                // Method project:(Lorg/joml/Vector3f;FFII)[F
+      12: astore        8
+      14: aload_2
+      15: fload         4
+      17: fload         5
+      19: iload         6
+      21: iload         7
+      23: invokestatic  #304                // Method project:(Lorg/joml/Vector3f;FFII)[F
+      26: astore        9
+      28: aload         8
+      30: ifnull        38
+      33: aload         9
+      35: ifnonnull     39
+      38: return
+      39: aload_0
+      40: aload         8
+      42: iconst_0
+      43: faload
+      44: aload         8
+      46: iconst_1
+      47: faload
+      48: aload         9
+      50: iconst_0
+      51: faload
+      52: aload         9
+      54: iconst_1
+      55: faload
+      56: iload_3
+      57: invokestatic  #312                // Method com/chuckegg/hytrackhud/TracerRenderer.drawLine:(Lnet/minecraft/class_332;FFFFI)V
+      60: return
+
+  static float[] project(org.joml.Vector3f, float, float, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #317                // Field org/joml/Vector3f.z:F
+       4: ldc_w         #318                // float -0.05f
+       7: fcmpl
+       8: ifle          13
+      11: aconst_null
+      12: areturn
+      13: aload_0
+      14: getfield      #320                // Field org/joml/Vector3f.x:F
+      17: fload_1
+      18: fmul
+      19: fload_2
+      20: fdiv
+      21: aload_0
+      22: getfield      #317                // Field org/joml/Vector3f.z:F
+      25: fneg
+      26: fdiv
+      27: fstore        5
+      29: aload_0
+      30: getfield      #322                // Field org/joml/Vector3f.y:F
+      33: fload_1
+      34: fmul
+      35: aload_0
+      36: getfield      #317                // Field org/joml/Vector3f.z:F
+      39: fneg
+      40: fdiv
+      41: fstore        6
+      43: iconst_2
+      44: newarray       float
+      46: dup
+      47: iconst_0
+      48: fload         5
+      50: ldc_w         #323                // float 0.5f
+      53: fmul
+      54: ldc_w         #323                // float 0.5f
+      57: fadd
+      58: iload_3
+      59: i2f
+      60: fmul
+      61: fastore
+      62: dup
+      63: iconst_1
+      64: ldc_w         #323                // float 0.5f
+      67: fload         6
+      69: ldc_w         #323                // float 0.5f
+      72: fmul
+      73: fsub
+      74: iload         4
+      76: i2f
+      77: fmul
+      78: fastore
+      79: areturn
+
+  private static net.minecraft.class_238 hytrack$droppedBowBox(net.minecraft.class_1297);
+    Code:
+       0: aload_0
+       1: instanceof    #327                // class net/minecraft/class_1531
+       4: ifeq          79
+       7: aload_0
+       8: checkcast     #327                // class net/minecraft/class_1531
+      11: astore_1
+      12: aload_1
+      13: invokevirtual #331                // Method net/minecraft/class_1531.method_6047:()Lnet/minecraft/class_1799;
+      16: getstatic     #337                // Field net/minecraft/class_1802.field_8102:Lnet/minecraft/class_1792;
+      19: invokevirtual #343                // Method net/minecraft/class_1799.method_31574:(Lnet/minecraft/class_1792;)Z
+      22: ifeq          77
+      25: new           #134                // class net/minecraft/class_238
+      28: dup
+      29: aload_1
+      30: invokevirtual #344                // Method net/minecraft/class_1531.method_23317:()D
+      33: ldc2_w        #345                // double 0.6d
+      36: dsub
+      37: aload_1
+      38: invokevirtual #347                // Method net/minecraft/class_1531.method_23318:()D
+      41: aload_1
+      42: invokevirtual #348                // Method net/minecraft/class_1531.method_23321:()D
+      45: ldc2_w        #345                // double 0.6d
+      48: dsub
+      49: aload_1
+      50: invokevirtual #344                // Method net/minecraft/class_1531.method_23317:()D
+      53: ldc2_w        #345                // double 0.6d
+      56: dadd
+      57: aload_1
+      58: invokevirtual #347                // Method net/minecraft/class_1531.method_23318:()D
+      61: ldc2_w        #349                // double 2.5d
+      64: dadd
+      65: aload_1
+      66: invokevirtual #348                // Method net/minecraft/class_1531.method_23321:()D
+      69: ldc2_w        #345                // double 0.6d
+      72: dadd
+      73: invokespecial #353                // Method net/minecraft/class_238."<init>":(DDDDDD)V
+      76: areturn
+      77: aconst_null
+      78: areturn
+      79: aload_0
+      80: instanceof    #355                // class net/minecraft/class_1542
+      83: ifeq          117
+      86: aload_0
+      87: checkcast     #355                // class net/minecraft/class_1542
+      90: astore_1
+      91: aload_1
+      92: invokevirtual #358                // Method net/minecraft/class_1542.method_6983:()Lnet/minecraft/class_1799;
+      95: getstatic     #337                // Field net/minecraft/class_1802.field_8102:Lnet/minecraft/class_1792;
+      98: invokevirtual #343                // Method net/minecraft/class_1799.method_31574:(Lnet/minecraft/class_1792;)Z
+     101: ifeq          115
+     104: aload_1
+     105: invokevirtual #359                // Method net/minecraft/class_1542.method_5829:()Lnet/minecraft/class_238;
+     108: ldc2_w        #360                // double 0.5d
+     111: invokevirtual #365                // Method net/minecraft/class_238.method_1014:(D)Lnet/minecraft/class_238;
+     114: areturn
+     115: aconst_null
+     116: areturn
+     117: aconst_null
+     118: areturn
+
+  private static void drawBoxEdges(net.minecraft.class_332, net.minecraft.class_238, net.minecraft.class_1297, net.minecraft.class_243, org.joml.Quaternionf, float, int, float, float, int, int);
+    Code:
+       0: aload_2
+       1: fload         5
+       3: invokevirtual #370                // Method net/minecraft/class_1297.method_30950:(F)Lnet/minecraft/class_243;
+       6: astore        11
+       8: aload_1
+       9: aload         11
+      11: getfield      #192                // Field net/minecraft/class_243.field_1352:D
+      14: aload_2
+      15: invokevirtual #371                // Method net/minecraft/class_1297.method_23317:()D
+      18: dsub
+      19: aload         11
+      21: getfield      #199                // Field net/minecraft/class_243.field_1351:D
+      24: aload_2
+      25: invokevirtual #372                // Method net/minecraft/class_1297.method_23318:()D
+      28: dsub
+      29: aload         11
+      31: getfield      #205                // Field net/minecraft/class_243.field_1350:D
+      34: aload_2
+      35: invokevirtual #373                // Method net/minecraft/class_1297.method_23321:()D
+      38: dsub
+      39: invokevirtual #212                // Method net/minecraft/class_238.method_989:(DDD)Lnet/minecraft/class_238;
+      42: astore        12
+      44: bipush        8
+      46: anewarray     #214                // class org/joml/Vector3f
+      49: astore        13
+      51: aload         13
+      53: iconst_0
+      54: aload         12
+      56: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+      59: aload         12
+      61: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+      64: aload         12
+      66: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+      69: aload_3
+      70: aload         4
+      72: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+      75: aastore
+      76: aload         13
+      78: iconst_1
+      79: aload         12
+      81: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+      84: aload         12
+      86: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+      89: aload         12
+      91: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+      94: aload_3
+      95: aload         4
+      97: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     100: aastore
+     101: aload         13
+     103: iconst_2
+     104: aload         12
+     106: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+     109: aload         12
+     111: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     114: aload         12
+     116: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+     119: aload_3
+     120: aload         4
+     122: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     125: aastore
+     126: aload         13
+     128: iconst_3
+     129: aload         12
+     131: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+     134: aload         12
+     136: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     139: aload         12
+     141: getfield      #223                // Field net/minecraft/class_238.field_1321:D
+     144: aload_3
+     145: aload         4
+     147: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     150: aastore
+     151: aload         13
+     153: iconst_4
+     154: aload         12
+     156: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+     159: aload         12
+     161: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+     164: aload         12
+     166: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     169: aload_3
+     170: aload         4
+     172: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     175: aastore
+     176: aload         13
+     178: iconst_5
+     179: aload         12
+     181: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+     184: aload         12
+     186: getfield      #220                // Field net/minecraft/class_238.field_1322:D
+     189: aload         12
+     191: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     194: aload_3
+     195: aload         4
+     197: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     200: aastore
+     201: aload         13
+     203: bipush        6
+     205: aload         12
+     207: getfield      #217                // Field net/minecraft/class_238.field_1323:D
+     210: aload         12
+     212: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     215: aload         12
+     217: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     220: aload_3
+     221: aload         4
+     223: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     226: aastore
+     227: aload         13
+     229: bipush        7
+     231: aload         12
+     233: getfield      #230                // Field net/minecraft/class_238.field_1320:D
+     236: aload         12
+     238: getfield      #233                // Field net/minecraft/class_238.field_1325:D
+     241: aload         12
+     243: getfield      #236                // Field net/minecraft/class_238.field_1324:D
+     246: aload_3
+     247: aload         4
+     249: invokestatic  #227                // Method toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     252: aastore
+     253: aload_0
+     254: aload         13
+     256: iconst_0
+     257: aaload
+     258: aload         13
+     260: iconst_1
+     261: aaload
+     262: iload         6
+     264: fload         7
+     266: fload         8
+     268: iload         9
+     270: iload         10
+     272: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     275: aload_0
+     276: aload         13
+     278: iconst_1
+     279: aaload
+     280: aload         13
+     282: iconst_3
+     283: aaload
+     284: iload         6
+     286: fload         7
+     288: fload         8
+     290: iload         9
+     292: iload         10
+     294: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     297: aload_0
+     298: aload         13
+     300: iconst_3
+     301: aaload
+     302: aload         13
+     304: iconst_2
+     305: aaload
+     306: iload         6
+     308: fload         7
+     310: fload         8
+     312: iload         9
+     314: iload         10
+     316: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     319: aload_0
+     320: aload         13
+     322: iconst_2
+     323: aaload
+     324: aload         13
+     326: iconst_0
+     327: aaload
+     328: iload         6
+     330: fload         7
+     332: fload         8
+     334: iload         9
+     336: iload         10
+     338: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     341: aload_0
+     342: aload         13
+     344: iconst_4
+     345: aaload
+     346: aload         13
+     348: iconst_5
+     349: aaload
+     350: iload         6
+     352: fload         7
+     354: fload         8
+     356: iload         9
+     358: iload         10
+     360: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     363: aload_0
+     364: aload         13
+     366: iconst_5
+     367: aaload
+     368: aload         13
+     370: bipush        7
+     372: aaload
+     373: iload         6
+     375: fload         7
+     377: fload         8
+     379: iload         9
+     381: iload         10
+     383: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     386: aload_0
+     387: aload         13
+     389: bipush        7
+     391: aaload
+     392: aload         13
+     394: bipush        6
+     396: aaload
+     397: iload         6
+     399: fload         7
+     401: fload         8
+     403: iload         9
+     405: iload         10
+     407: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     410: aload_0
+     411: aload         13
+     413: bipush        6
+     415: aaload
+     416: aload         13
+     418: iconst_4
+     419: aaload
+     420: iload         6
+     422: fload         7
+     424: fload         8
+     426: iload         9
+     428: iload         10
+     430: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     433: aload_0
+     434: aload         13
+     436: iconst_0
+     437: aaload
+     438: aload         13
+     440: iconst_4
+     441: aaload
+     442: iload         6
+     444: fload         7
+     446: fload         8
+     448: iload         9
+     450: iload         10
+     452: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     455: aload_0
+     456: aload         13
+     458: iconst_1
+     459: aaload
+     460: aload         13
+     462: iconst_5
+     463: aaload
+     464: iload         6
+     466: fload         7
+     468: fload         8
+     470: iload         9
+     472: iload         10
+     474: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     477: aload_0
+     478: aload         13
+     480: iconst_2
+     481: aaload
+     482: aload         13
+     484: bipush        6
+     486: aaload
+     487: iload         6
+     489: fload         7
+     491: fload         8
+     493: iload         9
+     495: iload         10
+     497: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     500: aload_0
+     501: aload         13
+     503: iconst_3
+     504: aaload
+     505: aload         13
+     507: bipush        7
+     509: aaload
+     510: iload         6
+     512: fload         7
+     514: fload         8
+     516: iload         9
+     518: iload         10
+     520: invokestatic  #254                // Method drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     523: return
+}

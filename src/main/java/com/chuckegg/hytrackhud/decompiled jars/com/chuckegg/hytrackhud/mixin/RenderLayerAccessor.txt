@@ -1,0 +1,11 @@
+﻿Compiled from "RenderLayerAccessor.java"
+public interface com.chuckegg.hytrackhud.mixin.RenderLayerAccessor {
+  public static net.minecraft.class_1921 hytrack$create(java.lang.String, net.minecraft.class_12247);
+    Code:
+       0: new           #16                 // class java/lang/AssertionError
+       3: dup
+       4: invokespecial #20                 // Method java/lang/AssertionError."<init>":()V
+       7: athrow
+
+  public abstract net.minecraft.class_12247 hytrack$getRenderSetup();
+}

@@ -1,0 +1,29 @@
+﻿Compiled from "HyTrackConfigScreen.java"
+abstract class com.chuckegg.hytrackhud.HyTrackConfigScreen$ConfigSlider extends net.minecraft.class_357 {
+  protected com.chuckegg.hytrackhud.HyTrackConfigScreen$ConfigSlider(int, int, int, int, double);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: iload_3
+       4: iload         4
+       6: invokestatic  #21                 // InterfaceMethod net/minecraft/class_2561.method_43473:()Lnet/minecraft/class_5250;
+       9: dload         5
+      11: invokespecial #24                 // Method net/minecraft/class_357."<init>":(IIIILnet/minecraft/class_2561;D)V
+      14: return
+
+  public void setValuePublic(double);
+    Code:
+       0: aload_0
+       1: dload_1
+       2: invokevirtual #33                 // Method method_25347:(D)V
+       5: aload_0
+       6: invokevirtual #37                 // Method method_25346:()V
+       9: return
+
+  public void refreshMessage();
+    Code:
+       0: aload_0
+       1: invokevirtual #37                 // Method method_25346:()V
+       4: return
+}

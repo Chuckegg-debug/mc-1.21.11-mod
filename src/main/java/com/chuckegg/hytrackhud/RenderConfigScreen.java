@@ -13,7 +13,7 @@ private ButtonWidget renderButton;
 private ButtonWidget chamsButton;
 
 private ButtonWidget itemEspButton;
-private ButtonWidget boxEspButton;
+private ButtonWidget includeMobsButton;
 
 private ButtonWidget passiveEspButton;
 
@@ -24,6 +24,8 @@ private HyTrackConfigScreen.ConfigSlider nametagScaleSlider;
 private HyTrackConfigScreen.ConfigSlider thicknessSlider;
 
 private ButtonWidget antiBlindButton;
+private ButtonWidget clutchAssistButton;
+private ButtonWidget renderModeButton;
 
 public RenderConfigScreen(Screen parent) {
     super(
@@ -126,19 +128,19 @@ protected void init() {
             itemEspButton
     );
 
-    // Box ESP toggle
-    boxEspButton =
+    // Include Mobs toggle
+    includeMobsButton =
             ButtonWidget.builder(
-                    boxEspText(),
+                    includeMobsText(),
                     button -> {
 
-                        HyTrackConfig.boxEspEnabled =
-                                !HyTrackConfig.boxEspEnabled;
+                        HyTrackConfig.includeMobsEnabled =
+                                !HyTrackConfig.includeMobsEnabled;
 
                         HyTrackConfig.save();
 
-                        boxEspButton.setMessage(
-                                boxEspText()
+                        includeMobsButton.setMessage(
+                                includeMobsText()
                         );
                     }
             ).dimensions(
@@ -149,7 +151,7 @@ protected void init() {
             ).build();
 
     this.addDrawableChild(
-            boxEspButton
+            includeMobsButton
     );
 
     // Passive mob ESP toggle
@@ -333,6 +335,55 @@ protected void init() {
             antiBlindButton
     );
 
+    // Clutch Assist toggle
+    clutchAssistButton =
+            ButtonWidget.builder(
+                    clutchAssistText(),
+                    button -> {
+
+                        HyTrackConfig.clutchAssistEnabled =
+                                !HyTrackConfig.clutchAssistEnabled;
+
+                        HyTrackConfig.save();
+
+                        clutchAssistButton.setMessage(
+                                clutchAssistText()
+                        );
+                    }
+            ).dimensions(
+                    left,
+                    220,
+                    fieldWidth,
+                    20
+            ).build();
+
+    this.addDrawableChild(
+            clutchAssistButton
+    );
+
+    // Render Mode toggle (HUD projection vs World-space)
+    renderModeButton =
+            ButtonWidget.builder(
+                    renderModeText(),
+                    button -> {
+                        HyTrackConfig.useWorldSpaceRendering =
+                                !HyTrackConfig.useWorldSpaceRendering;
+                        HyTrackConfig.save();
+                        renderModeButton.setMessage(
+                                renderModeText()
+                        );
+                    }
+            ).dimensions(
+                    left,
+                    245,
+                    fieldWidth,
+                    20
+            ).build();
+
+    this.addDrawableChild(
+            renderModeButton
+    );
+
     // Reset
     this.addDrawableChild(
             ButtonWidget.builder(
@@ -341,7 +392,7 @@ protected void init() {
                             resetFields()
             ).dimensions(
                     centerX - 155,
-                    225,
+                    270,
                     100,
                     20
             ).build()
@@ -355,7 +406,7 @@ protected void init() {
                             saveAndClose()
             ).dimensions(
                     centerX + 55,
-                    225,
+                    270,
                     100,
                     20
             ).build()
@@ -392,11 +443,11 @@ private Text itemEspText() {
     );
 }
 
-private Text boxEspText() {
+private Text includeMobsText() {
 
     return Text.literal(
-            "Box ESP: "
-                    + (HyTrackConfig.boxEspEnabled
+            "Include Mobs: "
+                    + (HyTrackConfig.includeMobsEnabled
                     ? "ON"
                     : "OFF")
     );
@@ -442,6 +493,26 @@ private Text antiBlindText() {
     );
 }
 
+private Text clutchAssistText() {
+
+    return Text.literal(
+            "Clutch Assist: "
+                    + (HyTrackConfig.clutchAssistEnabled
+                    ? "ON"
+                    : "OFF")
+    );
+}
+
+private Text renderModeText() {
+
+    return Text.literal(
+            "Render Mode: "
+                    + (HyTrackConfig.useWorldSpaceRendering
+                    ? "WORLD (native)"
+                    : "HUD (projected)")
+    );
+}
+
 private void resetFields() {
 
     HyTrackConfig.resetRender();
@@ -458,8 +529,8 @@ private void resetFields() {
             itemEspText()
     );
 
-    boxEspButton.setMessage(
-            boxEspText()
+    includeMobsButton.setMessage(
+            includeMobsText()
     );
 
     passiveEspButton.setMessage(
@@ -485,6 +556,16 @@ private void resetFields() {
     antiBlindButton.setMessage(
             antiBlindText()
     );
+
+    clutchAssistButton.setMessage(
+            clutchAssistText()
+    );
+
+    if (renderModeButton != null) {
+        renderModeButton.setMessage(
+                renderModeText()
+        );
+    }
 }
 
 private void saveAndClose() {

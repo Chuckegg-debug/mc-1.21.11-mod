@@ -1,0 +1,69 @@
+﻿Compiled from "MixinClientConnection.java"
+public class com.chuckegg.hytrackhud.mixin.MixinClientConnection {
+  public com.chuckegg.hytrackhud.mixin.MixinClientConnection();
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$onSend(net.minecraft.class_2596<?>, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: getstatic     #38                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+       3: ifne          7
+       6: return
+       7: getstatic     #42                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkMode:I
+      10: istore_3
+      11: iload_3
+      12: ifeq          21
+      15: iload_3
+      16: iconst_2
+      17: if_icmpeq     21
+      20: return
+      21: aload_0
+      22: checkcast     #44                 // class net/minecraft/class_2535
+      25: astore        4
+      27: aload         4
+      29: invokevirtual #48                 // Method net/minecraft/class_2535.method_10744:()Lnet/minecraft/class_2547;
+      32: instanceof    #50                 // class net/minecraft/class_2602
+      35: ifne          39
+      38: return
+      39: aload         4
+      41: invokestatic  #54                 // Method com/chuckegg/hytrackhud/BlinkManager.setConnection:(Lnet/minecraft/class_2535;)V
+      44: aload_1
+      45: getstatic     #58                 // Field com/chuckegg/hytrackhud/BlinkManager$TransferOrigin.OUTGOING:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      48: invokestatic  #62                 // Method com/chuckegg/hytrackhud/BlinkManager.queue:(Lnet/minecraft/class_2596;Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;)V
+      51: aload_2
+      52: invokevirtual #67                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.cancel:()V
+      55: return
+
+  private void hytrack$onReceive(io.netty.channel.ChannelHandlerContext, net.minecraft.class_2596<?>, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: getstatic     #38                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+       3: ifne          7
+       6: return
+       7: getstatic     #42                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkMode:I
+      10: istore        4
+      12: iload         4
+      14: iconst_1
+      15: if_icmpeq     25
+      18: iload         4
+      20: iconst_2
+      21: if_icmpeq     25
+      24: return
+      25: aload_0
+      26: checkcast     #44                 // class net/minecraft/class_2535
+      29: astore        5
+      31: aload         5
+      33: invokevirtual #48                 // Method net/minecraft/class_2535.method_10744:()Lnet/minecraft/class_2547;
+      36: instanceof    #50                 // class net/minecraft/class_2602
+      39: ifne          43
+      42: return
+      43: aload         5
+      45: invokestatic  #54                 // Method com/chuckegg/hytrackhud/BlinkManager.setConnection:(Lnet/minecraft/class_2535;)V
+      48: aload_2
+      49: getstatic     #80                 // Field com/chuckegg/hytrackhud/BlinkManager$TransferOrigin.INCOMING:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      52: invokestatic  #62                 // Method com/chuckegg/hytrackhud/BlinkManager.queue:(Lnet/minecraft/class_2596;Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;)V
+      55: aload_3
+      56: invokevirtual #67                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.cancel:()V
+      59: return
+}

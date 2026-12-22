@@ -1,0 +1,33 @@
+﻿Compiled from "StatusEffectFogModifierMixin.java"
+public class com.chuckegg.hytrackhud.mixin.StatusEffectFogModifierMixin {
+  public com.chuckegg.hytrackhud.mixin.StatusEffectFogModifierMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$antiBlind(net.minecraft.class_5636, net.minecraft.class_1297, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.lang.Boolean>);
+    Code:
+       0: getstatic     #34                 // Field com/chuckegg/hytrackhud/HyTrackConfig.antiBlindEnabled:Z
+       3: ifne          7
+       6: return
+       7: aload_0
+       8: instanceof    #36                 // class net/minecraft/class_7283
+      11: ifne          15
+      14: return
+      15: invokestatic  #42                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      18: astore        4
+      20: aload         4
+      22: getfield      #46                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      25: ifnull        37
+      28: aload_2
+      29: aload         4
+      31: getfield      #46                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      34: if_acmpeq     38
+      37: return
+      38: aload_3
+      39: iconst_0
+      40: invokestatic  #52                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      43: invokevirtual #58                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      46: return
+}

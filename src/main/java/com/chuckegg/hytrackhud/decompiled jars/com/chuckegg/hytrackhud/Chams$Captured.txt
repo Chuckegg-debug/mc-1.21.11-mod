@@ -1,0 +1,126 @@
+﻿Compiled from "Chams.java"
+public final class com.chuckegg.hytrackhud.Chams$Captured extends java.lang.Record {
+  private final net.minecraft.class_4587$class_4665 matricesEntry;
+
+  private final net.minecraft.class_3879<?> model;
+
+  private final java.lang.Object state;
+
+  private final net.minecraft.class_1921 layer;
+
+  private final net.minecraft.class_2960 fallbackSkin;
+
+  private final int lightCoords;
+
+  private final int overlayCoords;
+
+  private final int tintedColor;
+
+  private final net.minecraft.class_1058 sprite;
+
+  public com.chuckegg.hytrackhud.Chams$Captured(net.minecraft.class_4587$class_4665, net.minecraft.class_3879<?>, java.lang.Object, net.minecraft.class_1921, net.minecraft.class_2960, int, int, int, net.minecraft.class_1058);
+    Code:
+       0: aload_0
+       1: invokespecial #41                 // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #43                 // Field matricesEntry:Lnet/minecraft/class_4587$class_4665;
+       9: aload_0
+      10: aload_2
+      11: putfield      #45                 // Field model:Lnet/minecraft/class_3879;
+      14: aload_0
+      15: aload_3
+      16: putfield      #47                 // Field state:Ljava/lang/Object;
+      19: aload_0
+      20: aload         4
+      22: putfield      #49                 // Field layer:Lnet/minecraft/class_1921;
+      25: aload_0
+      26: aload         5
+      28: putfield      #51                 // Field fallbackSkin:Lnet/minecraft/class_2960;
+      31: aload_0
+      32: iload         6
+      34: putfield      #53                 // Field lightCoords:I
+      37: aload_0
+      38: iload         7
+      40: putfield      #55                 // Field overlayCoords:I
+      43: aload_0
+      44: iload         8
+      46: putfield      #57                 // Field tintedColor:I
+      49: aload_0
+      50: aload         9
+      52: putfield      #59                 // Field sprite:Lnet/minecraft/class_1058;
+      55: return
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #84,  0             // InvokeDynamic #0:toString:(Lcom/chuckegg/hytrackhud/Chams$Captured;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #89,  0             // InvokeDynamic #0:hashCode:(Lcom/chuckegg/hytrackhud/Chams$Captured;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #95,  0             // InvokeDynamic #0:equals:(Lcom/chuckegg/hytrackhud/Chams$Captured;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public net.minecraft.class_4587$class_4665 matricesEntry();
+    Code:
+       0: aload_0
+       1: getfield      #43                 // Field matricesEntry:Lnet/minecraft/class_4587$class_4665;
+       4: areturn
+
+  public net.minecraft.class_3879<?> model();
+    Code:
+       0: aload_0
+       1: getfield      #45                 // Field model:Lnet/minecraft/class_3879;
+       4: areturn
+
+  public java.lang.Object state();
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field state:Ljava/lang/Object;
+       4: areturn
+
+  public net.minecraft.class_1921 layer();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field layer:Lnet/minecraft/class_1921;
+       4: areturn
+
+  public net.minecraft.class_2960 fallbackSkin();
+    Code:
+       0: aload_0
+       1: getfield      #51                 // Field fallbackSkin:Lnet/minecraft/class_2960;
+       4: areturn
+
+  public int lightCoords();
+    Code:
+       0: aload_0
+       1: getfield      #53                 // Field lightCoords:I
+       4: ireturn
+
+  public int overlayCoords();
+    Code:
+       0: aload_0
+       1: getfield      #55                 // Field overlayCoords:I
+       4: ireturn
+
+  public int tintedColor();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field tintedColor:I
+       4: ireturn
+
+  public net.minecraft.class_1058 sprite();
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field sprite:Lnet/minecraft/class_1058;
+       4: areturn
+}

@@ -37,6 +37,13 @@ public static double x = 1.0;
 public static double y = 1.0;
 public static double scale = 1.0;
 
+public static String playerCountUrl = "";
+
+public static String overlayStatName = "general.level";
+public static String overlayApiMode = "partial-player";
+public static String overlaySuffixFormat = "";
+public static boolean overlayEnabled = true;
+
 public static double backgroundOpacity =
         0.25;
 
@@ -76,8 +83,8 @@ public static boolean infectedTracerEnabled =
 public static boolean alphaCalloutTitle =
         true;
 
-public static boolean boxEspEnabled =
-        false;
+public static boolean includeMobsEnabled =
+        true;
 
 public static boolean droppedBowBoxEnabled =
         true;
@@ -85,8 +92,23 @@ public static boolean droppedBowBoxEnabled =
 public static boolean disastersPowerupBoxEnabled =
         true;
 
+public static boolean disastersDigSiteEnabled =
+        true;
+
 public static boolean disastersPowerupTimerEnabled =
         true;
+
+public static boolean disastersPowerupTracerEnabled =
+        false;
+
+public static boolean disastersGateEnabled =
+        true;
+
+public static boolean staticFovEnabled =
+        false;
+
+public static int snapSecondKeyCode = -1;
+public static int snapThirdKeyCode = -1;
 
 public static boolean chamsEnabled =
         true;
@@ -96,6 +118,9 @@ public static boolean roleDetectionEnabled =
 
 public static boolean nametagEnabled =
         true;
+
+public static boolean useWorldSpaceRendering =
+        false;
 
 public static boolean nametagShadow =
         true;
@@ -107,6 +132,30 @@ public static boolean passiveMobEspEnabled =
         true;
 
 public static boolean antiBlindEnabled =
+        true;
+
+public static boolean clutchAssistEnabled =
+        false;
+
+public static float clutchAssistSpeed =
+        0.15f;
+
+public static double clutchAssistMinFall =
+        2.0;
+
+public static double clutchAssistMaxReach =
+        6.0;
+
+public static double clutchAssistPlaceReach =
+        3.0;
+
+public static int clutchAssistScanDepth =
+        5;
+
+public static int clutchAssistPredictionTicks =
+        4;
+
+public static boolean clutchAssistTrackTarget =
         true;
 
 public static boolean knifeTrackEnabled =
@@ -265,10 +314,15 @@ public static double oppositeHudScale =
         1.0;
 
 public static boolean debugLogging =
-        true;
+        false;
 
 public static final Map<String, Boolean> debugKeyToggles =
-        new LinkedHashMap<>();
+        new LinkedHashMap<String, Boolean>(16, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                return size() > 100;
+            }
+        };
 
 public static int espThickness =
         2;
@@ -327,11 +381,19 @@ public static String bowBoxOutlineColor =
 public static String powerupBoxOutlineColor =
         DEFAULT_POWERUP_BOX_OUTLINE;
 
+public static final String DEFAULT_POWERUP_TRACER_COLOR =
+        "#FFA500";
+
+public static String powerupTracerColor =
+        DEFAULT_POWERUP_TRACER_COLOR;
+
 public static double mfX = 1.0;
 public static double mfY = 10.0;
 public static double mfScale = 1.0;
 
 public static double nametagScale = 1.0;
+
+public static double disastersTimerScale = 1.0;
 
 public static double mfOpacity =
         0.25;
@@ -407,6 +469,36 @@ public static void load() {
                             .getAsDouble();
         }
 
+        if (json.has("playerCountUrl")) {
+            playerCountUrl =
+                    json.get("playerCountUrl")
+                            .getAsString();
+        }
+
+        if (json.has("overlayStatName")) {
+            overlayStatName =
+                    json.get("overlayStatName")
+                            .getAsString();
+        }
+
+        if (json.has("overlayApiMode")) {
+            overlayApiMode =
+                    json.get("overlayApiMode")
+                            .getAsString();
+        }
+
+        if (json.has("overlaySuffixFormat")) {
+            overlaySuffixFormat =
+                    json.get("overlaySuffixFormat")
+                            .getAsString();
+        }
+
+        if (json.has("overlayEnabled")) {
+            overlayEnabled =
+                    json.get("overlayEnabled")
+                            .getAsBoolean();
+        }
+
         if (json.has("renderEnabled")) {
             renderEnabled =
                     json.get("renderEnabled")
@@ -479,8 +571,12 @@ public static void load() {
                             .getAsBoolean();
         }
 
-        if (json.has("boxEspEnabled")) {
-            boxEspEnabled =
+        if (json.has("includeMobsEnabled")) {
+            includeMobsEnabled =
+                    json.get("includeMobsEnabled")
+                            .getAsBoolean();
+        } else if (json.has("boxEspEnabled")) {
+            includeMobsEnabled =
                     json.get("boxEspEnabled")
                             .getAsBoolean();
         }
@@ -497,11 +593,38 @@ public static void load() {
                             .getAsBoolean();
         }
 
+        if (json.has("disastersDigSiteEnabled")) {
+            disastersDigSiteEnabled =
+                    json.get("disastersDigSiteEnabled")
+                            .getAsBoolean();
+        }
+
         if (json.has("disastersPowerupTimerEnabled")) {
             disastersPowerupTimerEnabled =
                     json.get("disastersPowerupTimerEnabled")
                             .getAsBoolean();
         }
+
+        if (json.has("disastersPowerupTracerEnabled")) {
+            disastersPowerupTracerEnabled =
+                    json.get("disastersPowerupTracerEnabled")
+                            .getAsBoolean();
+        }
+
+        if (json.has("disastersGateEnabled")) {
+            disastersGateEnabled =
+                    json.get("disastersGateEnabled")
+                            .getAsBoolean();
+        }
+
+        if (json.has("staticFovEnabled")) {
+            staticFovEnabled =
+                    json.get("staticFovEnabled")
+                            .getAsBoolean();
+        }
+
+        if (json.has("snapSecondKeyCode")) snapSecondKeyCode = json.get("snapSecondKeyCode").getAsInt();
+        if (json.has("snapThirdKeyCode")) snapThirdKeyCode = json.get("snapThirdKeyCode").getAsInt();
 
         if (json.has("chamsEnabled")) {
             chamsEnabled =
@@ -518,6 +641,12 @@ public static void load() {
         if (json.has("nametagEnabled")) {
             nametagEnabled =
                     json.get("nametagEnabled")
+                            .getAsBoolean();
+        }
+
+        if (json.has("useWorldSpaceRendering")) {
+            useWorldSpaceRendering =
+                    json.get("useWorldSpaceRendering")
                             .getAsBoolean();
         }
 
@@ -542,6 +671,54 @@ public static void load() {
         if (json.has("antiBlindEnabled")) {
             antiBlindEnabled =
                     json.get("antiBlindEnabled")
+                            .getAsBoolean();
+        }
+
+        if (json.has("clutchAssistEnabled")) {
+            clutchAssistEnabled =
+                    json.get("clutchAssistEnabled")
+                            .getAsBoolean();
+        }
+
+        if (json.has("clutchAssistSpeed")) {
+            clutchAssistSpeed =
+                    json.get("clutchAssistSpeed")
+                            .getAsFloat();
+        }
+
+        if (json.has("clutchAssistMinFall")) {
+            clutchAssistMinFall =
+                    json.get("clutchAssistMinFall")
+                            .getAsDouble();
+        }
+
+        if (json.has("clutchAssistMaxReach")) {
+            clutchAssistMaxReach =
+                    json.get("clutchAssistMaxReach")
+                            .getAsDouble();
+        }
+
+        if (json.has("clutchAssistPlaceReach")) {
+            clutchAssistPlaceReach =
+                    json.get("clutchAssistPlaceReach")
+                            .getAsDouble();
+        }
+
+        if (json.has("clutchAssistScanDepth")) {
+            clutchAssistScanDepth =
+                    json.get("clutchAssistScanDepth")
+                            .getAsInt();
+        }
+
+        if (json.has("clutchAssistPredictionTicks")) {
+            clutchAssistPredictionTicks =
+                    json.get("clutchAssistPredictionTicks")
+                            .getAsInt();
+        }
+
+        if (json.has("clutchAssistTrackTarget")) {
+            clutchAssistTrackTarget =
+                    json.get("clutchAssistTrackTarget")
                             .getAsBoolean();
         }
 
@@ -934,6 +1111,12 @@ public static void load() {
                             .getAsString();
         }
 
+        if (json.has("powerupTracerColor")) {
+            powerupTracerColor =
+                    json.get("powerupTracerColor")
+                            .getAsString();
+        }
+
         if (json.has("mfX")) {
             mfX =
                     json.get("mfX")
@@ -961,6 +1144,12 @@ public static void load() {
         if (json.has("nametagScale")) {
             nametagScale =
                     json.get("nametagScale")
+                            .getAsDouble();
+        }
+
+        if (json.has("disastersTimerScale")) {
+            disastersTimerScale =
+                    json.get("disastersTimerScale")
                             .getAsDouble();
         }
 
@@ -1016,6 +1205,31 @@ public static void save() {
         json.addProperty(
                 "backgroundOpacity",
                 backgroundOpacity
+        );
+
+        json.addProperty(
+                "playerCountUrl",
+                playerCountUrl
+        );
+
+        json.addProperty(
+                "overlayStatName",
+                overlayStatName
+        );
+
+        json.addProperty(
+                "overlayApiMode",
+                overlayApiMode
+        );
+
+        json.addProperty(
+                "overlaySuffixFormat",
+                overlaySuffixFormat
+        );
+
+        json.addProperty(
+                "overlayEnabled",
+                overlayEnabled
         );
 
         json.addProperty(
@@ -1079,8 +1293,8 @@ public static void save() {
         );
 
         json.addProperty(
-                "boxEspEnabled",
-                boxEspEnabled
+                "includeMobsEnabled",
+                includeMobsEnabled
         );
 
         json.addProperty(
@@ -1094,9 +1308,32 @@ public static void save() {
         );
 
         json.addProperty(
+                "disastersDigSiteEnabled",
+                disastersDigSiteEnabled
+        );
+
+        json.addProperty(
                 "disastersPowerupTimerEnabled",
                 disastersPowerupTimerEnabled
         );
+
+        json.addProperty(
+                "disastersPowerupTracerEnabled",
+                disastersPowerupTracerEnabled
+        );
+
+        json.addProperty(
+                "disastersGateEnabled",
+                disastersGateEnabled
+        );
+
+        json.addProperty(
+                "staticFovEnabled",
+                staticFovEnabled
+        );
+
+        json.addProperty("snapSecondKeyCode", snapSecondKeyCode);
+        json.addProperty("snapThirdKeyCode", snapThirdKeyCode);
 
         json.addProperty(
                 "chamsEnabled",
@@ -1111,6 +1348,11 @@ public static void save() {
         json.addProperty(
                 "nametagEnabled",
                 nametagEnabled
+        );
+
+        json.addProperty(
+                "useWorldSpaceRendering",
+                useWorldSpaceRendering
         );
 
         json.addProperty(
@@ -1131,6 +1373,46 @@ public static void save() {
         json.addProperty(
                 "antiBlindEnabled",
                 antiBlindEnabled
+        );
+
+        json.addProperty(
+                "clutchAssistEnabled",
+                clutchAssistEnabled
+        );
+
+        json.addProperty(
+                "clutchAssistSpeed",
+                clutchAssistSpeed
+        );
+
+        json.addProperty(
+                "clutchAssistMinFall",
+                clutchAssistMinFall
+        );
+
+        json.addProperty(
+                "clutchAssistMaxReach",
+                clutchAssistMaxReach
+        );
+
+        json.addProperty(
+                "clutchAssistPlaceReach",
+                clutchAssistPlaceReach
+        );
+
+        json.addProperty(
+                "clutchAssistScanDepth",
+                clutchAssistScanDepth
+        );
+
+        json.addProperty(
+                "clutchAssistPredictionTicks",
+                clutchAssistPredictionTicks
+        );
+
+        json.addProperty(
+                "clutchAssistTrackTarget",
+                clutchAssistTrackTarget
         );
 
         json.addProperty(
@@ -1458,6 +1740,11 @@ public static void save() {
         );
 
         json.addProperty(
+                "powerupTracerColor",
+                powerupTracerColor
+        );
+
+        json.addProperty(
                 "mfX",
                 mfX
         );
@@ -1482,6 +1769,11 @@ public static void save() {
                 nametagScale
         );
 
+        json.addProperty(
+                "disastersTimerScale",
+                disastersTimerScale
+        );
+
         Files.writeString(
                 path,
                 GSON.toJson(json),
@@ -1503,6 +1795,11 @@ public static void reset() {
     x = 1.0;
     y = 1.0;
     scale = 1.0;
+    playerCountUrl = "";
+    overlayStatName = "general.level";
+    overlayApiMode = "partial-player";
+    overlaySuffixFormat = "";
+    overlayEnabled = true;
 
     backgroundOpacity =
             0.25;
@@ -1531,19 +1828,29 @@ public static void reset() {
 
     alphaCalloutTitle = true;
 
-    boxEspEnabled = false;
+    includeMobsEnabled = true;
 
     droppedBowBoxEnabled = true;
 
     disastersPowerupBoxEnabled = true;
 
+    disastersDigSiteEnabled = true;
+
     disastersPowerupTimerEnabled = true;
+
+    disastersPowerupTracerEnabled = false;
+
+    disastersGateEnabled = true;
+
+    staticFovEnabled = false;
 
     chamsEnabled = true;
 
     roleDetectionEnabled = true;
 
     nametagEnabled = true;
+
+    useWorldSpaceRendering = false;
 
     nametagShadow = true;
 
@@ -1585,6 +1892,8 @@ public static void reset() {
     mfOpacity = 0.25;
 
     nametagScale = 1.0;
+
+    disastersTimerScale = 1.0;
 
     save();
 }
@@ -1771,13 +2080,21 @@ public static void resetRender() {
 
     itemEspEnabled = true;
 
-    boxEspEnabled = false;
+    includeMobsEnabled = true;
 
     droppedBowBoxEnabled = true;
 
     disastersPowerupBoxEnabled = true;
 
+    disastersDigSiteEnabled = true;
+
     disastersPowerupTimerEnabled = true;
+
+    disastersPowerupTracerEnabled = false;
+
+    disastersGateEnabled = true;
+
+    staticFovEnabled = false;
 
     chamsEnabled = true;
 
@@ -1785,13 +2102,33 @@ public static void resetRender() {
 
     nametagEnabled = true;
 
+    useWorldSpaceRendering = false;
+
     nametagShadow = true;
 
     nametagScale = 1.0;
 
+    disastersTimerScale = 1.0;
+
     espThickness = 2;
 
     antiBlindEnabled = true;
+
+    clutchAssistEnabled = false;
+
+    clutchAssistSpeed = 0.15f;
+
+    clutchAssistMinFall = 2.0;
+
+    clutchAssistMaxReach = 6.0;
+
+    clutchAssistPlaceReach = 3.0;
+
+    clutchAssistScanDepth = 5;
+
+    clutchAssistPredictionTicks = 4;
+
+    clutchAssistTrackTarget = true;
 
     save();
 }
@@ -1973,10 +2310,25 @@ private static void clamp() {
                 DEFAULT_POWERUP_BOX_OUTLINE;
     }
 
+    if (powerupTracerColor == null ||
+            !powerupTracerColor.matches(
+                    "#[0-9a-fA-F]{6}"
+            )) {
+
+        powerupTracerColor =
+                DEFAULT_POWERUP_TRACER_COLOR;
+    }
+
     nametagScale =
             Math.max(
                     0.05,
                     Math.min(2.0, nametagScale)
+            );
+
+    disastersTimerScale =
+            Math.max(
+                    0.25,
+                    Math.min(5.0, disastersTimerScale)
             );
 
     if (lobbyCommand == null ||
@@ -2182,6 +2534,14 @@ public static int getPowerupBoxOutline() {
 
     return parseRgb(
             powerupBoxOutlineColor,
+            0xFFA500
+    );
+}
+
+public static int getPowerupTracerColor() {
+
+    return parseRgb(
+            powerupTracerColor,
             0xFFA500
     );
 }

@@ -1,0 +1,40 @@
+﻿Compiled from "MurdererFinderConfigScreen.java"
+class com.chuckegg.hytrackhud.MurdererFinderConfigScreen$1 extends com.chuckegg.hytrackhud.HyTrackConfigScreen$ConfigSlider {
+  com.chuckegg.hytrackhud.MurdererFinderConfigScreen$1(com.chuckegg.hytrackhud.MurdererFinderConfigScreen, int, int, int, int, double);
+    Code:
+       0: aload_0
+       1: iload_2
+       2: iload_3
+       3: iload         4
+       5: iload         5
+       7: dload         6
+       9: invokespecial #24                 // Method com/chuckegg/hytrackhud/HyTrackConfigScreen$ConfigSlider."<init>":(IIIID)V
+      12: return
+
+  protected void method_25346();
+    Code:
+       0: aload_0
+       1: ldc           #32                 // String Scale: %.2fx
+       3: iconst_1
+       4: anewarray     #34                 // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: getstatic     #39                 // Field com/chuckegg/hytrackhud/HyTrackConfig.mfScale:D
+      12: invokestatic  #45                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      15: aastore
+      16: invokestatic  #51                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      19: invokestatic  #57                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      22: invokevirtual #61                 // Method method_25355:(Lnet/minecraft/class_2561;)V
+      25: return
+
+  protected void method_25344();
+    Code:
+       0: ldc2_w        #63                 // double 0.5d
+       3: aload_0
+       4: getfield      #67                 // Field field_22753:D
+       7: ldc2_w        #68                 // double 2.0d
+      10: dmul
+      11: dadd
+      12: putstatic     #39                 // Field com/chuckegg/hytrackhud/HyTrackConfig.mfScale:D
+      15: return
+}

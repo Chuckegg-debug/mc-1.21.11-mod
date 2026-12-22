@@ -1,0 +1,6 @@
+﻿Compiled from "TextureSpecAccessor.java"
+public interface com.chuckegg.hytrackhud.mixin.TextureSpecAccessor {
+  public abstract net.minecraft.class_2960 hytrack$getLocation();
+
+  public abstract java.util.function.Supplier<net.minecraft.class_12137> hytrack$getSampler();
+}

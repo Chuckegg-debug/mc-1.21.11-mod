@@ -85,25 +85,30 @@ public final class AutoLobby {
             return;
         }
 
-        String text =
+        String commandText =
+                command.startsWith("/")
+                        ? command.substring(1)
+                        : command;
+
+        String displayText =
                 command.startsWith("/")
                         ? command
                         : "/" + command;
 
         client.player.sendMessage(
                 Text.literal(
-                        "[AutoLobby] Sending: " + text
+                        "[AutoLobby] Sending: " + displayText
                 ),
                 false
         );
 
         client.player.networkHandler
-                .sendChatMessage(text);
+                .sendChatCommand(commandText);
 
         DebugLog.log(
                 "auto_lobby",
                 "sent lobby command: "
-                        + text
+                        + displayText
                         + " reason="
                         + reason
         );
@@ -621,7 +626,8 @@ public final class AutoLobby {
     }
 
     public static void render(
-            DrawContext context
+            DrawContext context,
+            float tickDelta
     ) {
 
         MinecraftClient client =
@@ -713,5 +719,9 @@ public final class AutoLobby {
 
             prev = cam;
         }
+    }
+
+    public static void renderWorld(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext context) {
+        return;
     }
 }

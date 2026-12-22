@@ -93,16 +93,30 @@ private static <S> void hytrack$chams(
         return;
     }
 
-    if (!(command.state()
-            instanceof PlayerEntityRenderState state)) {
+    Object cmdState = command.state();
+
+    boolean isDragon = cmdState instanceof net.minecraft.client.render.entity.state.EnderDragonEntityRenderState;
+    boolean isLiving = cmdState instanceof net.minecraft.client.render.entity.state.LivingEntityRenderState;
+
+    if (!isDragon && !isLiving) {
         return;
     }
+
+    net.minecraft.client.render.entity.state.EntityRenderState state =
+            (net.minecraft.client.render.entity.state.EntityRenderState) cmdState;
 
     MinecraftClient client =
             MinecraftClient.getInstance();
 
-    if (client.player != null
-            && state.id == client.player.getId()) {
+    if (cmdState instanceof PlayerEntityRenderState playerState
+            && client.player != null
+            && playerState.id == client.player.getId()) {
+        return;
+    }
+
+    // Only capture mobs when Include Mobs is enabled (passive/hostile already gated by outlineColor)
+    if (!(cmdState instanceof PlayerEntityRenderState)
+            && !HyTrackConfig.includeMobsEnabled) {
         return;
     }
 
@@ -133,13 +147,28 @@ private static <S> void hytrack$chams(
         return;
     }
 
+    Identifier fallbackTexture = null;
+    if (state instanceof PlayerEntityRenderState playerState) {
+        try {
+            fallbackTexture = playerState.skinTextures
+                    .body()
+                    .texturePath();
+        } catch (Throwable ignored) {
+        }
+    }
+
     Identifier texture =
             hytrack$layerTexture(
                     layer,
-                    state.skinTextures
-                            .body()
-                            .texturePath()
+                    fallbackTexture
             );
+
+    if (texture == null && fallbackTexture == null) {
+        return;
+    }
+    if (texture == null) {
+        texture = fallbackTexture;
+    }
 
     DebugLog.log(
             "chams_tex",
@@ -154,14 +183,22 @@ private static <S> void hytrack$chams(
             )
     );
 
+    Identifier captureFallback = fallbackTexture;
+    if (captureFallback == null && state instanceof PlayerEntityRenderState ps) {
+        try {
+            captureFallback = ps.skinTextures
+                    .body()
+                    .texturePath();
+        } catch (Throwable ignored) {
+        }
+    }
+
     Chams.capture(
             command.matricesEntry(),
             command.model(),
             command.state(),
             layer,
-            state.skinTextures
-                    .body()
-                    .texturePath(),
+            captureFallback,
             command.lightCoords(),
             command.overlayCoords(),
             command.tintedColor(),

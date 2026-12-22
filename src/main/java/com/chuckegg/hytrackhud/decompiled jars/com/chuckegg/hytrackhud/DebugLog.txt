@@ -1,0 +1,61 @@
+﻿Compiled from "DebugLog.java"
+public final class com.chuckegg.hytrackhud.DebugLog {
+  private static final org.slf4j.Logger LOGGER;
+
+  private static final java.util.Map<java.lang.String, java.lang.Long> LAST_LOGGED;
+
+  private com.chuckegg.hytrackhud.DebugLog();
+    Code:
+       0: aload_0
+       1: invokespecial #14                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void log(java.lang.String, java.lang.String);
+    Code:
+       0: getstatic     #26                 // Field com/chuckegg/hytrackhud/HyTrackConfig.debugLogging:Z
+       3: ifne          7
+       6: return
+       7: aload_0
+       8: invokestatic  #30                 // Method com/chuckegg/hytrackhud/HyTrackConfig.debugKeyEnabled:(Ljava/lang/String;)Z
+      11: ifne          15
+      14: return
+      15: invokestatic  #36                 // Method java/lang/System.currentTimeMillis:()J
+      18: lstore_2
+      19: getstatic     #38                 // Field LAST_LOGGED:Ljava/util/Map;
+      22: aload_0
+      23: invokeinterface #44,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      28: checkcast     #46                 // class java/lang/Long
+      31: astore        4
+      33: aload         4
+      35: ifnull        53
+      38: lload_2
+      39: aload         4
+      41: invokevirtual #49                 // Method java/lang/Long.longValue:()J
+      44: lsub
+      45: ldc2_w        #50                 // long 2000l
+      48: lcmp
+      49: ifge          53
+      52: return
+      53: getstatic     #38                 // Field LAST_LOGGED:Ljava/util/Map;
+      56: aload_0
+      57: lload_2
+      58: invokestatic  #55                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      61: invokeinterface #59,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      66: pop
+      67: getstatic     #61                 // Field LOGGER:Lorg/slf4j/Logger;
+      70: ldc           #63                 // String [HyTrack] [{}] {}
+      72: aload_0
+      73: aload_1
+      74: invokeinterface #69,  4           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      79: return
+
+  static {};
+    Code:
+       0: invokestatic  #81                 // Method com/mojang/logging/LogUtils.getLogger:()Lorg/slf4j/Logger;
+       3: putstatic     #61                 // Field LOGGER:Lorg/slf4j/Logger;
+       6: new           #83                 // class java/util/concurrent/ConcurrentHashMap
+       9: dup
+      10: invokespecial #84                 // Method java/util/concurrent/ConcurrentHashMap."<init>":()V
+      13: putstatic     #38                 // Field LAST_LOGGED:Ljava/util/Map;
+      16: return
+}

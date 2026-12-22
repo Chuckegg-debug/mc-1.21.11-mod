@@ -1,0 +1,35 @@
+﻿Compiled from "RenderConfigScreen.java"
+class com.chuckegg.hytrackhud.RenderConfigScreen$2 extends com.chuckegg.hytrackhud.HyTrackConfigScreen$ConfigSlider {
+  com.chuckegg.hytrackhud.RenderConfigScreen$2(com.chuckegg.hytrackhud.RenderConfigScreen, int, int, int, int, double);
+    Code:
+       0: aload_0
+       1: iload_2
+       2: iload_3
+       3: iload         4
+       5: iload         5
+       7: dload         6
+       9: invokespecial #29                 // Method com/chuckegg/hytrackhud/HyTrackConfigScreen$ConfigSlider."<init>":(IIIID)V
+      12: return
+
+  protected void method_25346();
+    Code:
+       0: aload_0
+       1: getstatic     #40                 // Field com/chuckegg/hytrackhud/HyTrackConfig.espThickness:I
+       4: invokedynamic #52,  0             // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+       9: invokestatic  #58                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      12: invokevirtual #62                 // Method method_25355:(Lnet/minecraft/class_2561;)V
+      15: return
+
+  protected void method_25344();
+    Code:
+       0: iconst_1
+       1: aload_0
+       2: getfield      #66                 // Field field_22753:D
+       5: ldc2_w        #67                 // double 5.0d
+       8: dmul
+       9: invokestatic  #74                 // Method java/lang/Math.round:(D)J
+      12: l2i
+      13: iadd
+      14: putstatic     #40                 // Field com/chuckegg/hytrackhud/HyTrackConfig.espThickness:I
+      17: return
+}

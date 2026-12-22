@@ -2107,11 +2107,16 @@ private static void scanOnboardEntities(
 }
 
 public static void render(
-        DrawContext context
+        DrawContext context,
+        float tickDelta
 ) {
 
     MinecraftClient client =
             MinecraftClient.getInstance();
+
+    if (!HyTrackConfig.sheepWarsEnabled) {
+        return;
+    }
 
     if (!cachedActive) {
         return;
@@ -2138,9 +2143,7 @@ public static void render(
 
     if (HyTrackConfig.onboardTracer) {
 
-    float tickDelta =
-            client.getRenderTickCounter()
-                    .getTickProgress(false);
+    // Removed manual tickDelta calculation as it is now passed as an argument
 
 
 
@@ -2565,6 +2568,10 @@ private static void drawHudBox(
     }
 
     context.getMatrices().popMatrix();
+}
+
+public static void renderWorld(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext context) {
+    return;
 }
 
 }

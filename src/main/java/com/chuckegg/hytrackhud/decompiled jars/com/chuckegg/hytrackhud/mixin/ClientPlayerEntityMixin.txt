@@ -1,0 +1,196 @@
+﻿Compiled from "ClientPlayerEntityMixin.java"
+public abstract class com.chuckegg.hytrackhud.mixin.ClientPlayerEntityMixin {
+  private int field_3934;
+
+  public com.chuckegg.hytrackhud.mixin.ClientPlayerEntityMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$noJumpDelay(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: getstatic     #37                 // Field com/chuckegg/hytrackhud/HyTrackConfig.noJumpDelay:Z
+       3: ifne          7
+       6: return
+       7: aload_0
+       8: checkcast     #39                 // class net/minecraft/class_746
+      11: astore_2
+      12: invokestatic  #45                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      15: astore_3
+      16: aload_3
+      17: getfield      #48                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      20: ifnull        58
+      23: aload_3
+      24: getfield      #52                 // Field net/minecraft/class_310.field_1690:Lnet/minecraft/class_315;
+      27: getfield      #58                 // Field net/minecraft/class_315.field_1903:Lnet/minecraft/class_304;
+      30: invokevirtual #64                 // Method net/minecraft/class_304.method_1434:()Z
+      33: ifeq          58
+      36: aload_2
+      37: invokevirtual #67                 // Method net/minecraft/class_746.method_24828:()Z
+      40: ifeq          58
+      43: aload_0
+      44: checkcast     #69                 // class com/chuckegg/hytrackhud/mixin/LivingEntityAccessor
+      47: iconst_0
+      48: invokeinterface #73,  2           // InterfaceMethod com/chuckegg/hytrackhud/mixin/LivingEntityAccessor.setJumpingCooldown:(I)V
+      53: aload_0
+      54: iconst_0
+      55: putfield      #75                 // Field field_3934:I
+      58: return
+
+  private void hytrack$prioritizeBlackHoles(float, net.minecraft.class_1297, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.class_239>);
+    Code:
+       0: getstatic     #92                 // Field com/chuckegg/hytrackhud/HyTrackConfig.prioritizeBlackHoles:Z
+       3: ifne          7
+       6: return
+       7: aload_0
+       8: checkcast     #39                 // class net/minecraft/class_746
+      11: astore        4
+      13: aload_3
+      14: invokevirtual #98                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+      17: checkcast     #12                 // class net/minecraft/class_239
+      20: astore        5
+      22: aload         5
+      24: invokevirtual #102                // Method net/minecraft/class_239.method_17783:()Lnet/minecraft/class_239$class_240;
+      27: getstatic     #106                // Field net/minecraft/class_239$class_240.field_1331:Lnet/minecraft/class_239$class_240;
+      30: if_acmpne     69
+      33: aload         5
+      35: checkcast     #108                // class net/minecraft/class_3966
+      38: astore        6
+      40: aload         6
+      42: invokevirtual #112                // Method net/minecraft/class_3966.method_17782:()Lnet/minecraft/class_1297;
+      45: instanceof    #114                // class net/minecraft/class_1472
+      48: ifeq          69
+      51: aload         6
+      53: invokevirtual #112                // Method net/minecraft/class_3966.method_17782:()Lnet/minecraft/class_1297;
+      56: checkcast     #114                // class net/minecraft/class_1472
+      59: invokevirtual #118                // Method net/minecraft/class_1472.method_6633:()Lnet/minecraft/class_1767;
+      62: getstatic     #124                // Field net/minecraft/class_1767.field_7963:Lnet/minecraft/class_1767;
+      65: if_acmpne     69
+      68: return
+      69: aload         4
+      71: fload_1
+      72: invokestatic  #128                // Method hytrack$findBlackHoleSheep:(Lnet/minecraft/class_746;F)Lnet/minecraft/class_1297;
+      75: astore        6
+      77: aload         6
+      79: ifnull        117
+      82: aload_3
+      83: new           #108                // class net/minecraft/class_3966
+      86: dup
+      87: aload         6
+      89: new           #130                // class net/minecraft/class_243
+      92: dup
+      93: aload         6
+      95: invokevirtual #136                // Method net/minecraft/class_1297.method_23317:()D
+      98: aload         6
+     100: invokevirtual #139                // Method net/minecraft/class_1297.method_23318:()D
+     103: aload         6
+     105: invokevirtual #142                // Method net/minecraft/class_1297.method_23321:()D
+     108: invokespecial #145                // Method net/minecraft/class_243."<init>":(DDD)V
+     111: invokespecial #148                // Method net/minecraft/class_3966."<init>":(Lnet/minecraft/class_1297;Lnet/minecraft/class_243;)V
+     114: invokevirtual #152                // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     117: return
+
+  private static net.minecraft.class_1297 hytrack$findBlackHoleSheep(net.minecraft.class_746, float);
+    Code:
+       0: invokestatic  #45                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+       3: astore_2
+       4: aload_2
+       5: getfield      #165                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+       8: ifnonnull     13
+      11: aconst_null
+      12: areturn
+      13: aload_0
+      14: invokevirtual #169                // Method net/minecraft/class_746.method_33571:()Lnet/minecraft/class_243;
+      17: astore_3
+      18: aload_0
+      19: fload_1
+      20: invokevirtual #173                // Method net/minecraft/class_746.method_5828:(F)Lnet/minecraft/class_243;
+      23: astore        4
+      25: aload_0
+      26: invokevirtual #176                // Method net/minecraft/class_746.method_55755:()D
+      29: dstore        5
+      31: aconst_null
+      32: astore        7
+      34: dload         5
+      36: dstore        8
+      38: aload_2
+      39: getfield      #165                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      42: invokevirtual #182                // Method net/minecraft/class_638.method_18112:()Ljava/lang/Iterable;
+      45: invokeinterface #188,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      50: astore        10
+      52: aload         10
+      54: invokeinterface #193,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      59: ifeq          221
+      62: aload         10
+      64: invokeinterface #196,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      69: checkcast     #132                // class net/minecraft/class_1297
+      72: astore        11
+      74: aload         11
+      76: instanceof    #114                // class net/minecraft/class_1472
+      79: ifeq          52
+      82: aload         11
+      84: checkcast     #114                // class net/minecraft/class_1472
+      87: astore        12
+      89: aload         12
+      91: invokevirtual #118                // Method net/minecraft/class_1472.method_6633:()Lnet/minecraft/class_1767;
+      94: getstatic     #124                // Field net/minecraft/class_1767.field_7963:Lnet/minecraft/class_1767;
+      97: if_acmpeq     103
+     100: goto          52
+     103: aload         11
+     105: invokevirtual #200                // Method net/minecraft/class_1297.method_5829:()Lnet/minecraft/class_238;
+     108: astore        13
+     110: ldc2_w        #201                // double 0.05d
+     113: dstore        14
+     115: ldc2_w        #201                // double 0.05d
+     118: dstore        16
+     120: dload         16
+     122: dload         5
+     124: dcmpg
+     125: ifgt          218
+     128: aload_3
+     129: aload         4
+     131: getfield      #208                // Field net/minecraft/class_243.field_1352:D
+     134: dload         16
+     136: dmul
+     137: aload         4
+     139: getfield      #211                // Field net/minecraft/class_243.field_1351:D
+     142: dload         16
+     144: dmul
+     145: aload         4
+     147: getfield      #214                // Field net/minecraft/class_243.field_1350:D
+     150: dload         16
+     152: dmul
+     153: invokevirtual #218                // Method net/minecraft/class_243.method_1031:(DDD)Lnet/minecraft/class_243;
+     156: astore        18
+     158: aload         13
+     160: aload         18
+     162: getfield      #208                // Field net/minecraft/class_243.field_1352:D
+     165: aload         18
+     167: getfield      #211                // Field net/minecraft/class_243.field_1351:D
+     170: aload         18
+     172: getfield      #214                // Field net/minecraft/class_243.field_1350:D
+     175: invokevirtual #222                // Method net/minecraft/class_238.method_1008:(DDD)Z
+     178: ifeq          208
+     181: aload_3
+     182: aload         18
+     184: invokevirtual #226                // Method net/minecraft/class_243.method_1022:(Lnet/minecraft/class_243;)D
+     187: dstore        19
+     189: dload         19
+     191: dload         8
+     193: dcmpg
+     194: ifge          218
+     197: dload         19
+     199: dstore        8
+     201: aload         11
+     203: astore        7
+     205: goto          218
+     208: dload         16
+     210: dload         14
+     212: dadd
+     213: dstore        16
+     215: goto          120
+     218: goto          52
+     221: aload         7
+     223: areturn
+}

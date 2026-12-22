@@ -1,0 +1,6 @@
+﻿Compiled from "ShaderLoaderAccessor.java"
+public interface com.chuckegg.hytrackhud.mixin.ShaderLoaderAccessor {
+  public abstract net.minecraft.class_1060 getTextureManager();
+
+  public abstract net.minecraft.class_11278 getProjectionMatrix();
+}

@@ -1,0 +1,1537 @@
+﻿Compiled from "MurdererFinder.java"
+public final class com.chuckegg.hytrackhud.MurdererFinder {
+  private static final java.lang.String ITEMS_RESOURCE;
+
+  private static final int COLOR_HEADER;
+
+  private static final int COLOR_MURDERER;
+
+  private static final int COLOR_BOW;
+
+  private static final int COLOR_INFECTED;
+
+  public static final java.util.Set<java.lang.String> MURDER_ITEM_PATHS;
+
+  public static final java.util.Set<java.lang.String> MURDERERS;
+
+  public static final java.util.Set<java.lang.String> BOW_HOLDERS;
+
+  public static final java.util.Set<java.lang.String> INFECTED;
+
+  public static final int ROLE_UNKNOWN;
+
+  public static final int ROLE_MURDERER;
+
+  public static final int ROLE_CREW;
+
+  private static final java.util.regex.Pattern ALPHA_REVEALED_PATTERN;
+
+  private static net.minecraft.class_638 lastWorld;
+
+  private static boolean lastInfectionMode;
+
+  private static int cachedRole;
+
+  private static long cachedRoleTime;
+
+  public static int lastHudX;
+
+  public static int lastHudBottom;
+
+  private com.chuckegg.hytrackhud.MurdererFinder();
+    Code:
+       0: aload_0
+       1: invokespecial #60                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static java.nio.file.Path getItemsPath();
+    Code:
+       0: invokestatic  #70                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+       3: astore_0
+       4: aload_0
+       5: getfield      #74                 // Field net/minecraft/class_310.field_1697:Ljava/io/File;
+       8: invokevirtual #79                 // Method java/io/File.toPath:()Ljava/nio/file/Path;
+      11: ldc           #81                 // String config
+      13: invokeinterface #87,  2           // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      18: ldc           #89                 // String murderer_items.txt
+      20: invokeinterface #87,  2           // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      25: areturn
+
+  public static void init();
+    Code:
+       0: invokestatic  #96                 // Method getItemsPath:()Ljava/nio/file/Path;
+       3: astore_0
+       4: aload_0
+       5: iconst_0
+       6: anewarray     #98                 // class java/nio/file/LinkOption
+       9: invokestatic  #104                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+      12: ifne          50
+      15: invokestatic  #108                // Method readBundledDefault:()Ljava/lang/String;
+      18: astore_1
+      19: aload_1
+      20: ifnull        50
+      23: aload_0
+      24: invokeinterface #111,  1          // InterfaceMethod java/nio/file/Path.getParent:()Ljava/nio/file/Path;
+      29: iconst_0
+      30: anewarray     #113                // class java/nio/file/attribute/FileAttribute
+      33: invokestatic  #117                // Method java/nio/file/Files.createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+      36: pop
+      37: aload_0
+      38: aload_1
+      39: getstatic     #123                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      42: iconst_0
+      43: anewarray     #125                // class java/nio/file/OpenOption
+      46: invokestatic  #129                // Method java/nio/file/Files.writeString:(Ljava/nio/file/Path;Ljava/lang/CharSequence;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
+      49: pop
+      50: invokestatic  #132                // Method loadItems:()V
+      53: goto          57
+      56: astore_1
+      57: return
+    Exception table:
+       from    to  target type
+           4    53    56   Class java/lang/Exception
+
+  private static java.lang.String readBundledDefault();
+    Code:
+       0: ldc           #2                  // class com/chuckegg/hytrackhud/MurdererFinder
+       2: invokevirtual #143                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+       5: ldc           #24                 // String assets/hytrack_player_count/murderer_items.txt
+       7: invokevirtual #149                // Method java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      10: astore_0
+      11: aload_0
+      12: ifnonnull     27
+      15: aconst_null
+      16: astore_1
+      17: aload_0
+      18: ifnull        25
+      21: aload_0
+      22: invokevirtual #154                // Method java/io/InputStream.close:()V
+      25: aload_1
+      26: areturn
+      27: new           #156                // class java/lang/String
+      30: dup
+      31: aload_0
+      32: invokevirtual #160                // Method java/io/InputStream.readAllBytes:()[B
+      35: getstatic     #123                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      38: invokespecial #163                // Method java/lang/String."<init>":([BLjava/nio/charset/Charset;)V
+      41: astore_1
+      42: aload_0
+      43: ifnull        50
+      46: aload_0
+      47: invokevirtual #154                // Method java/io/InputStream.close:()V
+      50: aload_1
+      51: areturn
+      52: astore_1
+      53: aload_0
+      54: ifnull        70
+      57: aload_0
+      58: invokevirtual #154                // Method java/io/InputStream.close:()V
+      61: goto          70
+      64: astore_2
+      65: aload_1
+      66: aload_2
+      67: invokevirtual #167                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+      70: aload_1
+      71: athrow
+      72: astore_0
+      73: aconst_null
+      74: areturn
+    Exception table:
+       from    to  target type
+          11    17    52   Class java/lang/Throwable
+          27    42    52   Class java/lang/Throwable
+          57    61    64   Class java/lang/Throwable
+           0    25    72   Class java/lang/Exception
+          27    50    72   Class java/lang/Exception
+          52    72    72   Class java/lang/Exception
+
+  public static void loadItems();
+    Code:
+       0: invokestatic  #96                 // Method getItemsPath:()Ljava/nio/file/Path;
+       3: astore_0
+       4: getstatic     #173                // Field MURDER_ITEM_PATHS:Ljava/util/Set;
+       7: invokeinterface #178,  1          // InterfaceMethod java/util/Set.clear:()V
+      12: aload_0
+      13: getstatic     #123                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      16: invokestatic  #182                // Method java/nio/file/Files.readAllLines:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;)Ljava/util/List;
+      19: invokeinterface #188,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      24: astore_1
+      25: aload_1
+      26: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      31: ifeq          81
+      34: aload_1
+      35: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      40: checkcast     #156                // class java/lang/String
+      43: astore_2
+      44: aload_2
+      45: invokevirtual #201                // Method java/lang/String.trim:()Ljava/lang/String;
+      48: astore_3
+      49: aload_3
+      50: invokevirtual #204                // Method java/lang/String.isEmpty:()Z
+      53: ifne          25
+      56: aload_3
+      57: ldc           #206                // String #
+      59: invokevirtual #210                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      62: ifeq          68
+      65: goto          25
+      68: getstatic     #173                // Field MURDER_ITEM_PATHS:Ljava/util/Set;
+      71: aload_3
+      72: invokeinterface #214,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      77: pop
+      78: goto          25
+      81: goto          85
+      84: astore_1
+      85: return
+    Exception table:
+       from    to  target type
+           4    81    84   Class java/lang/Exception
+
+  public static void clear();
+    Code:
+       0: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+       3: invokeinterface #178,  1          // InterfaceMethod java/util/Set.clear:()V
+       8: getstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+      11: invokeinterface #178,  1          // InterfaceMethod java/util/Set.clear:()V
+      16: getstatic     #222                // Field INFECTED:Ljava/util/Set;
+      19: invokeinterface #178,  1          // InterfaceMethod java/util/Set.clear:()V
+      24: iconst_0
+      25: putstatic     #224                // Field cachedRole:I
+      28: lconst_0
+      29: putstatic     #226                // Field cachedRoleTime:J
+      32: return
+
+  public static void onChatMessage(java.lang.String);
+    Code:
+       0: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+       3: ifne          7
+       6: return
+       7: aload_0
+       8: ldc           #236                // String (?i)\\\\u00A7.
+      10: ldc           #238                // String
+      12: invokevirtual #242                // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      15: astore_1
+      16: getstatic     #244                // Field ALPHA_REVEALED_PATTERN:Ljava/util/regex/Pattern;
+      19: aload_1
+      20: invokevirtual #250                // Method java/util/regex/Pattern.matcher:(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
+      23: astore_2
+      24: aload_2
+      25: invokevirtual #255                // Method java/util/regex/Matcher.find:()Z
+      28: ifne          32
+      31: return
+      32: aload_2
+      33: iconst_1
+      34: invokevirtual #259                // Method java/util/regex/Matcher.group:(I)Ljava/lang/String;
+      37: invokevirtual #201                // Method java/lang/String.trim:()Ljava/lang/String;
+      40: astore_3
+      41: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+      44: aload_3
+      45: invokeinterface #214,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      50: ifne          54
+      53: return
+      54: ldc_w         #261                // String alpha_revealed
+      57: aload_3
+      58: invokedynamic #273,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      63: invokestatic  #279                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+      66: invokestatic  #70                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      69: astore        4
+      71: aload         4
+      73: getfield      #283                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      76: ifnull        87
+      79: aload         4
+      81: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      84: ifnonnull     88
+      87: return
+      88: aconst_null
+      89: astore        5
+      91: aload         4
+      93: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      96: invokevirtual #292                // Method net/minecraft/class_638.method_18456:()Ljava/util/List;
+      99: invokeinterface #188,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     104: astore        6
+     106: aload         6
+     108: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     113: ifeq          162
+     116: aload         6
+     118: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     123: checkcast     #294                // class net/minecraft/class_1657
+     126: astore        7
+     128: aload         7
+     130: invokevirtual #298                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+     133: astore        8
+     135: aload         8
+     137: ifnull        159
+     140: aload_3
+     141: aload         8
+     143: invokevirtual #303                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     146: invokevirtual #306                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+     149: ifeq          159
+     152: aload         7
+     154: astore        5
+     156: goto          162
+     159: goto          106
+     162: aload         5
+     164: ifnull        175
+     167: aload         5
+     169: invokevirtual #310                // Method net/minecraft/class_1657.method_6047:()Lnet/minecraft/class_1799;
+     172: goto          178
+     175: getstatic     #316                // Field net/minecraft/class_1799.field_8037:Lnet/minecraft/class_1799;
+     178: astore        6
+     180: aload         5
+     182: ifnull        195
+     185: aload         4
+     187: aload         5
+     189: aload         6
+     191: iconst_1
+     192: invokestatic  #320                // Method sendFlagAlert:(Lnet/minecraft/class_310;Lnet/minecraft/class_1657;Lnet/minecraft/class_1799;Z)V
+     195: return
+
+  public static int getSelfRole(net.minecraft.class_310);
+    Code:
+       0: invokestatic  #337                // Method java/lang/System.currentTimeMillis:()J
+       3: lstore_1
+       4: lload_1
+       5: getstatic     #226                // Field cachedRoleTime:J
+       8: lsub
+       9: ldc2_w        #338                // long 1000l
+      12: lcmp
+      13: ifle          41
+      16: lload_1
+      17: putstatic     #226                // Field cachedRoleTime:J
+      20: aload_0
+      21: invokestatic  #342                // Method parseSelfRole:(Lnet/minecraft/class_310;)I
+      24: putstatic     #224                // Field cachedRole:I
+      27: ldc_w         #344                // String self_role
+      30: getstatic     #224                // Field cachedRole:I
+      33: invokedynamic #348,  0            // InvokeDynamic #1:makeConcatWithConstants:(I)Ljava/lang/String;
+      38: invokestatic  #279                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+      41: getstatic     #224                // Field cachedRole:I
+      44: ireturn
+
+  private static int parseSelfRole(net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+       4: ifnonnull     9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      13: invokevirtual #353                // Method net/minecraft/class_638.method_8428:()Lnet/minecraft/class_269;
+      16: astore_1
+      17: aload_1
+      18: getstatic     #359                // Field net/minecraft/class_8646.field_45157:Lnet/minecraft/class_8646;
+      21: invokevirtual #365                // Method net/minecraft/class_269.method_1189:(Lnet/minecraft/class_8646;)Lnet/minecraft/class_266;
+      24: astore_2
+      25: aload_2
+      26: ifnonnull     31
+      29: iconst_0
+      30: ireturn
+      31: aload_1
+      32: aload_2
+      33: invokevirtual #371                // Method net/minecraft/class_269.method_1184:(Lnet/minecraft/class_266;)Ljava/util/Collection;
+      36: invokeinterface #374,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      41: astore_3
+      42: aload_3
+      43: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      48: ifeq          84
+      51: aload_3
+      52: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      57: checkcast     #376                // class net/minecraft/class_9011
+      60: astore        4
+      62: aload_1
+      63: aload         4
+      65: invokestatic  #380                // Method hytrack$sidebarLine:(Lnet/minecraft/class_269;Lnet/minecraft/class_9011;)Ljava/lang/String;
+      68: invokestatic  #384                // Method roleFromLine:(Ljava/lang/String;)I
+      71: istore        5
+      73: iload         5
+      75: ifeq          81
+      78: iload         5
+      80: ireturn
+      81: goto          42
+      84: aload_2
+      85: invokevirtual #388                // Method net/minecraft/class_266.method_1114:()Lnet/minecraft/class_2561;
+      88: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      93: invokestatic  #384                // Method roleFromLine:(Ljava/lang/String;)I
+      96: ireturn
+
+  private static java.lang.String hytrack$sidebarLine(net.minecraft.class_269, net.minecraft.class_9011);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #403                // Method net/minecraft/class_9011.comp_2127:()Ljava/lang/String;
+       5: invokevirtual #407                // Method net/minecraft/class_269.method_1164:(Ljava/lang/String;)Lnet/minecraft/class_268;
+       8: astore_2
+       9: aload_2
+      10: aload_1
+      11: invokevirtual #410                // Method net/minecraft/class_9011.method_55387:()Lnet/minecraft/class_2561;
+      14: invokestatic  #416                // Method net/minecraft/class_268.method_1142:(Lnet/minecraft/class_270;Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+      17: invokevirtual #419                // Method net/minecraft/class_5250.getString:()Ljava/lang/String;
+      20: areturn
+
+  private static int roleFromLine(java.lang.String);
+    Code:
+       0: aload_0
+       1: getstatic     #427                // Field java/util/Locale.ROOT:Ljava/util/Locale;
+       4: invokevirtual #431                // Method java/lang/String.toLowerCase:(Ljava/util/Locale;)Ljava/lang/String;
+       7: astore_1
+       8: aload_1
+       9: ldc_w         #432                // String role
+      12: invokevirtual #435                // Method java/lang/String.indexOf:(Ljava/lang/String;)I
+      15: istore_2
+      16: iload_2
+      17: ifge          22
+      20: iconst_0
+      21: ireturn
+      22: aload_1
+      23: iload_2
+      24: iconst_4
+      25: iadd
+      26: invokevirtual #438                // Method java/lang/String.substring:(I)Ljava/lang/String;
+      29: astore_3
+      30: aload_3
+      31: ldc_w         #440                // String murderer
+      34: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      37: ifne          60
+      40: aload_3
+      41: ldc_w         #446                // String murder
+      44: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      47: ifne          60
+      50: aload_3
+      51: ldc_w         #448                // String alpha
+      54: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      57: ifeq          62
+      60: iconst_1
+      61: ireturn
+      62: aload_3
+      63: ldc_w         #450                // String detective
+      66: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      69: ifne          92
+      72: aload_3
+      73: ldc_w         #452                // String innocent
+      76: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      79: ifne          92
+      82: aload_3
+      83: ldc_w         #454                // String survivor
+      86: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      89: ifeq          94
+      92: iconst_2
+      93: ireturn
+      94: iconst_0
+      95: ireturn
+
+  public static net.minecraft.class_2561 decorateTabName(java.lang.String, net.minecraft.class_2561);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #464                // Method decorateRoleName:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+       5: astore_2
+       6: aload_0
+       7: aload_2
+       8: invokestatic  #469                // Method com/chuckegg/hytrackhud/SheepWars.decorateOnbSuffix:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+      11: areturn
+
+  private static net.minecraft.class_2561 decorateRoleName(java.lang.String, net.minecraft.class_2561);
+    Code:
+       0: getstatic     #474                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+       3: ifeq          12
+       6: getstatic     #477                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+       9: ifne          14
+      12: aload_1
+      13: areturn
+      14: aload_1
+      15: ifnonnull     20
+      18: aconst_null
+      19: areturn
+      20: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+      23: ifeq          32
+      26: aload_0
+      27: aload_1
+      28: invokestatic  #480                // Method decorateInfectionName:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+      31: areturn
+      32: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+      35: aload_0
+      36: invokeinterface #482,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      41: istore_2
+      42: getstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+      45: aload_0
+      46: invokeinterface #482,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      51: istore_3
+      52: iload_2
+      53: ifne          62
+      56: iload_3
+      57: ifne          62
+      60: aload_1
+      61: areturn
+      62: aload_1
+      63: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      68: ldc_w         #484                // String  [MURD+BOW]
+      71: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      74: ifne          107
+      77: aload_1
+      78: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      83: ldc_w         #486                // String  [MURD]
+      86: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      89: ifne          107
+      92: aload_1
+      93: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      98: ldc_w         #488                // String  [BOW]
+     101: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+     104: ifeq          109
+     107: aload_1
+     108: areturn
+     109: iload_2
+     110: ifeq          130
+     113: iload_3
+     114: ifeq          130
+     117: sipush        -22016
+     120: istore        4
+     122: ldc_w         #484                // String  [MURD+BOW]
+     125: astore        5
+     127: goto          155
+     130: iload_2
+     131: ifeq          146
+     134: ldc           #29                 // int -43691
+     136: istore        4
+     138: ldc_w         #486                // String  [MURD]
+     141: astore        5
+     143: goto          155
+     146: ldc           #31                 // int -11184641
+     148: istore        4
+     150: ldc_w         #488                // String  [BOW]
+     153: astore        5
+     155: iload         4
+     157: invokestatic  #494                // Method net/minecraft/class_5251.method_27717:(I)Lnet/minecraft/class_5251;
+     160: astore        6
+     162: aload_1
+     163: invokeinterface #498,  1          // InterfaceMethod net/minecraft/class_2561.method_27661:()Lnet/minecraft/class_5250;
+     168: astore        7
+     170: aload         7
+     172: aload_0
+     173: aload         6
+     175: invokestatic  #502                // Method recolor:(Lnet/minecraft/class_5250;Ljava/lang/String;Lnet/minecraft/class_5251;)Z
+     178: ifne          209
+     181: aload_1
+     182: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+     187: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     190: astore        7
+     192: aload         7
+     194: aload_1
+     195: invokeinterface #510,  1          // InterfaceMethod net/minecraft/class_2561.method_10866:()Lnet/minecraft/class_2583;
+     200: aload         6
+     202: invokevirtual #516                // Method net/minecraft/class_2583.method_27703:(Lnet/minecraft/class_5251;)Lnet/minecraft/class_2583;
+     205: invokevirtual #520                // Method net/minecraft/class_5250.method_10862:(Lnet/minecraft/class_2583;)Lnet/minecraft/class_5250;
+     208: pop
+     209: aload         7
+     211: aload         5
+     213: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     216: getstatic     #524                // Field net/minecraft/class_2583.field_24360:Lnet/minecraft/class_2583;
+     219: aload         6
+     221: invokevirtual #516                // Method net/minecraft/class_2583.method_27703:(Lnet/minecraft/class_5251;)Lnet/minecraft/class_2583;
+     224: invokevirtual #520                // Method net/minecraft/class_5250.method_10862:(Lnet/minecraft/class_2583;)Lnet/minecraft/class_5250;
+     227: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     230: pop
+     231: aload         7
+     233: areturn
+
+  private static net.minecraft.class_2561 decorateInfectionName(java.lang.String, net.minecraft.class_2561);
+    Code:
+       0: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+       3: aload_0
+       4: invokeinterface #482,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+       9: istore_2
+      10: getstatic     #222                // Field INFECTED:Ljava/util/Set;
+      13: aload_0
+      14: invokeinterface #482,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      19: istore_3
+      20: iload_2
+      21: ifne          30
+      24: iload_3
+      25: ifne          30
+      28: aload_1
+      29: areturn
+      30: iload_2
+      31: ifeq          59
+      34: ldc           #29                 // int -43691
+      36: istore        4
+      38: ldc_w         #537                // String  [ALPHA]
+      41: astore        5
+      43: aload_1
+      44: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      49: aload         5
+      51: invokevirtual #444                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      54: ifeq          82
+      57: aload_1
+      58: areturn
+      59: sipush        -22016
+      62: istore        4
+      64: ldc           #238                // String
+      66: astore        5
+      68: aload_1
+      69: iload         4
+      71: invokestatic  #494                // Method net/minecraft/class_5251.method_27717:(I)Lnet/minecraft/class_5251;
+      74: invokestatic  #541                // Method alreadyColored:(Lnet/minecraft/class_2561;Lnet/minecraft/class_5251;)Z
+      77: ifeq          82
+      80: aload_1
+      81: areturn
+      82: iload         4
+      84: invokestatic  #494                // Method net/minecraft/class_5251.method_27717:(I)Lnet/minecraft/class_5251;
+      87: astore        6
+      89: aload_1
+      90: invokeinterface #498,  1          // InterfaceMethod net/minecraft/class_2561.method_27661:()Lnet/minecraft/class_5250;
+      95: astore        7
+      97: aload         7
+      99: aload_0
+     100: aload         6
+     102: invokestatic  #502                // Method recolor:(Lnet/minecraft/class_5250;Ljava/lang/String;Lnet/minecraft/class_5251;)Z
+     105: ifne          136
+     108: aload_1
+     109: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+     114: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     117: astore        7
+     119: aload         7
+     121: aload_1
+     122: invokeinterface #510,  1          // InterfaceMethod net/minecraft/class_2561.method_10866:()Lnet/minecraft/class_2583;
+     127: aload         6
+     129: invokevirtual #516                // Method net/minecraft/class_2583.method_27703:(Lnet/minecraft/class_5251;)Lnet/minecraft/class_2583;
+     132: invokevirtual #520                // Method net/minecraft/class_5250.method_10862:(Lnet/minecraft/class_2583;)Lnet/minecraft/class_5250;
+     135: pop
+     136: aload         5
+     138: invokevirtual #204                // Method java/lang/String.isEmpty:()Z
+     141: ifne          166
+     144: aload         7
+     146: aload         5
+     148: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     151: getstatic     #524                // Field net/minecraft/class_2583.field_24360:Lnet/minecraft/class_2583;
+     154: aload         6
+     156: invokevirtual #516                // Method net/minecraft/class_2583.method_27703:(Lnet/minecraft/class_5251;)Lnet/minecraft/class_2583;
+     159: invokevirtual #520                // Method net/minecraft/class_5250.method_10862:(Lnet/minecraft/class_2583;)Lnet/minecraft/class_5250;
+     162: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     165: pop
+     166: aload         7
+     168: areturn
+
+  private static boolean alreadyColored(net.minecraft.class_2561, net.minecraft.class_5251);
+    Code:
+       0: aload_0
+       1: invokeinterface #510,  1          // InterfaceMethod net/minecraft/class_2561.method_10866:()Lnet/minecraft/class_2583;
+       6: invokevirtual #546                // Method net/minecraft/class_2583.method_10973:()Lnet/minecraft/class_5251;
+       9: astore_2
+      10: aload_1
+      11: aload_2
+      12: invokevirtual #547                // Method net/minecraft/class_5251.equals:(Ljava/lang/Object;)Z
+      15: ifeq          20
+      18: iconst_1
+      19: ireturn
+      20: aload_0
+      21: invokeinterface #550,  1          // InterfaceMethod net/minecraft/class_2561.method_10855:()Ljava/util/List;
+      26: invokeinterface #188,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      31: astore_3
+      32: aload_3
+      33: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      38: ifeq          66
+      41: aload_3
+      42: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      47: checkcast     #390                // class net/minecraft/class_2561
+      50: astore        4
+      52: aload         4
+      54: aload_1
+      55: invokestatic  #541                // Method alreadyColored:(Lnet/minecraft/class_2561;Lnet/minecraft/class_5251;)Z
+      58: ifeq          63
+      61: iconst_1
+      62: ireturn
+      63: goto          32
+      66: iconst_0
+      67: ireturn
+
+  private static boolean recolor(net.minecraft.class_5250, java.lang.String, net.minecraft.class_5251);
+    Code:
+       0: aload_0
+       1: invokevirtual #419                // Method net/minecraft/class_5250.getString:()Ljava/lang/String;
+       4: aload_1
+       5: invokevirtual #306                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+       8: ifeq          26
+      11: aload_0
+      12: aload_0
+      13: invokevirtual #553                // Method net/minecraft/class_5250.method_10866:()Lnet/minecraft/class_2583;
+      16: aload_2
+      17: invokevirtual #516                // Method net/minecraft/class_2583.method_27703:(Lnet/minecraft/class_5251;)Lnet/minecraft/class_2583;
+      20: invokevirtual #520                // Method net/minecraft/class_5250.method_10862:(Lnet/minecraft/class_2583;)Lnet/minecraft/class_5250;
+      23: pop
+      24: iconst_1
+      25: ireturn
+      26: aload_0
+      27: invokevirtual #554                // Method net/minecraft/class_5250.method_10855:()Ljava/util/List;
+      30: invokeinterface #188,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      35: astore_3
+      36: aload_3
+      37: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      42: ifeq          86
+      45: aload_3
+      46: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      51: checkcast     #390                // class net/minecraft/class_2561
+      54: astore        4
+      56: aload         4
+      58: instanceof    #418                // class net/minecraft/class_5250
+      61: ifeq          83
+      64: aload         4
+      66: checkcast     #418                // class net/minecraft/class_5250
+      69: astore        5
+      71: aload         5
+      73: aload_1
+      74: aload_2
+      75: invokestatic  #502                // Method recolor:(Lnet/minecraft/class_5250;Ljava/lang/String;Lnet/minecraft/class_5251;)Z
+      78: ifeq          83
+      81: iconst_1
+      82: ireturn
+      83: goto          36
+      86: iconst_0
+      87: ireturn
+
+  public static void tick(net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+       4: getstatic     #559                // Field lastWorld:Lnet/minecraft/class_638;
+       7: if_acmpeq     20
+      10: aload_0
+      11: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      14: putstatic     #559                // Field lastWorld:Lnet/minecraft/class_638;
+      17: invokestatic  #560                // Method clear:()V
+      20: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+      23: getstatic     #562                // Field lastInfectionMode:Z
+      26: if_icmpeq     38
+      29: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+      32: putstatic     #562                // Field lastInfectionMode:Z
+      35: invokestatic  #560                // Method clear:()V
+      38: getstatic     #474                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+      41: ifne          45
+      44: return
+      45: getstatic     #477                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+      48: ifne          88
+      51: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+      54: invokeinterface #563,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+      59: ifeq          84
+      62: getstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+      65: invokeinterface #563,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+      70: ifeq          84
+      73: getstatic     #222                // Field INFECTED:Ljava/util/Set;
+      76: invokeinterface #563,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+      81: ifne          87
+      84: invokestatic  #560                // Method clear:()V
+      87: return
+      88: aload_0
+      89: getfield      #283                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      92: ifnull        102
+      95: aload_0
+      96: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      99: ifnonnull     103
+     102: return
+     103: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+     106: istore_1
+     107: iload_1
+     108: ifeq          119
+     111: getstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+     114: invokeinterface #178,  1          // InterfaceMethod java/util/Set.clear:()V
+     119: aload_0
+     120: getfield      #286                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+     123: invokevirtual #292                // Method net/minecraft/class_638.method_18456:()Ljava/util/List;
+     126: invokeinterface #188,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     131: astore_2
+     132: aload_2
+     133: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     138: ifeq          448
+     141: aload_2
+     142: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     147: checkcast     #294                // class net/minecraft/class_1657
+     150: astore_3
+     151: aload_3
+     152: aload_0
+     153: getfield      #283                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     156: if_acmpne     162
+     159: goto          132
+     162: aload_3
+     163: invokevirtual #310                // Method net/minecraft/class_1657.method_6047:()Lnet/minecraft/class_1799;
+     166: astore        4
+     168: aload         4
+     170: invokevirtual #566                // Method net/minecraft/class_1799.method_7960:()Z
+     173: ifeq          179
+     176: goto          132
+     179: aload_3
+     180: invokevirtual #298                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+     183: astore        5
+     185: aload         5
+     187: ifnull        132
+     190: aload         5
+     192: invokevirtual #303                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     195: ifnonnull     201
+     198: goto          132
+     201: aload         5
+     203: invokevirtual #303                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     206: astore        6
+     208: getstatic     #572                // Field net/minecraft/class_7923.field_41178:Lnet/minecraft/class_7922;
+     211: aload         4
+     213: invokevirtual #576                // Method net/minecraft/class_1799.method_7909:()Lnet/minecraft/class_1792;
+     216: invokeinterface #582,  2          // InterfaceMethod net/minecraft/class_7922.method_10221:(Ljava/lang/Object;)Lnet/minecraft/class_2960;
+     221: astore        7
+     223: iload_1
+     224: ifeq          371
+     227: aload         7
+     229: ifnull        252
+     232: getstatic     #173                // Field MURDER_ITEM_PATHS:Ljava/util/Set;
+     235: aload         7
+     237: invokevirtual #587                // Method net/minecraft/class_2960.method_12832:()Ljava/lang/String;
+     240: invokeinterface #482,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     245: ifeq          252
+     248: iconst_1
+     249: goto          253
+     252: iconst_0
+     253: istore        8
+     255: iload         8
+     257: ifeq          132
+     260: aload_3
+     261: invokevirtual #591                // Method net/minecraft/class_1657.method_5781:()Lnet/minecraft/class_268;
+     264: astore        9
+     266: aload         9
+     268: ifnull        279
+     271: aload         9
+     273: invokevirtual #595                // Method net/minecraft/class_268.method_1202:()Lnet/minecraft/class_124;
+     276: goto          280
+     279: aconst_null
+     280: astore        10
+     282: aload         10
+     284: getstatic     #601                // Field net/minecraft/class_124.field_1060:Lnet/minecraft/class_124;
+     287: if_acmpne     349
+     290: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+     293: invokeinterface #563,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+     298: ifne          314
+     301: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+     304: aload         6
+     306: invokeinterface #482,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     311: ifeq          368
+     314: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+     317: aload         6
+     319: invokeinterface #214,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     324: ifeq          368
+     327: getstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+     330: aload         6
+     332: invokeinterface #604,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+     337: pop
+     338: aload_0
+     339: aload_3
+     340: aload         4
+     342: iconst_1
+     343: invokestatic  #320                // Method sendFlagAlert:(Lnet/minecraft/class_310;Lnet/minecraft/class_1657;Lnet/minecraft/class_1799;Z)V
+     346: goto          368
+     349: aload         10
+     351: getstatic     #607                // Field net/minecraft/class_124.field_1061:Lnet/minecraft/class_124;
+     354: if_acmpne     368
+     357: getstatic     #222                // Field INFECTED:Ljava/util/Set;
+     360: aload         6
+     362: invokeinterface #214,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     367: pop
+     368: goto          132
+     371: aload         7
+     373: ifnull        413
+     376: getstatic     #173                // Field MURDER_ITEM_PATHS:Ljava/util/Set;
+     379: aload         7
+     381: invokevirtual #587                // Method net/minecraft/class_2960.method_12832:()Ljava/lang/String;
+     384: invokeinterface #482,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     389: ifeq          413
+     392: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+     395: aload         6
+     397: invokeinterface #214,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     402: ifeq          413
+     405: aload_0
+     406: aload_3
+     407: aload         4
+     409: iconst_1
+     410: invokestatic  #320                // Method sendFlagAlert:(Lnet/minecraft/class_310;Lnet/minecraft/class_1657;Lnet/minecraft/class_1799;Z)V
+     413: aload         4
+     415: getstatic     #613                // Field net/minecraft/class_1802.field_8102:Lnet/minecraft/class_1792;
+     418: invokevirtual #617                // Method net/minecraft/class_1799.method_31574:(Lnet/minecraft/class_1792;)Z
+     421: ifeq          445
+     424: getstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+     427: aload         6
+     429: invokeinterface #214,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     434: ifeq          445
+     437: aload_0
+     438: aload_3
+     439: aload         4
+     441: iconst_0
+     442: invokestatic  #320                // Method sendFlagAlert:(Lnet/minecraft/class_310;Lnet/minecraft/class_1657;Lnet/minecraft/class_1799;Z)V
+     445: goto          132
+     448: return
+
+  private static void sendFlagAlert(net.minecraft.class_310, net.minecraft.class_1657, net.minecraft.class_1799, boolean);
+    Code:
+       0: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+       3: istore        4
+       5: getstatic     #625                // Field com/chuckegg/hytrackhud/HyTrackConfig.chatAlertsEnabled:Z
+       8: istore        5
+      10: iload_3
+      11: ifeq          50
+      14: getstatic     #625                // Field com/chuckegg/hytrackhud/HyTrackConfig.chatAlertsEnabled:Z
+      17: ifeq          44
+      20: iload         4
+      22: ifeq          34
+      25: getstatic     #628                // Field com/chuckegg/hytrackhud/HyTrackConfig.alphaCalloutTitle:Z
+      28: ifeq          44
+      31: goto          40
+      34: getstatic     #631                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererCalloutTitle:Z
+      37: ifeq          44
+      40: iconst_1
+      41: goto          45
+      44: iconst_0
+      45: istore        6
+      47: goto          74
+      50: getstatic     #625                // Field com/chuckegg/hytrackhud/HyTrackConfig.chatAlertsEnabled:Z
+      53: ifeq          71
+      56: iload         4
+      58: ifne          71
+      61: getstatic     #634                // Field com/chuckegg/hytrackhud/HyTrackConfig.bowCalloutTitle:Z
+      64: ifeq          71
+      67: iconst_1
+      68: goto          72
+      71: iconst_0
+      72: istore        6
+      74: iload         5
+      76: ifne          85
+      79: iload         6
+      81: ifne          85
+      84: return
+      85: aload_0
+      86: getfield      #283                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      89: ifnonnull     93
+      92: return
+      93: aload_0
+      94: getfield      #283                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      97: aload_1
+      98: invokevirtual #640                // Method net/minecraft/class_746.method_5739:(Lnet/minecraft/class_1297;)F
+     101: invokestatic  #646                // Method java/lang/Math.round:(F)I
+     104: istore        7
+     106: iload         5
+     108: ifeq          453
+     111: ldc           #238                // String
+     113: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     116: astore        8
+     118: aload         8
+     120: aload_1
+     121: invokevirtual #298                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+     124: invokevirtual #303                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     127: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     130: iconst_2
+     131: anewarray     #597                // class net/minecraft/class_124
+     134: dup
+     135: iconst_0
+     136: getstatic     #649                // Field net/minecraft/class_124.field_1065:Lnet/minecraft/class_124;
+     139: aastore
+     140: dup
+     141: iconst_1
+     142: getstatic     #652                // Field net/minecraft/class_124.field_1067:Lnet/minecraft/class_124;
+     145: aastore
+     146: invokevirtual #656                // Method net/minecraft/class_5250.method_27695:([Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     149: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     152: pop
+     153: iload_3
+     154: ifeq          323
+     157: iload         4
+     159: ifeq          223
+     162: aload         8
+     164: ldc_w         #658                // String  is the Alpha
+     167: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     170: getstatic     #607                // Field net/minecraft/class_124.field_1061:Lnet/minecraft/class_124;
+     173: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     176: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     179: pop
+     180: aload         8
+     182: iload         7
+     184: invokedynamic #665,  0            // InvokeDynamic #2:makeConcatWithConstants:(I)Ljava/lang/String;
+     189: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     192: getstatic     #668                // Field net/minecraft/class_124.field_1068:Lnet/minecraft/class_124;
+     195: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     198: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     201: pop
+     202: aload         8
+     204: ldc_w         #670                // String blocks away
+     207: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     210: getstatic     #673                // Field net/minecraft/class_124.field_1080:Lnet/minecraft/class_124;
+     213: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     216: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     219: pop
+     220: goto          313
+     223: aload         8
+     225: ldc_w         #675                // String  is a Murderer
+     228: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     231: getstatic     #607                // Field net/minecraft/class_124.field_1061:Lnet/minecraft/class_124;
+     234: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     237: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     240: pop
+     241: aload         8
+     243: iload         7
+     245: invokedynamic #665,  0            // InvokeDynamic #2:makeConcatWithConstants:(I)Ljava/lang/String;
+     250: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     253: getstatic     #668                // Field net/minecraft/class_124.field_1068:Lnet/minecraft/class_124;
+     256: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     259: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     262: pop
+     263: aload         8
+     265: ldc_w         #677                // String blocks away
+     268: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     271: getstatic     #673                // Field net/minecraft/class_124.field_1080:Lnet/minecraft/class_124;
+     274: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     277: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     280: pop
+     281: aload         8
+     283: aload_2
+     284: invokevirtual #576                // Method net/minecraft/class_1799.method_7909:()Lnet/minecraft/class_1792;
+     287: invokevirtual #682                // Method net/minecraft/class_1792.method_63680:()Lnet/minecraft/class_2561;
+     290: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+     295: invokedynamic #685,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     300: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     303: getstatic     #688                // Field net/minecraft/class_124.field_1063:Lnet/minecraft/class_124;
+     306: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     309: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     312: pop
+     313: aload_0
+     314: getstatic     #694                // Field net/minecraft/class_3417.field_15139:Lnet/minecraft/class_3414;
+     317: invokestatic  #698                // Method playAlertSound:(Lnet/minecraft/class_310;Lnet/minecraft/class_3414;)V
+     320: goto          443
+     323: aload         8
+     325: ldc_w         #700                // String  has a Bow
+     328: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     331: getstatic     #703                // Field net/minecraft/class_124.field_1075:Lnet/minecraft/class_124;
+     334: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     337: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     340: pop
+     341: aload         8
+     343: iload         7
+     345: invokedynamic #665,  0            // InvokeDynamic #2:makeConcatWithConstants:(I)Ljava/lang/String;
+     350: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     353: getstatic     #668                // Field net/minecraft/class_124.field_1068:Lnet/minecraft/class_124;
+     356: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     359: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     362: pop
+     363: aload         8
+     365: ldc_w         #670                // String blocks away
+     368: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     371: getstatic     #673                // Field net/minecraft/class_124.field_1080:Lnet/minecraft/class_124;
+     374: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     377: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     380: pop
+     381: aload_2
+     382: invokestatic  #707                // Method describeEnchantments:(Lnet/minecraft/class_1799;)Lnet/minecraft/class_5250;
+     385: astore        9
+     387: aload         9
+     389: ifnull        436
+     392: aload         8
+     394: ldc_w         #709                // String  (
+     397: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     400: getstatic     #673                // Field net/minecraft/class_124.field_1080:Lnet/minecraft/class_124;
+     403: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     406: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     409: pop
+     410: aload         8
+     412: aload         9
+     414: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     417: pop
+     418: aload         8
+     420: ldc_w         #711                // String )
+     423: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     426: getstatic     #673                // Field net/minecraft/class_124.field_1080:Lnet/minecraft/class_124;
+     429: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     432: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     435: pop
+     436: aload_0
+     437: getstatic     #714                // Field net/minecraft/class_3417.field_15187:Lnet/minecraft/class_3414;
+     440: invokestatic  #698                // Method playAlertSound:(Lnet/minecraft/class_310;Lnet/minecraft/class_3414;)V
+     443: aload_0
+     444: getfield      #283                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     447: aload         8
+     449: iconst_0
+     450: invokevirtual #718                // Method net/minecraft/class_746.method_7353:(Lnet/minecraft/class_2561;Z)V
+     453: iload         6
+     455: ifeq          467
+     458: aload_0
+     459: aload_1
+     460: aload_2
+     461: iload_3
+     462: iload         7
+     464: invokestatic  #722                // Method sendCalloutTitle:(Lnet/minecraft/class_310;Lnet/minecraft/class_1657;Lnet/minecraft/class_1799;ZI)V
+     467: return
+
+  private static void sendCalloutTitle(net.minecraft.class_310, net.minecraft.class_1657, net.minecraft.class_1799, boolean, int);
+    Code:
+       0: ldc           #238                // String
+       2: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+       5: astore        5
+       7: aload         5
+       9: aload_1
+      10: invokevirtual #298                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+      13: invokevirtual #303                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      16: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      19: iconst_2
+      20: anewarray     #597                // class net/minecraft/class_124
+      23: dup
+      24: iconst_0
+      25: getstatic     #649                // Field net/minecraft/class_124.field_1065:Lnet/minecraft/class_124;
+      28: aastore
+      29: dup
+      30: iconst_1
+      31: getstatic     #652                // Field net/minecraft/class_124.field_1067:Lnet/minecraft/class_124;
+      34: aastore
+      35: invokevirtual #656                // Method net/minecraft/class_5250.method_27695:([Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+      38: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+      41: pop
+      42: iload_3
+      43: ifeq          94
+      46: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+      49: ifeq          73
+      52: aload         5
+      54: ldc_w         #729                // String  is the Alpha
+      57: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      60: getstatic     #607                // Field net/minecraft/class_124.field_1061:Lnet/minecraft/class_124;
+      63: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+      66: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+      69: pop
+      70: goto          112
+      73: aload         5
+      75: ldc_w         #731                // String  is a Murderer
+      78: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      81: getstatic     #607                // Field net/minecraft/class_124.field_1061:Lnet/minecraft/class_124;
+      84: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+      87: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+      90: pop
+      91: goto          112
+      94: aload         5
+      96: ldc_w         #733                // String  has a Bow
+      99: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     102: getstatic     #703                // Field net/minecraft/class_124.field_1075:Lnet/minecraft/class_124;
+     105: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     108: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     111: pop
+     112: ldc           #238                // String
+     114: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     117: astore        6
+     119: aload         6
+     121: iload         4
+     123: invokedynamic #736,  0            // InvokeDynamic #4:makeConcatWithConstants:(I)Ljava/lang/String;
+     128: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     131: getstatic     #668                // Field net/minecraft/class_124.field_1068:Lnet/minecraft/class_124;
+     134: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     137: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     140: pop
+     141: getstatic     #234                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+     144: ifne          179
+     147: aload         6
+     149: aload_2
+     150: invokevirtual #576                // Method net/minecraft/class_1799.method_7909:()Lnet/minecraft/class_1792;
+     153: invokevirtual #682                // Method net/minecraft/class_1792.method_63680:()Lnet/minecraft/class_2561;
+     156: invokeinterface #393,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+     161: invokedynamic #739,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     166: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     169: getstatic     #688                // Field net/minecraft/class_124.field_1063:Lnet/minecraft/class_124;
+     172: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     175: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     178: pop
+     179: aload_0
+     180: getfield      #743                // Field net/minecraft/class_310.field_1705:Lnet/minecraft/class_329;
+     183: aload         5
+     185: invokevirtual #749                // Method net/minecraft/class_329.method_34004:(Lnet/minecraft/class_2561;)V
+     188: aload_0
+     189: getfield      #743                // Field net/minecraft/class_310.field_1705:Lnet/minecraft/class_329;
+     192: aload         6
+     194: invokevirtual #752                // Method net/minecraft/class_329.method_34002:(Lnet/minecraft/class_2561;)V
+     197: aload_0
+     198: getfield      #743                // Field net/minecraft/class_310.field_1705:Lnet/minecraft/class_329;
+     201: iconst_5
+     202: bipush        70
+     204: bipush        20
+     206: invokevirtual #756                // Method net/minecraft/class_329.method_34001:(III)V
+     209: return
+
+  private static net.minecraft.class_5250 describeEnchantments(net.minecraft.class_1799);
+    Code:
+       0: aload_0
+       1: invokevirtual #761                // Method net/minecraft/class_1799.method_58657:()Lnet/minecraft/class_9304;
+       4: astore_1
+       5: aload_1
+       6: invokevirtual #766                // Method net/minecraft/class_9304.method_57543:()Z
+       9: ifeq          14
+      12: aconst_null
+      13: areturn
+      14: ldc           #238                // String
+      16: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      19: astore_2
+      20: iconst_1
+      21: istore_3
+      22: aload_1
+      23: invokevirtual #770                // Method net/minecraft/class_9304.method_57539:()Ljava/util/Set;
+      26: invokeinterface #771,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      31: astore        4
+      33: aload         4
+      35: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      40: ifeq          120
+      43: aload         4
+      45: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      50: checkcast     #7                  // class it/unimi/dsi/fastutil/objects/Object2IntMap$Entry
+      53: astore        5
+      55: iload_3
+      56: ifne          76
+      59: aload_2
+      60: ldc_w         #773                // String ,
+      63: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      66: getstatic     #776                // Field net/minecraft/class_124.field_1076:Lnet/minecraft/class_124;
+      69: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+      72: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+      75: pop
+      76: iconst_0
+      77: istore_3
+      78: aload_2
+      79: ldc           #238                // String
+      81: invokestatic  #506                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      84: aload         5
+      86: invokeinterface #779,  1          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2IntMap$Entry.getKey:()Ljava/lang/Object;
+      91: checkcast     #781                // class net/minecraft/class_6880
+      94: aload         5
+      96: invokeinterface #785,  1          // InterfaceMethod it/unimi/dsi/fastutil/objects/Object2IntMap$Entry.getIntValue:()I
+     101: invokestatic  #791                // Method net/minecraft/class_1887.method_8179:(Lnet/minecraft/class_6880;I)Lnet/minecraft/class_2561;
+     104: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     107: getstatic     #776                // Field net/minecraft/class_124.field_1076:Lnet/minecraft/class_124;
+     110: invokevirtual #662                // Method net/minecraft/class_5250.method_27692:(Lnet/minecraft/class_124;)Lnet/minecraft/class_5250;
+     113: invokevirtual #528                // Method net/minecraft/class_5250.method_10852:(Lnet/minecraft/class_2561;)Lnet/minecraft/class_5250;
+     116: pop
+     117: goto          33
+     120: aload_2
+     121: areturn
+
+  private static void playAlertSound(net.minecraft.class_310, net.minecraft.class_3414);
+    Code:
+       0: aload_0
+       1: invokevirtual #801                // Method net/minecraft/class_310.method_1483:()Lnet/minecraft/class_1144;
+       4: aload_1
+       5: fconst_1
+       6: invokestatic  #807                // Method net/minecraft/class_1109.method_4758:(Lnet/minecraft/class_3414;F)Lnet/minecraft/class_1109;
+       9: invokevirtual #813                // Method net/minecraft/class_1144.method_4873:(Lnet/minecraft/class_1113;)Lnet/minecraft/class_1140$class_11518;
+      12: pop
+      13: return
+
+  public static void render(net.minecraft.class_332);
+    Code:
+       0: iconst_m1
+       1: putstatic     #818                // Field lastHudX:I
+       4: iconst_m1
+       5: putstatic     #820                // Field lastHudBottom:I
+       8: invokestatic  #70                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      11: astore_1
+      12: getstatic     #474                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+      15: ifeq          24
+      18: getstatic     #477                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+      21: ifne          25
+      24: return
+      25: aload_1
+      26: getfield      #283                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      29: ifnull        42
+      32: aload_1
+      33: getfield      #824                // Field net/minecraft/class_310.field_1690:Lnet/minecraft/class_315;
+      36: getfield      #829                // Field net/minecraft/class_315.field_1842:Z
+      39: ifeq          43
+      42: return
+      43: new           #831                // class java/util/ArrayList
+      46: dup
+      47: invokespecial #832                // Method java/util/ArrayList."<init>":()V
+      50: astore_2
+      51: new           #831                // class java/util/ArrayList
+      54: dup
+      55: invokespecial #832                // Method java/util/ArrayList."<init>":()V
+      58: astore_3
+      59: aload_2
+      60: ldc_w         #834                // String Murder Utils
+      63: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      68: pop
+      69: aload_3
+      70: iconst_m1
+      71: invokestatic  #841                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      74: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      79: pop
+      80: getstatic     #218                // Field MURDERERS:Ljava/util/Set;
+      83: invokeinterface #771,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      88: astore        4
+      90: aload         4
+      92: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      97: ifeq          136
+     100: aload         4
+     102: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     107: checkcast     #156                // class java/lang/String
+     110: astore        5
+     112: aload_2
+     113: aload         5
+     115: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     120: pop
+     121: aload_3
+     122: ldc           #29                 // int -43691
+     124: invokestatic  #841                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     127: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     132: pop
+     133: goto          90
+     136: getstatic     #222                // Field INFECTED:Ljava/util/Set;
+     139: invokeinterface #771,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     144: astore        4
+     146: aload         4
+     148: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     153: ifeq          193
+     156: aload         4
+     158: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     163: checkcast     #156                // class java/lang/String
+     166: astore        5
+     168: aload_2
+     169: aload         5
+     171: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     176: pop
+     177: aload_3
+     178: sipush        -22016
+     181: invokestatic  #841                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     184: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     189: pop
+     190: goto          146
+     193: getstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+     196: invokeinterface #771,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     201: astore        4
+     203: aload         4
+     205: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     210: ifeq          249
+     213: aload         4
+     215: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     220: checkcast     #156                // class java/lang/String
+     223: astore        5
+     225: aload_2
+     226: aload         5
+     228: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     233: pop
+     234: aload_3
+     235: ldc           #31                 // int -11184641
+     237: invokestatic  #841                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     240: invokeinterface #835,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     245: pop
+     246: goto          203
+     249: iconst_5
+     250: istore        4
+     252: iconst_2
+     253: istore        5
+     255: iconst_1
+     256: istore        6
+     258: aload_1
+     259: getfield      #845                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+     262: invokestatic  #851                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     265: pop
+     266: bipush        9
+     268: istore        7
+     270: iconst_0
+     271: istore        8
+     273: aload_2
+     274: invokeinterface #188,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     279: astore        9
+     281: aload         9
+     283: invokeinterface #194,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     288: ifeq          322
+     291: aload         9
+     293: invokeinterface #198,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     298: checkcast     #156                // class java/lang/String
+     301: astore        10
+     303: iload         8
+     305: aload_1
+     306: getfield      #845                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+     309: aload         10
+     311: invokevirtual #858                // Method net/minecraft/class_327.method_1727:(Ljava/lang/String;)I
+     314: invokestatic  #862                // Method java/lang/Math.max:(II)I
+     317: istore        8
+     319: goto          281
+     322: getstatic     #866                // Field com/chuckegg/hytrackhud/HyTrackConfig.mfScale:D
+     325: dstore        9
+     327: iload         8
+     329: iload         4
+     331: iconst_2
+     332: imul
+     333: iadd
+     334: i2d
+     335: dload         9
+     337: dmul
+     338: d2i
+     339: istore        11
+     341: aload_2
+     342: invokeinterface #869,  1          // InterfaceMethod java/util/List.size:()I
+     347: iload         7
+     349: imul
+     350: aload_2
+     351: invokeinterface #869,  1          // InterfaceMethod java/util/List.size:()I
+     356: iconst_1
+     357: isub
+     358: iload         6
+     360: imul
+     361: iadd
+     362: istore        12
+     364: iload         12
+     366: iload         5
+     368: iconst_2
+     369: imul
+     370: iadd
+     371: i2d
+     372: dload         9
+     374: dmul
+     375: d2i
+     376: istore        13
+     378: aload_0
+     379: invokevirtual #872                // Method net/minecraft/class_332.method_51421:()I
+     382: istore        14
+     384: aload_0
+     385: invokevirtual #875                // Method net/minecraft/class_332.method_51443:()I
+     388: istore        15
+     390: iconst_0
+     391: iload         14
+     393: iload         11
+     395: isub
+     396: invokestatic  #862                // Method java/lang/Math.max:(II)I
+     399: istore        16
+     401: iconst_0
+     402: iload         15
+     404: iload         13
+     406: isub
+     407: invokestatic  #862                // Method java/lang/Math.max:(II)I
+     410: istore        17
+     412: getstatic     #878                // Field com/chuckegg/hytrackhud/HyTrackConfig.mfX:D
+     415: ldc2_w        #879                // double 100.0d
+     418: ddiv
+     419: iload         16
+     421: i2d
+     422: dmul
+     423: d2i
+     424: istore        18
+     426: getstatic     #883                // Field com/chuckegg/hytrackhud/HyTrackConfig.mfY:D
+     429: ldc2_w        #879                // double 100.0d
+     432: ddiv
+     433: iload         17
+     435: i2d
+     436: dmul
+     437: d2i
+     438: istore        19
+     440: getstatic     #886                // Field com/chuckegg/hytrackhud/HyTrackConfig.mfOpacity:D
+     443: ldc2_w        #887                // double 255.0d
+     446: dmul
+     447: d2i
+     448: istore        20
+     450: invokestatic  #891                // Method com/chuckegg/hytrackhud/HyTrackConfig.getBackgroundRgb:()I
+     453: istore        21
+     455: iload         20
+     457: bipush        24
+     459: ishl
+     460: iload         21
+     462: ior
+     463: istore        22
+     465: iload         18
+     467: putstatic     #818                // Field lastHudX:I
+     470: iload         19
+     472: iload         13
+     474: iadd
+     475: putstatic     #820                // Field lastHudBottom:I
+     478: aload_0
+     479: iload         18
+     481: iload         19
+     483: iload         18
+     485: iload         11
+     487: iadd
+     488: iload         19
+     490: iload         13
+     492: iadd
+     493: iload         22
+     495: invokevirtual #895                // Method net/minecraft/class_332.method_25294:(IIIII)V
+     498: aload_0
+     499: invokevirtual #899                // Method net/minecraft/class_332.method_51448:()Lorg/joml/Matrix3x2fStack;
+     502: invokevirtual #904                // Method org/joml/Matrix3x2fStack.pushMatrix:()Lorg/joml/Matrix3x2fStack;
+     505: pop
+     506: aload_0
+     507: invokevirtual #899                // Method net/minecraft/class_332.method_51448:()Lorg/joml/Matrix3x2fStack;
+     510: iload         18
+     512: i2f
+     513: iload         19
+     515: i2f
+     516: invokevirtual #908                // Method org/joml/Matrix3x2fStack.translate:(FF)Lorg/joml/Matrix3x2f;
+     519: pop
+     520: aload_0
+     521: invokevirtual #899                // Method net/minecraft/class_332.method_51448:()Lorg/joml/Matrix3x2fStack;
+     524: dload         9
+     526: d2f
+     527: dload         9
+     529: d2f
+     530: invokevirtual #911                // Method org/joml/Matrix3x2fStack.scale:(FF)Lorg/joml/Matrix3x2f;
+     533: pop
+     534: iload         5
+     536: istore        23
+     538: iconst_0
+     539: istore        24
+     541: iload         24
+     543: aload_2
+     544: invokeinterface #869,  1          // InterfaceMethod java/util/List.size:()I
+     549: if_icmpge     605
+     552: aload_0
+     553: aload_1
+     554: getfield      #845                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+     557: aload_2
+     558: iload         24
+     560: invokeinterface #915,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     565: checkcast     #156                // class java/lang/String
+     568: iload         4
+     570: iload         23
+     572: aload_3
+     573: iload         24
+     575: invokeinterface #915,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     580: checkcast     #837                // class java/lang/Integer
+     583: invokevirtual #918                // Method java/lang/Integer.intValue:()I
+     586: invokevirtual #922                // Method net/minecraft/class_332.method_25303:(Lnet/minecraft/class_327;Ljava/lang/String;III)V
+     589: iload         23
+     591: iload         7
+     593: iload         6
+     595: iadd
+     596: iadd
+     597: istore        23
+     599: iinc          24, 1
+     602: goto          541
+     605: aload_0
+     606: invokevirtual #899                // Method net/minecraft/class_332.method_51448:()Lorg/joml/Matrix3x2fStack;
+     609: invokevirtual #925                // Method org/joml/Matrix3x2fStack.popMatrix:()Lorg/joml/Matrix3x2fStack;
+     612: pop
+     613: return
+
+  static {};
+    Code:
+       0: new           #953                // class java/util/HashSet
+       3: dup
+       4: invokespecial #954                // Method java/util/HashSet."<init>":()V
+       7: putstatic     #173                // Field MURDER_ITEM_PATHS:Ljava/util/Set;
+      10: new           #956                // class java/util/LinkedHashSet
+      13: dup
+      14: invokespecial #957                // Method java/util/LinkedHashSet."<init>":()V
+      17: putstatic     #218                // Field MURDERERS:Ljava/util/Set;
+      20: new           #956                // class java/util/LinkedHashSet
+      23: dup
+      24: invokespecial #957                // Method java/util/LinkedHashSet."<init>":()V
+      27: putstatic     #220                // Field BOW_HOLDERS:Ljava/util/Set;
+      30: new           #956                // class java/util/LinkedHashSet
+      33: dup
+      34: invokespecial #957                // Method java/util/LinkedHashSet."<init>":()V
+      37: putstatic     #222                // Field INFECTED:Ljava/util/Set;
+      40: ldc_w         #959                // String (?i)The alpha, ([^,]+), has been revealed by .+
+      43: invokestatic  #963                // Method java/util/regex/Pattern.compile:(Ljava/lang/String;)Ljava/util/regex/Pattern;
+      46: putstatic     #244                // Field ALPHA_REVEALED_PATTERN:Ljava/util/regex/Pattern;
+      49: aconst_null
+      50: putstatic     #559                // Field lastWorld:Lnet/minecraft/class_638;
+      53: iconst_0
+      54: putstatic     #562                // Field lastInfectionMode:Z
+      57: iconst_0
+      58: putstatic     #224                // Field cachedRole:I
+      61: lconst_0
+      62: putstatic     #226                // Field cachedRoleTime:J
+      65: iconst_m1
+      66: putstatic     #818                // Field lastHudX:I
+      69: iconst_m1
+      70: putstatic     #820                // Field lastHudBottom:I
+      73: return
+}

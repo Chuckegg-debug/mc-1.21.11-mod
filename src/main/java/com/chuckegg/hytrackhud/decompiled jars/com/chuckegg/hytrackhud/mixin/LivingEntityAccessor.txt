@@ -1,0 +1,6 @@
+﻿Compiled from "LivingEntityAccessor.java"
+public interface com.chuckegg.hytrackhud.mixin.LivingEntityAccessor {
+  public abstract int getJumpingCooldown();
+
+  public abstract void setJumpingCooldown(int);
+}

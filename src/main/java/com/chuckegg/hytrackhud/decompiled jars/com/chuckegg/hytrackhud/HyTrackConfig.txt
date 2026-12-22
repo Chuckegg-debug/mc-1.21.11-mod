@@ -1,0 +1,2561 @@
+﻿Compiled from "HyTrackConfig.java"
+public final class com.chuckegg.hytrackhud.HyTrackConfig {
+  private static final com.google.gson.Gson GSON;
+
+  public static final java.lang.String DEFAULT_FORMAT;
+
+  public static final java.lang.String DEFAULT_BACKGROUND_COLOR;
+
+  public static java.lang.String textFormat;
+
+  public static java.lang.String backgroundColor;
+
+  public static double x;
+
+  public static double y;
+
+  public static double scale;
+
+  public static double backgroundOpacity;
+
+  public static boolean renderEnabled;
+
+  public static boolean murdererFinderEnabled;
+
+  public static boolean itemEspEnabled;
+
+  public static boolean chatAlertsEnabled;
+
+  public static boolean murdererTracerEnabled;
+
+  public static boolean bowTracerEnabled;
+
+  public static boolean murdererCalloutTitle;
+
+  public static boolean bowCalloutTitle;
+
+  public static boolean infectionMode;
+
+  public static boolean alphaTracerEnabled;
+
+  public static boolean infectedTracerEnabled;
+
+  public static boolean alphaCalloutTitle;
+
+  public static boolean boxEspEnabled;
+
+  public static boolean droppedBowBoxEnabled;
+
+  public static boolean chamsEnabled;
+
+  public static boolean roleDetectionEnabled;
+
+  public static boolean nametagEnabled;
+
+  public static boolean nametagShadow;
+
+  public static boolean roleSpecificTracers;
+
+  public static boolean passiveMobEspEnabled;
+
+  public static boolean antiBlindEnabled;
+
+  public static boolean knifeTrackEnabled;
+
+  public static boolean knifeAlertEnabled;
+
+  public static boolean magicWoolTracer;
+
+  public static boolean magicWoolTimer;
+
+  public static boolean bowEnchantDetector;
+
+  public static boolean onboardTimer;
+
+  public static boolean onboardTracer;
+
+  public static boolean teamPowerups;
+
+  public static boolean currentTeamHud;
+
+  public static boolean oppositeTeamHud;
+
+  public static boolean onboardFlagger;
+
+  public static boolean prioritizeBlackHoles;
+
+  public static boolean noJumpDelay;
+
+  public static boolean blinkEnabled;
+
+  public static boolean blinkFlush;
+
+  public static int blinkKeybind;
+
+  public static int blinkMode;
+
+  public static boolean blinkHudEnabled;
+
+  public static int blinkToggleMode;
+
+  public static int timerKeybind;
+
+  public static float timerSpeedSetting;
+
+  public static int timerToggleMode;
+
+  public static boolean fastPlaceEnabled;
+
+  public static int fastPlaceMinDelay;
+
+  public static int fastPlaceMaxDelay;
+
+  public static boolean fastPlaceBlocks;
+
+  public static boolean fastPlaceItems;
+
+  public static boolean discordRpcEnabled;
+
+  public static java.lang.String lobbyCommand;
+
+  public static boolean autoLobbyMurdererSpawn;
+
+  public static double autoLobbyMurdererSpawnDist;
+
+  public static boolean autoLobbyMurdererClose;
+
+  public static double autoLobbyMurdererCloseDist;
+
+  public static boolean autoLobbyKnife;
+
+  public static double autoLobbyKnifeDist;
+
+  public static boolean autoLobbyFall;
+
+  public static double autoLobbyFallDist;
+
+  public static boolean autoLobbyArrow;
+
+  public static double autoLobbyArrowDist;
+
+  public static boolean titleBiggerExplosions;
+
+  public static boolean titlePunchBows;
+
+  public static boolean titleExplosiveArrows;
+
+  public static boolean sheepWarsEnabled;
+
+  public static double sheepHudX;
+
+  public static double sheepHudY;
+
+  public static double sheepHudScale;
+
+  public static double currentHudX;
+
+  public static double currentHudY;
+
+  public static double currentHudScale;
+
+  public static double oppositeHudX;
+
+  public static double oppositeHudY;
+
+  public static double oppositeHudScale;
+
+  public static boolean debugLogging;
+
+  public static final java.util.Map<java.lang.String, java.lang.Boolean> debugKeyToggles;
+
+  public static int espThickness;
+
+  public static final java.lang.String DEFAULT_PLAYER_OUTLINE;
+
+  public static final java.lang.String DEFAULT_MURDERER_OUTLINE;
+
+  public static final java.lang.String DEFAULT_BOW_OUTLINE;
+
+  public static final java.lang.String DEFAULT_BOTH_OUTLINE;
+
+  public static final java.lang.String DEFAULT_ITEM_FILL;
+
+  public static final java.lang.String DEFAULT_ITEM_OUTLINE;
+
+  public static final java.lang.String DEFAULT_PASSIVE_MOB_OUTLINE;
+
+  public static final java.lang.String DEFAULT_BOW_BOX_OUTLINE;
+
+  public static java.lang.String playerOutlineColor;
+
+  public static java.lang.String murdererOutlineColor;
+
+  public static java.lang.String bowOutlineColor;
+
+  public static java.lang.String bothOutlineColor;
+
+  public static java.lang.String itemFillColor;
+
+  public static java.lang.String itemOutlineColor;
+
+  public static java.lang.String passiveMobOutlineColor;
+
+  public static java.lang.String bowBoxOutlineColor;
+
+  public static double mfX;
+
+  public static double mfY;
+
+  public static double mfScale;
+
+  public static double nametagScale;
+
+  public static double mfOpacity;
+
+  private com.chuckegg.hytrackhud.HyTrackConfig();
+    Code:
+       0: aload_0
+       1: invokespecial #148                // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static java.nio.file.Path getConfigPath();
+    Code:
+       0: invokestatic  #158                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+       3: astore_0
+       4: aload_0
+       5: getfield      #162                // Field net/minecraft/class_310.field_1697:Ljava/io/File;
+       8: invokevirtual #167                // Method java/io/File.toPath:()Ljava/nio/file/Path;
+      11: ldc           #169                // String config
+      13: invokeinterface #175,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      18: ldc           #177                // String hytrack_player_count.json
+      20: invokeinterface #175,  2          // InterfaceMethod java/nio/file/Path.resolve:(Ljava/lang/String;)Ljava/nio/file/Path;
+      25: areturn
+
+  public static void load();
+    Code:
+       0: invokestatic  #184                // Method getConfigPath:()Ljava/nio/file/Path;
+       3: astore_0
+       4: aload_0
+       5: iconst_0
+       6: anewarray     #186                // class java/nio/file/LinkOption
+       9: invokestatic  #192                // Method java/nio/file/Files.exists:(Ljava/nio/file/Path;[Ljava/nio/file/LinkOption;)Z
+      12: ifne          19
+      15: invokestatic  #195                // Method save:()V
+      18: return
+      19: aload_0
+      20: getstatic     #201                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+      23: invokestatic  #205                // Method java/nio/file/Files.readString:(Ljava/nio/file/Path;Ljava/nio/charset/Charset;)Ljava/lang/String;
+      26: astore_1
+      27: aload_1
+      28: invokestatic  #211                // Method com/google/gson/JsonParser.parseString:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+      31: invokevirtual #217                // Method com/google/gson/JsonElement.getAsJsonObject:()Lcom/google/gson/JsonObject;
+      34: astore_2
+      35: aload_2
+      36: ldc           #218                // String textFormat
+      38: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+      41: ifeq          56
+      44: aload_2
+      45: ldc           #218                // String textFormat
+      47: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+      50: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+      53: putstatic     #233                // Field textFormat:Ljava/lang/String;
+      56: aload_2
+      57: ldc           #236                // String backgroundColor
+      59: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+      62: ifeq          77
+      65: aload_2
+      66: ldc           #236                // String backgroundColor
+      68: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+      71: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+      74: putstatic     #238                // Field backgroundColor:Ljava/lang/String;
+      77: aload_2
+      78: ldc           #239                // String x
+      80: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+      83: ifeq          98
+      86: aload_2
+      87: ldc           #239                // String x
+      89: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+      92: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+      95: putstatic     #245                // Field x:D
+      98: aload_2
+      99: ldc           #246                // String y
+     101: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     104: ifeq          119
+     107: aload_2
+     108: ldc           #246                // String y
+     110: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     113: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+     116: putstatic     #248                // Field y:D
+     119: aload_2
+     120: ldc           #249                // String scale
+     122: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     125: ifeq          140
+     128: aload_2
+     129: ldc           #249                // String scale
+     131: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     134: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+     137: putstatic     #251                // Field scale:D
+     140: aload_2
+     141: ldc           #252                // String backgroundOpacity
+     143: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     146: ifeq          161
+     149: aload_2
+     150: ldc           #252                // String backgroundOpacity
+     152: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     155: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+     158: putstatic     #254                // Field backgroundOpacity:D
+     161: aload_2
+     162: ldc           #255                // String renderEnabled
+     164: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     167: ifeq          182
+     170: aload_2
+     171: ldc           #255                // String renderEnabled
+     173: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     176: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     179: putstatic     #261                // Field renderEnabled:Z
+     182: aload_2
+     183: ldc_w         #262                // String murdererFinderEnabled
+     186: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     189: ifeq          205
+     192: aload_2
+     193: ldc_w         #262                // String murdererFinderEnabled
+     196: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     199: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     202: putstatic     #264                // Field murdererFinderEnabled:Z
+     205: aload_2
+     206: ldc_w         #265                // String itemEspEnabled
+     209: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     212: ifeq          228
+     215: aload_2
+     216: ldc_w         #265                // String itemEspEnabled
+     219: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     222: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     225: putstatic     #267                // Field itemEspEnabled:Z
+     228: aload_2
+     229: ldc_w         #268                // String chatAlertsEnabled
+     232: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     235: ifeq          251
+     238: aload_2
+     239: ldc_w         #268                // String chatAlertsEnabled
+     242: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     245: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     248: putstatic     #270                // Field chatAlertsEnabled:Z
+     251: aload_2
+     252: ldc_w         #271                // String murdererTracerEnabled
+     255: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     258: ifeq          274
+     261: aload_2
+     262: ldc_w         #271                // String murdererTracerEnabled
+     265: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     268: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     271: putstatic     #273                // Field murdererTracerEnabled:Z
+     274: aload_2
+     275: ldc_w         #274                // String bowTracerEnabled
+     278: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     281: ifeq          297
+     284: aload_2
+     285: ldc_w         #274                // String bowTracerEnabled
+     288: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     291: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     294: putstatic     #276                // Field bowTracerEnabled:Z
+     297: aload_2
+     298: ldc_w         #277                // String murdererCalloutTitle
+     301: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     304: ifeq          320
+     307: aload_2
+     308: ldc_w         #277                // String murdererCalloutTitle
+     311: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     314: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     317: putstatic     #279                // Field murdererCalloutTitle:Z
+     320: aload_2
+     321: ldc_w         #280                // String bowCalloutTitle
+     324: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     327: ifeq          343
+     330: aload_2
+     331: ldc_w         #280                // String bowCalloutTitle
+     334: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     337: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     340: putstatic     #282                // Field bowCalloutTitle:Z
+     343: aload_2
+     344: ldc_w         #283                // String infectionMode
+     347: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     350: ifeq          366
+     353: aload_2
+     354: ldc_w         #283                // String infectionMode
+     357: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     360: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     363: putstatic     #285                // Field infectionMode:Z
+     366: aload_2
+     367: ldc_w         #286                // String alphaTracerEnabled
+     370: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     373: ifeq          389
+     376: aload_2
+     377: ldc_w         #286                // String alphaTracerEnabled
+     380: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     383: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     386: putstatic     #288                // Field alphaTracerEnabled:Z
+     389: aload_2
+     390: ldc_w         #289                // String infectedTracerEnabled
+     393: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     396: ifeq          412
+     399: aload_2
+     400: ldc_w         #289                // String infectedTracerEnabled
+     403: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     406: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     409: putstatic     #291                // Field infectedTracerEnabled:Z
+     412: aload_2
+     413: ldc_w         #292                // String alphaCalloutTitle
+     416: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     419: ifeq          435
+     422: aload_2
+     423: ldc_w         #292                // String alphaCalloutTitle
+     426: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     429: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     432: putstatic     #294                // Field alphaCalloutTitle:Z
+     435: aload_2
+     436: ldc_w         #295                // String boxEspEnabled
+     439: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     442: ifeq          458
+     445: aload_2
+     446: ldc_w         #295                // String boxEspEnabled
+     449: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     452: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     455: putstatic     #297                // Field boxEspEnabled:Z
+     458: aload_2
+     459: ldc_w         #298                // String droppedBowBoxEnabled
+     462: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     465: ifeq          481
+     468: aload_2
+     469: ldc_w         #298                // String droppedBowBoxEnabled
+     472: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     475: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     478: putstatic     #300                // Field droppedBowBoxEnabled:Z
+     481: aload_2
+     482: ldc_w         #301                // String chamsEnabled
+     485: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     488: ifeq          504
+     491: aload_2
+     492: ldc_w         #301                // String chamsEnabled
+     495: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     498: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     501: putstatic     #303                // Field chamsEnabled:Z
+     504: aload_2
+     505: ldc_w         #304                // String roleDetectionEnabled
+     508: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     511: ifeq          527
+     514: aload_2
+     515: ldc_w         #304                // String roleDetectionEnabled
+     518: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     521: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     524: putstatic     #306                // Field roleDetectionEnabled:Z
+     527: aload_2
+     528: ldc_w         #307                // String nametagEnabled
+     531: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     534: ifeq          550
+     537: aload_2
+     538: ldc_w         #307                // String nametagEnabled
+     541: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     544: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     547: putstatic     #309                // Field nametagEnabled:Z
+     550: aload_2
+     551: ldc_w         #310                // String nametagShadow
+     554: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     557: ifeq          573
+     560: aload_2
+     561: ldc_w         #310                // String nametagShadow
+     564: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     567: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     570: putstatic     #312                // Field nametagShadow:Z
+     573: aload_2
+     574: ldc_w         #313                // String roleSpecificTracers
+     577: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     580: ifeq          596
+     583: aload_2
+     584: ldc_w         #313                // String roleSpecificTracers
+     587: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     590: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     593: putstatic     #315                // Field roleSpecificTracers:Z
+     596: aload_2
+     597: ldc_w         #316                // String passiveMobEspEnabled
+     600: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     603: ifeq          619
+     606: aload_2
+     607: ldc_w         #316                // String passiveMobEspEnabled
+     610: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     613: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     616: putstatic     #318                // Field passiveMobEspEnabled:Z
+     619: aload_2
+     620: ldc_w         #319                // String antiBlindEnabled
+     623: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     626: ifeq          642
+     629: aload_2
+     630: ldc_w         #319                // String antiBlindEnabled
+     633: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     636: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     639: putstatic     #321                // Field antiBlindEnabled:Z
+     642: aload_2
+     643: ldc_w         #322                // String knifeTrackEnabled
+     646: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     649: ifeq          665
+     652: aload_2
+     653: ldc_w         #322                // String knifeTrackEnabled
+     656: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     659: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     662: putstatic     #324                // Field knifeTrackEnabled:Z
+     665: aload_2
+     666: ldc_w         #325                // String knifeAlertEnabled
+     669: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     672: ifeq          688
+     675: aload_2
+     676: ldc_w         #325                // String knifeAlertEnabled
+     679: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     682: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     685: putstatic     #327                // Field knifeAlertEnabled:Z
+     688: aload_2
+     689: ldc_w         #328                // String magicWoolTracer
+     692: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     695: ifeq          711
+     698: aload_2
+     699: ldc_w         #328                // String magicWoolTracer
+     702: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     705: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     708: putstatic     #330                // Field magicWoolTracer:Z
+     711: aload_2
+     712: ldc_w         #331                // String magicWoolTimer
+     715: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     718: ifeq          734
+     721: aload_2
+     722: ldc_w         #331                // String magicWoolTimer
+     725: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     728: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     731: putstatic     #333                // Field magicWoolTimer:Z
+     734: aload_2
+     735: ldc_w         #334                // String bowEnchantDetector
+     738: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     741: ifeq          757
+     744: aload_2
+     745: ldc_w         #334                // String bowEnchantDetector
+     748: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     751: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     754: putstatic     #336                // Field bowEnchantDetector:Z
+     757: aload_2
+     758: ldc_w         #337                // String onboardTimer
+     761: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     764: ifeq          780
+     767: aload_2
+     768: ldc_w         #337                // String onboardTimer
+     771: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     774: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     777: putstatic     #339                // Field onboardTimer:Z
+     780: aload_2
+     781: ldc_w         #340                // String onboardTracer
+     784: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     787: ifeq          803
+     790: aload_2
+     791: ldc_w         #340                // String onboardTracer
+     794: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     797: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     800: putstatic     #342                // Field onboardTracer:Z
+     803: aload_2
+     804: ldc_w         #343                // String teamPowerups
+     807: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     810: ifeq          826
+     813: aload_2
+     814: ldc_w         #343                // String teamPowerups
+     817: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     820: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     823: putstatic     #345                // Field teamPowerups:Z
+     826: aload_2
+     827: ldc_w         #346                // String debugLogging
+     830: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     833: ifeq          849
+     836: aload_2
+     837: ldc_w         #346                // String debugLogging
+     840: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     843: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     846: putstatic     #348                // Field debugLogging:Z
+     849: aload_2
+     850: ldc_w         #349                // String currentTeamHud
+     853: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     856: ifeq          872
+     859: aload_2
+     860: ldc_w         #349                // String currentTeamHud
+     863: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     866: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     869: putstatic     #351                // Field currentTeamHud:Z
+     872: aload_2
+     873: ldc_w         #352                // String oppositeTeamHud
+     876: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     879: ifeq          895
+     882: aload_2
+     883: ldc_w         #352                // String oppositeTeamHud
+     886: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     889: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     892: putstatic     #354                // Field oppositeTeamHud:Z
+     895: aload_2
+     896: ldc_w         #355                // String onboardFlagger
+     899: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     902: ifeq          918
+     905: aload_2
+     906: ldc_w         #355                // String onboardFlagger
+     909: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     912: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     915: putstatic     #357                // Field onboardFlagger:Z
+     918: aload_2
+     919: ldc_w         #358                // String prioritizeBlackHoles
+     922: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     925: ifeq          941
+     928: aload_2
+     929: ldc_w         #358                // String prioritizeBlackHoles
+     932: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     935: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     938: putstatic     #360                // Field prioritizeBlackHoles:Z
+     941: aload_2
+     942: ldc_w         #361                // String noJumpDelay
+     945: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     948: ifeq          964
+     951: aload_2
+     952: ldc_w         #361                // String noJumpDelay
+     955: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     958: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     961: putstatic     #363                // Field noJumpDelay:Z
+     964: aload_2
+     965: ldc_w         #364                // String blinkEnabled
+     968: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     971: ifeq          987
+     974: aload_2
+     975: ldc_w         #364                // String blinkEnabled
+     978: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+     981: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+     984: putstatic     #366                // Field blinkEnabled:Z
+     987: aload_2
+     988: ldc_w         #367                // String blinkKeybind
+     991: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+     994: ifeq          1010
+     997: aload_2
+     998: ldc_w         #367                // String blinkKeybind
+    1001: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1004: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1007: putstatic     #373                // Field blinkKeybind:I
+    1010: aload_2
+    1011: ldc_w         #374                // String blinkMode
+    1014: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1017: ifeq          1033
+    1020: aload_2
+    1021: ldc_w         #374                // String blinkMode
+    1024: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1027: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1030: putstatic     #376                // Field blinkMode:I
+    1033: aload_2
+    1034: ldc_w         #377                // String blinkHudEnabled
+    1037: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1040: ifeq          1056
+    1043: aload_2
+    1044: ldc_w         #377                // String blinkHudEnabled
+    1047: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1050: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1053: putstatic     #379                // Field blinkHudEnabled:Z
+    1056: aload_2
+    1057: ldc_w         #380                // String blinkToggleMode
+    1060: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1063: ifeq          1079
+    1066: aload_2
+    1067: ldc_w         #380                // String blinkToggleMode
+    1070: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1073: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1076: putstatic     #382                // Field blinkToggleMode:I
+    1079: aload_2
+    1080: ldc_w         #383                // String timerKeybind
+    1083: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1086: ifeq          1102
+    1089: aload_2
+    1090: ldc_w         #383                // String timerKeybind
+    1093: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1096: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1099: putstatic     #385                // Field timerKeybind:I
+    1102: aload_2
+    1103: ldc_w         #386                // String timerSpeedSetting
+    1106: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1109: ifeq          1125
+    1112: aload_2
+    1113: ldc_w         #386                // String timerSpeedSetting
+    1116: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1119: invokevirtual #390                // Method com/google/gson/JsonElement.getAsFloat:()F
+    1122: putstatic     #392                // Field timerSpeedSetting:F
+    1125: aload_2
+    1126: ldc_w         #393                // String timerToggleMode
+    1129: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1132: ifeq          1148
+    1135: aload_2
+    1136: ldc_w         #393                // String timerToggleMode
+    1139: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1142: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1145: putstatic     #395                // Field timerToggleMode:I
+    1148: aload_2
+    1149: ldc_w         #396                // String fastPlaceEnabled
+    1152: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1155: ifeq          1171
+    1158: aload_2
+    1159: ldc_w         #396                // String fastPlaceEnabled
+    1162: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1165: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1168: putstatic     #398                // Field fastPlaceEnabled:Z
+    1171: aload_2
+    1172: ldc_w         #399                // String fastPlaceMinDelay
+    1175: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1178: ifeq          1194
+    1181: aload_2
+    1182: ldc_w         #399                // String fastPlaceMinDelay
+    1185: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1188: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1191: putstatic     #401                // Field fastPlaceMinDelay:I
+    1194: aload_2
+    1195: ldc_w         #402                // String fastPlaceMaxDelay
+    1198: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1201: ifeq          1217
+    1204: aload_2
+    1205: ldc_w         #402                // String fastPlaceMaxDelay
+    1208: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1211: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1214: putstatic     #404                // Field fastPlaceMaxDelay:I
+    1217: aload_2
+    1218: ldc_w         #405                // String fastPlaceBlocks
+    1221: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1224: ifeq          1240
+    1227: aload_2
+    1228: ldc_w         #405                // String fastPlaceBlocks
+    1231: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1234: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1237: putstatic     #407                // Field fastPlaceBlocks:Z
+    1240: aload_2
+    1241: ldc_w         #408                // String fastPlaceItems
+    1244: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1247: ifeq          1263
+    1250: aload_2
+    1251: ldc_w         #408                // String fastPlaceItems
+    1254: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1257: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1260: putstatic     #410                // Field fastPlaceItems:Z
+    1263: aload_2
+    1264: ldc_w         #411                // String discordRpcEnabled
+    1267: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1270: ifeq          1286
+    1273: aload_2
+    1274: ldc_w         #411                // String discordRpcEnabled
+    1277: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1280: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1283: putstatic     #413                // Field discordRpcEnabled:Z
+    1286: aload_2
+    1287: ldc_w         #414                // String lobbyCommand
+    1290: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1293: ifeq          1309
+    1296: aload_2
+    1297: ldc_w         #414                // String lobbyCommand
+    1300: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1303: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    1306: putstatic     #416                // Field lobbyCommand:Ljava/lang/String;
+    1309: aload_2
+    1310: ldc_w         #417                // String autoLobbyMurdererSpawn
+    1313: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1316: ifeq          1332
+    1319: aload_2
+    1320: ldc_w         #417                // String autoLobbyMurdererSpawn
+    1323: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1326: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1329: putstatic     #419                // Field autoLobbyMurdererSpawn:Z
+    1332: aload_2
+    1333: ldc_w         #420                // String autoLobbyMurdererSpawnDist
+    1336: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1339: ifeq          1355
+    1342: aload_2
+    1343: ldc_w         #420                // String autoLobbyMurdererSpawnDist
+    1346: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1349: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1352: putstatic     #422                // Field autoLobbyMurdererSpawnDist:D
+    1355: aload_2
+    1356: ldc_w         #423                // String autoLobbyMurdererClose
+    1359: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1362: ifeq          1378
+    1365: aload_2
+    1366: ldc_w         #423                // String autoLobbyMurdererClose
+    1369: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1372: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1375: putstatic     #425                // Field autoLobbyMurdererClose:Z
+    1378: aload_2
+    1379: ldc_w         #426                // String autoLobbyMurdererCloseDist
+    1382: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1385: ifeq          1401
+    1388: aload_2
+    1389: ldc_w         #426                // String autoLobbyMurdererCloseDist
+    1392: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1395: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1398: putstatic     #428                // Field autoLobbyMurdererCloseDist:D
+    1401: aload_2
+    1402: ldc_w         #429                // String autoLobbyKnife
+    1405: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1408: ifeq          1424
+    1411: aload_2
+    1412: ldc_w         #429                // String autoLobbyKnife
+    1415: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1418: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1421: putstatic     #431                // Field autoLobbyKnife:Z
+    1424: aload_2
+    1425: ldc_w         #432                // String autoLobbyKnifeDist
+    1428: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1431: ifeq          1447
+    1434: aload_2
+    1435: ldc_w         #432                // String autoLobbyKnifeDist
+    1438: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1441: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1444: putstatic     #434                // Field autoLobbyKnifeDist:D
+    1447: aload_2
+    1448: ldc_w         #435                // String autoLobbyFall
+    1451: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1454: ifeq          1470
+    1457: aload_2
+    1458: ldc_w         #435                // String autoLobbyFall
+    1461: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1464: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1467: putstatic     #437                // Field autoLobbyFall:Z
+    1470: aload_2
+    1471: ldc_w         #438                // String autoLobbyFallDist
+    1474: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1477: ifeq          1493
+    1480: aload_2
+    1481: ldc_w         #438                // String autoLobbyFallDist
+    1484: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1487: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1490: putstatic     #440                // Field autoLobbyFallDist:D
+    1493: aload_2
+    1494: ldc_w         #441                // String autoLobbyArrow
+    1497: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1500: ifeq          1516
+    1503: aload_2
+    1504: ldc_w         #441                // String autoLobbyArrow
+    1507: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1510: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1513: putstatic     #443                // Field autoLobbyArrow:Z
+    1516: aload_2
+    1517: ldc_w         #444                // String autoLobbyArrowDist
+    1520: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1523: ifeq          1539
+    1526: aload_2
+    1527: ldc_w         #444                // String autoLobbyArrowDist
+    1530: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1533: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1536: putstatic     #446                // Field autoLobbyArrowDist:D
+    1539: aload_2
+    1540: ldc_w         #447                // String titleBiggerExplosions
+    1543: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1546: ifeq          1562
+    1549: aload_2
+    1550: ldc_w         #447                // String titleBiggerExplosions
+    1553: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1556: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1559: putstatic     #449                // Field titleBiggerExplosions:Z
+    1562: aload_2
+    1563: ldc_w         #450                // String titlePunchBows
+    1566: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1569: ifeq          1585
+    1572: aload_2
+    1573: ldc_w         #450                // String titlePunchBows
+    1576: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1579: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1582: putstatic     #452                // Field titlePunchBows:Z
+    1585: aload_2
+    1586: ldc_w         #453                // String titleExplosiveArrows
+    1589: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1592: ifeq          1608
+    1595: aload_2
+    1596: ldc_w         #453                // String titleExplosiveArrows
+    1599: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1602: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1605: putstatic     #455                // Field titleExplosiveArrows:Z
+    1608: aload_2
+    1609: ldc_w         #456                // String sheepWarsEnabled
+    1612: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1615: ifeq          1631
+    1618: aload_2
+    1619: ldc_w         #456                // String sheepWarsEnabled
+    1622: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1625: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1628: putstatic     #458                // Field sheepWarsEnabled:Z
+    1631: aload_2
+    1632: ldc_w         #459                // String sheepHudX
+    1635: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1638: ifeq          1654
+    1641: aload_2
+    1642: ldc_w         #459                // String sheepHudX
+    1645: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1648: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1651: putstatic     #461                // Field sheepHudX:D
+    1654: aload_2
+    1655: ldc_w         #462                // String sheepHudY
+    1658: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1661: ifeq          1677
+    1664: aload_2
+    1665: ldc_w         #462                // String sheepHudY
+    1668: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1671: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1674: putstatic     #464                // Field sheepHudY:D
+    1677: aload_2
+    1678: ldc_w         #465                // String sheepHudScale
+    1681: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1684: ifeq          1700
+    1687: aload_2
+    1688: ldc_w         #465                // String sheepHudScale
+    1691: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1694: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1697: putstatic     #467                // Field sheepHudScale:D
+    1700: aload_2
+    1701: ldc_w         #468                // String currentHudX
+    1704: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1707: ifeq          1723
+    1710: aload_2
+    1711: ldc_w         #468                // String currentHudX
+    1714: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1717: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1720: putstatic     #470                // Field currentHudX:D
+    1723: aload_2
+    1724: ldc_w         #471                // String currentHudY
+    1727: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1730: ifeq          1746
+    1733: aload_2
+    1734: ldc_w         #471                // String currentHudY
+    1737: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1740: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1743: putstatic     #473                // Field currentHudY:D
+    1746: aload_2
+    1747: ldc_w         #474                // String currentHudScale
+    1750: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1753: ifeq          1769
+    1756: aload_2
+    1757: ldc_w         #474                // String currentHudScale
+    1760: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1763: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1766: putstatic     #476                // Field currentHudScale:D
+    1769: aload_2
+    1770: ldc_w         #477                // String oppositeHudX
+    1773: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1776: ifeq          1792
+    1779: aload_2
+    1780: ldc_w         #477                // String oppositeHudX
+    1783: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1786: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1789: putstatic     #479                // Field oppositeHudX:D
+    1792: aload_2
+    1793: ldc_w         #480                // String oppositeHudY
+    1796: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1799: ifeq          1815
+    1802: aload_2
+    1803: ldc_w         #480                // String oppositeHudY
+    1806: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1809: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1812: putstatic     #482                // Field oppositeHudY:D
+    1815: aload_2
+    1816: ldc_w         #483                // String oppositeHudScale
+    1819: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1822: ifeq          1838
+    1825: aload_2
+    1826: ldc_w         #483                // String oppositeHudScale
+    1829: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1832: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    1835: putstatic     #485                // Field oppositeHudScale:D
+    1838: aload_2
+    1839: ldc_w         #487                // String debugKeys
+    1842: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1845: ifeq          1935
+    1848: getstatic     #489                // Field debugKeyToggles:Ljava/util/Map;
+    1851: invokeinterface #492,  1          // InterfaceMethod java/util/Map.clear:()V
+    1856: aload_2
+    1857: ldc_w         #487                // String debugKeys
+    1860: invokevirtual #495                // Method com/google/gson/JsonObject.getAsJsonObject:(Ljava/lang/String;)Lcom/google/gson/JsonObject;
+    1863: astore_3
+    1864: aload_3
+    1865: invokevirtual #499                // Method com/google/gson/JsonObject.entrySet:()Ljava/util/Set;
+    1868: invokeinterface #505,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+    1873: astore        4
+    1875: aload         4
+    1877: invokeinterface #510,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+    1882: ifeq          1935
+    1885: aload         4
+    1887: invokeinterface #514,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+    1892: checkcast     #7                  // class java/util/Map$Entry
+    1895: astore        5
+    1897: getstatic     #489                // Field debugKeyToggles:Ljava/util/Map;
+    1900: aload         5
+    1902: invokeinterface #517,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+    1907: checkcast     #235                // class java/lang/String
+    1910: aload         5
+    1912: invokeinterface #520,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+    1917: checkcast     #213                // class com/google/gson/JsonElement
+    1920: invokevirtual #259                // Method com/google/gson/JsonElement.getAsBoolean:()Z
+    1923: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+    1926: invokeinterface #530,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    1931: pop
+    1932: goto          1875
+    1935: aload_2
+    1936: ldc_w         #531                // String espThickness
+    1939: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1942: ifeq          1958
+    1945: aload_2
+    1946: ldc_w         #531                // String espThickness
+    1949: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1952: invokevirtual #371                // Method com/google/gson/JsonElement.getAsInt:()I
+    1955: putstatic     #533                // Field espThickness:I
+    1958: aload_2
+    1959: ldc_w         #534                // String playerOutlineColor
+    1962: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1965: ifeq          1981
+    1968: aload_2
+    1969: ldc_w         #534                // String playerOutlineColor
+    1972: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1975: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    1978: putstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+    1981: aload_2
+    1982: ldc_w         #537                // String murdererOutlineColor
+    1985: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    1988: ifeq          2004
+    1991: aload_2
+    1992: ldc_w         #537                // String murdererOutlineColor
+    1995: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    1998: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    2001: putstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+    2004: aload_2
+    2005: ldc_w         #540                // String bowOutlineColor
+    2008: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2011: ifeq          2027
+    2014: aload_2
+    2015: ldc_w         #540                // String bowOutlineColor
+    2018: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2021: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    2024: putstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+    2027: aload_2
+    2028: ldc_w         #543                // String bothOutlineColor
+    2031: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2034: ifeq          2050
+    2037: aload_2
+    2038: ldc_w         #543                // String bothOutlineColor
+    2041: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2044: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    2047: putstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+    2050: aload_2
+    2051: ldc_w         #546                // String itemFillColor
+    2054: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2057: ifeq          2073
+    2060: aload_2
+    2061: ldc_w         #546                // String itemFillColor
+    2064: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2067: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    2070: putstatic     #548                // Field itemFillColor:Ljava/lang/String;
+    2073: aload_2
+    2074: ldc_w         #549                // String itemOutlineColor
+    2077: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2080: ifeq          2096
+    2083: aload_2
+    2084: ldc_w         #549                // String itemOutlineColor
+    2087: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2090: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    2093: putstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+    2096: aload_2
+    2097: ldc_w         #552                // String passiveMobOutlineColor
+    2100: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2103: ifeq          2119
+    2106: aload_2
+    2107: ldc_w         #552                // String passiveMobOutlineColor
+    2110: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2113: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    2116: putstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+    2119: aload_2
+    2120: ldc_w         #555                // String bowBoxOutlineColor
+    2123: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2126: ifeq          2142
+    2129: aload_2
+    2130: ldc_w         #555                // String bowBoxOutlineColor
+    2133: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2136: invokevirtual #231                // Method com/google/gson/JsonElement.getAsString:()Ljava/lang/String;
+    2139: putstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+    2142: aload_2
+    2143: ldc_w         #558                // String mfX
+    2146: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2149: ifeq          2165
+    2152: aload_2
+    2153: ldc_w         #558                // String mfX
+    2156: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2159: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    2162: putstatic     #560                // Field mfX:D
+    2165: aload_2
+    2166: ldc_w         #561                // String mfY
+    2169: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2172: ifeq          2188
+    2175: aload_2
+    2176: ldc_w         #561                // String mfY
+    2179: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2182: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    2185: putstatic     #563                // Field mfY:D
+    2188: aload_2
+    2189: ldc_w         #564                // String mfScale
+    2192: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2195: ifeq          2211
+    2198: aload_2
+    2199: ldc_w         #564                // String mfScale
+    2202: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2205: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    2208: putstatic     #566                // Field mfScale:D
+    2211: aload_2
+    2212: ldc_w         #567                // String mfOpacity
+    2215: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2218: ifeq          2234
+    2221: aload_2
+    2222: ldc_w         #567                // String mfOpacity
+    2225: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2228: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    2231: putstatic     #569                // Field mfOpacity:D
+    2234: aload_2
+    2235: ldc_w         #570                // String nametagScale
+    2238: invokevirtual #224                // Method com/google/gson/JsonObject.has:(Ljava/lang/String;)Z
+    2241: ifeq          2257
+    2244: aload_2
+    2245: ldc_w         #570                // String nametagScale
+    2248: invokevirtual #227                // Method com/google/gson/JsonObject.get:(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+    2251: invokevirtual #243                // Method com/google/gson/JsonElement.getAsDouble:()D
+    2254: putstatic     #572                // Field nametagScale:D
+    2257: invokestatic  #575                // Method clamp:()V
+    2260: goto          2267
+    2263: astore_1
+    2264: invokestatic  #578                // Method reset:()V
+    2267: return
+    Exception table:
+       from    to  target type
+          19  2260  2263   Class java/lang/Exception
+
+  public static void save();
+    Code:
+       0: invokestatic  #575                // Method clamp:()V
+       3: invokestatic  #184                // Method getConfigPath:()Ljava/nio/file/Path;
+       6: astore_0
+       7: aload_0
+       8: invokeinterface #594,  1          // InterfaceMethod java/nio/file/Path.getParent:()Ljava/nio/file/Path;
+      13: iconst_0
+      14: anewarray     #596                // class java/nio/file/attribute/FileAttribute
+      17: invokestatic  #600                // Method java/nio/file/Files.createDirectories:(Ljava/nio/file/Path;[Ljava/nio/file/attribute/FileAttribute;)Ljava/nio/file/Path;
+      20: pop
+      21: new           #220                // class com/google/gson/JsonObject
+      24: dup
+      25: invokespecial #601                // Method com/google/gson/JsonObject."<init>":()V
+      28: astore_1
+      29: aload_1
+      30: ldc           #218                // String textFormat
+      32: getstatic     #233                // Field textFormat:Ljava/lang/String;
+      35: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      38: aload_1
+      39: ldc           #236                // String backgroundColor
+      41: getstatic     #238                // Field backgroundColor:Ljava/lang/String;
+      44: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+      47: aload_1
+      48: ldc           #239                // String x
+      50: getstatic     #245                // Field x:D
+      53: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      56: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+      59: aload_1
+      60: ldc           #246                // String y
+      62: getstatic     #248                // Field y:D
+      65: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      68: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+      71: aload_1
+      72: ldc           #249                // String scale
+      74: getstatic     #251                // Field scale:D
+      77: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      80: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+      83: aload_1
+      84: ldc           #252                // String backgroundOpacity
+      86: getstatic     #254                // Field backgroundOpacity:D
+      89: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      92: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+      95: aload_1
+      96: ldc           #255                // String renderEnabled
+      98: getstatic     #261                // Field renderEnabled:Z
+     101: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     104: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     107: aload_1
+     108: ldc_w         #262                // String murdererFinderEnabled
+     111: getstatic     #264                // Field murdererFinderEnabled:Z
+     114: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     117: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     120: aload_1
+     121: ldc_w         #265                // String itemEspEnabled
+     124: getstatic     #267                // Field itemEspEnabled:Z
+     127: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     130: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     133: aload_1
+     134: ldc_w         #268                // String chatAlertsEnabled
+     137: getstatic     #270                // Field chatAlertsEnabled:Z
+     140: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     143: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     146: aload_1
+     147: ldc_w         #271                // String murdererTracerEnabled
+     150: getstatic     #273                // Field murdererTracerEnabled:Z
+     153: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     156: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     159: aload_1
+     160: ldc_w         #274                // String bowTracerEnabled
+     163: getstatic     #276                // Field bowTracerEnabled:Z
+     166: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     169: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     172: aload_1
+     173: ldc_w         #277                // String murdererCalloutTitle
+     176: getstatic     #279                // Field murdererCalloutTitle:Z
+     179: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     182: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     185: aload_1
+     186: ldc_w         #280                // String bowCalloutTitle
+     189: getstatic     #282                // Field bowCalloutTitle:Z
+     192: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     195: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     198: aload_1
+     199: ldc_w         #283                // String infectionMode
+     202: getstatic     #285                // Field infectionMode:Z
+     205: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     208: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     211: aload_1
+     212: ldc_w         #286                // String alphaTracerEnabled
+     215: getstatic     #288                // Field alphaTracerEnabled:Z
+     218: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     221: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     224: aload_1
+     225: ldc_w         #289                // String infectedTracerEnabled
+     228: getstatic     #291                // Field infectedTracerEnabled:Z
+     231: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     234: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     237: aload_1
+     238: ldc_w         #292                // String alphaCalloutTitle
+     241: getstatic     #294                // Field alphaCalloutTitle:Z
+     244: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     247: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     250: aload_1
+     251: ldc_w         #295                // String boxEspEnabled
+     254: getstatic     #297                // Field boxEspEnabled:Z
+     257: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     260: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     263: aload_1
+     264: ldc_w         #298                // String droppedBowBoxEnabled
+     267: getstatic     #300                // Field droppedBowBoxEnabled:Z
+     270: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     273: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     276: aload_1
+     277: ldc_w         #301                // String chamsEnabled
+     280: getstatic     #303                // Field chamsEnabled:Z
+     283: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     286: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     289: aload_1
+     290: ldc_w         #304                // String roleDetectionEnabled
+     293: getstatic     #306                // Field roleDetectionEnabled:Z
+     296: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     299: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     302: aload_1
+     303: ldc_w         #307                // String nametagEnabled
+     306: getstatic     #309                // Field nametagEnabled:Z
+     309: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     312: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     315: aload_1
+     316: ldc_w         #310                // String nametagShadow
+     319: getstatic     #312                // Field nametagShadow:Z
+     322: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     325: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     328: aload_1
+     329: ldc_w         #313                // String roleSpecificTracers
+     332: getstatic     #315                // Field roleSpecificTracers:Z
+     335: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     338: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     341: aload_1
+     342: ldc_w         #316                // String passiveMobEspEnabled
+     345: getstatic     #318                // Field passiveMobEspEnabled:Z
+     348: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     351: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     354: aload_1
+     355: ldc_w         #319                // String antiBlindEnabled
+     358: getstatic     #321                // Field antiBlindEnabled:Z
+     361: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     364: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     367: aload_1
+     368: ldc_w         #322                // String knifeTrackEnabled
+     371: getstatic     #324                // Field knifeTrackEnabled:Z
+     374: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     377: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     380: aload_1
+     381: ldc_w         #325                // String knifeAlertEnabled
+     384: getstatic     #327                // Field knifeAlertEnabled:Z
+     387: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     390: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     393: aload_1
+     394: ldc_w         #328                // String magicWoolTracer
+     397: getstatic     #330                // Field magicWoolTracer:Z
+     400: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     403: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     406: aload_1
+     407: ldc_w         #331                // String magicWoolTimer
+     410: getstatic     #333                // Field magicWoolTimer:Z
+     413: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     416: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     419: aload_1
+     420: ldc_w         #334                // String bowEnchantDetector
+     423: getstatic     #336                // Field bowEnchantDetector:Z
+     426: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     429: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     432: aload_1
+     433: ldc_w         #337                // String onboardTimer
+     436: getstatic     #339                // Field onboardTimer:Z
+     439: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     442: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     445: aload_1
+     446: ldc_w         #340                // String onboardTracer
+     449: getstatic     #342                // Field onboardTracer:Z
+     452: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     455: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     458: aload_1
+     459: ldc_w         #343                // String teamPowerups
+     462: getstatic     #345                // Field teamPowerups:Z
+     465: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     468: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     471: aload_1
+     472: ldc_w         #346                // String debugLogging
+     475: getstatic     #348                // Field debugLogging:Z
+     478: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     481: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     484: aload_1
+     485: ldc_w         #349                // String currentTeamHud
+     488: getstatic     #351                // Field currentTeamHud:Z
+     491: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     494: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     497: aload_1
+     498: ldc_w         #352                // String oppositeTeamHud
+     501: getstatic     #354                // Field oppositeTeamHud:Z
+     504: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     507: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     510: aload_1
+     511: ldc_w         #355                // String onboardFlagger
+     514: getstatic     #357                // Field onboardFlagger:Z
+     517: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     520: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     523: aload_1
+     524: ldc_w         #358                // String prioritizeBlackHoles
+     527: getstatic     #360                // Field prioritizeBlackHoles:Z
+     530: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     533: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     536: aload_1
+     537: ldc_w         #361                // String noJumpDelay
+     540: getstatic     #363                // Field noJumpDelay:Z
+     543: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     546: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     549: aload_1
+     550: ldc_w         #364                // String blinkEnabled
+     553: getstatic     #366                // Field blinkEnabled:Z
+     556: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     559: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     562: aload_1
+     563: ldc_w         #367                // String blinkKeybind
+     566: getstatic     #373                // Field blinkKeybind:I
+     569: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     572: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     575: aload_1
+     576: ldc_w         #374                // String blinkMode
+     579: getstatic     #376                // Field blinkMode:I
+     582: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     585: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     588: aload_1
+     589: ldc_w         #377                // String blinkHudEnabled
+     592: getstatic     #379                // Field blinkHudEnabled:Z
+     595: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     598: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     601: aload_1
+     602: ldc_w         #380                // String blinkToggleMode
+     605: getstatic     #382                // Field blinkToggleMode:I
+     608: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     611: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     614: aload_1
+     615: ldc_w         #383                // String timerKeybind
+     618: getstatic     #385                // Field timerKeybind:I
+     621: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     624: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     627: aload_1
+     628: ldc_w         #386                // String timerSpeedSetting
+     631: getstatic     #392                // Field timerSpeedSetting:F
+     634: invokestatic  #626                // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+     637: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     640: aload_1
+     641: ldc_w         #393                // String timerToggleMode
+     644: getstatic     #395                // Field timerToggleMode:I
+     647: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     650: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     653: aload_1
+     654: ldc_w         #396                // String fastPlaceEnabled
+     657: getstatic     #398                // Field fastPlaceEnabled:Z
+     660: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     663: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     666: aload_1
+     667: ldc_w         #399                // String fastPlaceMinDelay
+     670: getstatic     #401                // Field fastPlaceMinDelay:I
+     673: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     676: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     679: aload_1
+     680: ldc_w         #402                // String fastPlaceMaxDelay
+     683: getstatic     #404                // Field fastPlaceMaxDelay:I
+     686: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     689: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     692: aload_1
+     693: ldc_w         #405                // String fastPlaceBlocks
+     696: getstatic     #407                // Field fastPlaceBlocks:Z
+     699: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     702: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     705: aload_1
+     706: ldc_w         #408                // String fastPlaceItems
+     709: getstatic     #410                // Field fastPlaceItems:Z
+     712: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     715: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     718: aload_1
+     719: ldc_w         #411                // String discordRpcEnabled
+     722: getstatic     #413                // Field discordRpcEnabled:Z
+     725: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     728: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     731: aload_1
+     732: ldc_w         #414                // String lobbyCommand
+     735: getstatic     #416                // Field lobbyCommand:Ljava/lang/String;
+     738: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+     741: aload_1
+     742: ldc_w         #417                // String autoLobbyMurdererSpawn
+     745: getstatic     #419                // Field autoLobbyMurdererSpawn:Z
+     748: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     751: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     754: aload_1
+     755: ldc_w         #420                // String autoLobbyMurdererSpawnDist
+     758: getstatic     #422                // Field autoLobbyMurdererSpawnDist:D
+     761: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     764: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     767: aload_1
+     768: ldc_w         #423                // String autoLobbyMurdererClose
+     771: getstatic     #425                // Field autoLobbyMurdererClose:Z
+     774: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     777: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     780: aload_1
+     781: ldc_w         #426                // String autoLobbyMurdererCloseDist
+     784: getstatic     #428                // Field autoLobbyMurdererCloseDist:D
+     787: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     790: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     793: aload_1
+     794: ldc_w         #429                // String autoLobbyKnife
+     797: getstatic     #431                // Field autoLobbyKnife:Z
+     800: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     803: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     806: aload_1
+     807: ldc_w         #432                // String autoLobbyKnifeDist
+     810: getstatic     #434                // Field autoLobbyKnifeDist:D
+     813: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     816: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     819: aload_1
+     820: ldc_w         #435                // String autoLobbyFall
+     823: getstatic     #437                // Field autoLobbyFall:Z
+     826: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     829: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     832: aload_1
+     833: ldc_w         #438                // String autoLobbyFallDist
+     836: getstatic     #440                // Field autoLobbyFallDist:D
+     839: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     842: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     845: aload_1
+     846: ldc_w         #441                // String autoLobbyArrow
+     849: getstatic     #443                // Field autoLobbyArrow:Z
+     852: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     855: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     858: aload_1
+     859: ldc_w         #444                // String autoLobbyArrowDist
+     862: getstatic     #446                // Field autoLobbyArrowDist:D
+     865: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     868: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     871: aload_1
+     872: ldc_w         #447                // String titleBiggerExplosions
+     875: getstatic     #449                // Field titleBiggerExplosions:Z
+     878: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     881: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     884: aload_1
+     885: ldc_w         #450                // String titlePunchBows
+     888: getstatic     #452                // Field titlePunchBows:Z
+     891: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     894: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     897: aload_1
+     898: ldc_w         #453                // String titleExplosiveArrows
+     901: getstatic     #455                // Field titleExplosiveArrows:Z
+     904: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     907: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     910: aload_1
+     911: ldc_w         #456                // String sheepWarsEnabled
+     914: getstatic     #458                // Field sheepWarsEnabled:Z
+     917: invokestatic  #526                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     920: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+     923: aload_1
+     924: ldc_w         #459                // String sheepHudX
+     927: getstatic     #461                // Field sheepHudX:D
+     930: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     933: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     936: aload_1
+     937: ldc_w         #462                // String sheepHudY
+     940: getstatic     #464                // Field sheepHudY:D
+     943: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     946: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     949: aload_1
+     950: ldc_w         #465                // String sheepHudScale
+     953: getstatic     #467                // Field sheepHudScale:D
+     956: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     959: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     962: aload_1
+     963: ldc_w         #468                // String currentHudX
+     966: getstatic     #470                // Field currentHudX:D
+     969: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     972: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     975: aload_1
+     976: ldc_w         #471                // String currentHudY
+     979: getstatic     #473                // Field currentHudY:D
+     982: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     985: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+     988: aload_1
+     989: ldc_w         #474                // String currentHudScale
+     992: getstatic     #476                // Field currentHudScale:D
+     995: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     998: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1001: aload_1
+    1002: ldc_w         #477                // String oppositeHudX
+    1005: getstatic     #479                // Field oppositeHudX:D
+    1008: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1011: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1014: aload_1
+    1015: ldc_w         #480                // String oppositeHudY
+    1018: getstatic     #482                // Field oppositeHudY:D
+    1021: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1024: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1027: aload_1
+    1028: ldc_w         #483                // String oppositeHudScale
+    1031: getstatic     #485                // Field oppositeHudScale:D
+    1034: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1037: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1040: new           #220                // class com/google/gson/JsonObject
+    1043: dup
+    1044: invokespecial #601                // Method com/google/gson/JsonObject."<init>":()V
+    1047: astore_2
+    1048: getstatic     #489                // Field debugKeyToggles:Ljava/util/Map;
+    1051: invokeinterface #627,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+    1056: invokeinterface #505,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+    1061: astore_3
+    1062: aload_3
+    1063: invokeinterface #510,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+    1068: ifeq          1109
+    1071: aload_3
+    1072: invokeinterface #514,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+    1077: checkcast     #7                  // class java/util/Map$Entry
+    1080: astore        4
+    1082: aload_2
+    1083: aload         4
+    1085: invokeinterface #517,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+    1090: checkcast     #235                // class java/lang/String
+    1093: aload         4
+    1095: invokeinterface #520,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+    1100: checkcast     #522                // class java/lang/Boolean
+    1103: invokevirtual #616                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Boolean;)V
+    1106: goto          1062
+    1109: aload_1
+    1110: ldc_w         #487                // String debugKeys
+    1113: aload_2
+    1114: invokevirtual #631                // Method com/google/gson/JsonObject.add:(Ljava/lang/String;Lcom/google/gson/JsonElement;)V
+    1117: aload_1
+    1118: ldc_w         #531                // String espThickness
+    1121: getstatic     #533                // Field espThickness:I
+    1124: invokestatic  #621                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+    1127: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1130: aload_1
+    1131: ldc_w         #534                // String playerOutlineColor
+    1134: getstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+    1137: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1140: aload_1
+    1141: ldc_w         #537                // String murdererOutlineColor
+    1144: getstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+    1147: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1150: aload_1
+    1151: ldc_w         #540                // String bowOutlineColor
+    1154: getstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+    1157: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1160: aload_1
+    1161: ldc_w         #543                // String bothOutlineColor
+    1164: getstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+    1167: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1170: aload_1
+    1171: ldc_w         #546                // String itemFillColor
+    1174: getstatic     #548                // Field itemFillColor:Ljava/lang/String;
+    1177: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1180: aload_1
+    1181: ldc_w         #549                // String itemOutlineColor
+    1184: getstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+    1187: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1190: aload_1
+    1191: ldc_w         #552                // String passiveMobOutlineColor
+    1194: getstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+    1197: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1200: aload_1
+    1201: ldc_w         #555                // String bowBoxOutlineColor
+    1204: getstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+    1207: invokevirtual #605                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/String;)V
+    1210: aload_1
+    1211: ldc_w         #558                // String mfX
+    1214: getstatic     #560                // Field mfX:D
+    1217: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1220: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1223: aload_1
+    1224: ldc_w         #561                // String mfY
+    1227: getstatic     #563                // Field mfY:D
+    1230: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1233: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1236: aload_1
+    1237: ldc_w         #564                // String mfScale
+    1240: getstatic     #566                // Field mfScale:D
+    1243: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1246: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1249: aload_1
+    1250: ldc_w         #567                // String mfOpacity
+    1253: getstatic     #569                // Field mfOpacity:D
+    1256: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1259: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1262: aload_1
+    1263: ldc_w         #570                // String nametagScale
+    1266: getstatic     #572                // Field nametagScale:D
+    1269: invokestatic  #610                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+    1272: invokevirtual #613                // Method com/google/gson/JsonObject.addProperty:(Ljava/lang/String;Ljava/lang/Number;)V
+    1275: aload_0
+    1276: getstatic     #633                // Field GSON:Lcom/google/gson/Gson;
+    1279: aload_1
+    1280: invokevirtual #639                // Method com/google/gson/Gson.toJson:(Lcom/google/gson/JsonElement;)Ljava/lang/String;
+    1283: getstatic     #201                // Field java/nio/charset/StandardCharsets.UTF_8:Ljava/nio/charset/Charset;
+    1286: iconst_0
+    1287: anewarray     #641                // class java/nio/file/OpenOption
+    1290: invokestatic  #645                // Method java/nio/file/Files.writeString:(Ljava/nio/file/Path;Ljava/lang/CharSequence;Ljava/nio/charset/Charset;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path;
+    1293: pop
+    1294: goto          1298
+    1297: astore_0
+    1298: return
+    Exception table:
+       from    to  target type
+           3  1294  1297   Class java/io/IOException
+
+  public static void reset();
+    Code:
+       0: ldc           #16                 // String Players: {count} ({delta})
+       2: putstatic     #233                // Field textFormat:Ljava/lang/String;
+       5: ldc           #19                 // String #000000
+       7: putstatic     #238                // Field backgroundColor:Ljava/lang/String;
+      10: dconst_1
+      11: putstatic     #245                // Field x:D
+      14: dconst_1
+      15: putstatic     #248                // Field y:D
+      18: dconst_1
+      19: putstatic     #251                // Field scale:D
+      22: ldc2_w        #647                // double 0.25d
+      25: putstatic     #254                // Field backgroundOpacity:D
+      28: iconst_1
+      29: putstatic     #261                // Field renderEnabled:Z
+      32: iconst_1
+      33: putstatic     #264                // Field murdererFinderEnabled:Z
+      36: iconst_1
+      37: putstatic     #267                // Field itemEspEnabled:Z
+      40: iconst_1
+      41: putstatic     #270                // Field chatAlertsEnabled:Z
+      44: iconst_1
+      45: putstatic     #273                // Field murdererTracerEnabled:Z
+      48: iconst_0
+      49: putstatic     #276                // Field bowTracerEnabled:Z
+      52: iconst_0
+      53: putstatic     #279                // Field murdererCalloutTitle:Z
+      56: iconst_0
+      57: putstatic     #282                // Field bowCalloutTitle:Z
+      60: iconst_0
+      61: putstatic     #285                // Field infectionMode:Z
+      64: iconst_1
+      65: putstatic     #288                // Field alphaTracerEnabled:Z
+      68: iconst_1
+      69: putstatic     #291                // Field infectedTracerEnabled:Z
+      72: iconst_1
+      73: putstatic     #294                // Field alphaCalloutTitle:Z
+      76: iconst_0
+      77: putstatic     #297                // Field boxEspEnabled:Z
+      80: iconst_1
+      81: putstatic     #300                // Field droppedBowBoxEnabled:Z
+      84: iconst_1
+      85: putstatic     #303                // Field chamsEnabled:Z
+      88: iconst_1
+      89: putstatic     #306                // Field roleDetectionEnabled:Z
+      92: iconst_1
+      93: putstatic     #309                // Field nametagEnabled:Z
+      96: iconst_1
+      97: putstatic     #312                // Field nametagShadow:Z
+     100: iconst_0
+     101: putstatic     #315                // Field roleSpecificTracers:Z
+     104: iconst_1
+     105: putstatic     #318                // Field passiveMobEspEnabled:Z
+     108: iconst_1
+     109: putstatic     #321                // Field antiBlindEnabled:Z
+     112: iconst_1
+     113: putstatic     #324                // Field knifeTrackEnabled:Z
+     116: iconst_1
+     117: putstatic     #327                // Field knifeAlertEnabled:Z
+     120: iconst_1
+     121: putstatic     #330                // Field magicWoolTracer:Z
+     124: iconst_1
+     125: putstatic     #333                // Field magicWoolTimer:Z
+     128: iconst_1
+     129: putstatic     #336                // Field bowEnchantDetector:Z
+     132: iconst_1
+     133: putstatic     #339                // Field onboardTimer:Z
+     136: iconst_0
+     137: putstatic     #342                // Field onboardTracer:Z
+     140: iconst_2
+     141: putstatic     #533                // Field espThickness:I
+     144: ldc           #110                // String #37FF00
+     146: putstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+     149: ldc           #113                // String #FF1919
+     151: putstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+     154: ldc           #116                // String #1919FF
+     156: putstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+     159: ldc           #119                // String #FFAA00
+     161: putstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+     164: ldc           #122                // String #F3FF197F
+     166: putstatic     #548                // Field itemFillColor:Ljava/lang/String;
+     169: ldc           #125                // String #FF19FFFF
+     171: putstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+     174: ldc           #128                // String #FFFFFF
+     176: putstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+     179: ldc           #131                // String #00FFFF
+     181: putstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+     184: dconst_1
+     185: putstatic     #560                // Field mfX:D
+     188: ldc2_w        #649                // double 10.0d
+     191: putstatic     #563                // Field mfY:D
+     194: dconst_1
+     195: putstatic     #566                // Field mfScale:D
+     198: ldc2_w        #647                // double 0.25d
+     201: putstatic     #569                // Field mfOpacity:D
+     204: dconst_1
+     205: putstatic     #572                // Field nametagScale:D
+     208: invokestatic  #195                // Method save:()V
+     211: return
+
+  public static void resetColors();
+    Code:
+       0: ldc           #110                // String #37FF00
+       2: putstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+       5: ldc           #113                // String #FF1919
+       7: putstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+      10: ldc           #116                // String #1919FF
+      12: putstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+      15: ldc           #119                // String #FFAA00
+      17: putstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+      20: ldc           #122                // String #F3FF197F
+      22: putstatic     #548                // Field itemFillColor:Ljava/lang/String;
+      25: ldc           #125                // String #FF19FFFF
+      27: putstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+      30: ldc           #128                // String #FFFFFF
+      32: putstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+      35: ldc           #131                // String #00FFFF
+      37: putstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+      40: invokestatic  #195                // Method save:()V
+      43: return
+
+  public static void resetMurdererFinder();
+    Code:
+       0: iconst_1
+       1: putstatic     #264                // Field murdererFinderEnabled:Z
+       4: iconst_1
+       5: putstatic     #270                // Field chatAlertsEnabled:Z
+       8: iconst_1
+       9: putstatic     #273                // Field murdererTracerEnabled:Z
+      12: iconst_0
+      13: putstatic     #276                // Field bowTracerEnabled:Z
+      16: iconst_0
+      17: putstatic     #279                // Field murdererCalloutTitle:Z
+      20: iconst_0
+      21: putstatic     #282                // Field bowCalloutTitle:Z
+      24: iconst_0
+      25: putstatic     #285                // Field infectionMode:Z
+      28: iconst_1
+      29: putstatic     #288                // Field alphaTracerEnabled:Z
+      32: iconst_1
+      33: putstatic     #291                // Field infectedTracerEnabled:Z
+      36: iconst_1
+      37: putstatic     #294                // Field alphaCalloutTitle:Z
+      40: iconst_1
+      41: putstatic     #306                // Field roleDetectionEnabled:Z
+      44: iconst_0
+      45: putstatic     #315                // Field roleSpecificTracers:Z
+      48: iconst_1
+      49: putstatic     #324                // Field knifeTrackEnabled:Z
+      52: iconst_1
+      53: putstatic     #327                // Field knifeAlertEnabled:Z
+      56: dconst_1
+      57: putstatic     #560                // Field mfX:D
+      60: ldc2_w        #649                // double 10.0d
+      63: putstatic     #563                // Field mfY:D
+      66: dconst_1
+      67: putstatic     #566                // Field mfScale:D
+      70: ldc2_w        #647                // double 0.25d
+      73: putstatic     #569                // Field mfOpacity:D
+      76: ldc_w         #654                // String /l
+      79: putstatic     #416                // Field lobbyCommand:Ljava/lang/String;
+      82: iconst_0
+      83: putstatic     #419                // Field autoLobbyMurdererSpawn:Z
+      86: ldc2_w        #655                // double 2.0d
+      89: putstatic     #422                // Field autoLobbyMurdererSpawnDist:D
+      92: iconst_0
+      93: putstatic     #425                // Field autoLobbyMurdererClose:Z
+      96: dconst_1
+      97: putstatic     #428                // Field autoLobbyMurdererCloseDist:D
+     100: iconst_0
+     101: putstatic     #431                // Field autoLobbyKnife:Z
+     104: dconst_1
+     105: putstatic     #434                // Field autoLobbyKnifeDist:D
+     108: iconst_0
+     109: putstatic     #437                // Field autoLobbyFall:Z
+     112: ldc2_w        #649                // double 10.0d
+     115: putstatic     #440                // Field autoLobbyFallDist:D
+     118: iconst_0
+     119: putstatic     #443                // Field autoLobbyArrow:Z
+     122: dconst_1
+     123: putstatic     #446                // Field autoLobbyArrowDist:D
+     126: invokestatic  #195                // Method save:()V
+     129: return
+
+  public static void resetSheepWars();
+    Code:
+       0: iconst_1
+       1: putstatic     #330                // Field magicWoolTracer:Z
+       4: iconst_1
+       5: putstatic     #333                // Field magicWoolTimer:Z
+       8: iconst_1
+       9: putstatic     #336                // Field bowEnchantDetector:Z
+      12: iconst_1
+      13: putstatic     #339                // Field onboardTimer:Z
+      16: iconst_0
+      17: putstatic     #342                // Field onboardTracer:Z
+      20: iconst_1
+      21: putstatic     #345                // Field teamPowerups:Z
+      24: iconst_1
+      25: putstatic     #351                // Field currentTeamHud:Z
+      28: iconst_1
+      29: putstatic     #354                // Field oppositeTeamHud:Z
+      32: iconst_1
+      33: putstatic     #357                // Field onboardFlagger:Z
+      36: iconst_0
+      37: putstatic     #360                // Field prioritizeBlackHoles:Z
+      40: iconst_0
+      41: putstatic     #363                // Field noJumpDelay:Z
+      44: iconst_0
+      45: putstatic     #366                // Field blinkEnabled:Z
+      48: iconst_0
+      49: putstatic     #373                // Field blinkKeybind:I
+      52: iconst_0
+      53: putstatic     #376                // Field blinkMode:I
+      56: iconst_1
+      57: putstatic     #379                // Field blinkHudEnabled:Z
+      60: iconst_0
+      61: putstatic     #382                // Field blinkToggleMode:I
+      64: iconst_0
+      65: putstatic     #385                // Field timerKeybind:I
+      68: fconst_1
+      69: putstatic     #392                // Field timerSpeedSetting:F
+      72: iconst_0
+      73: putstatic     #395                // Field timerToggleMode:I
+      76: iconst_0
+      77: putstatic     #398                // Field fastPlaceEnabled:Z
+      80: iconst_1
+      81: putstatic     #401                // Field fastPlaceMinDelay:I
+      84: iconst_4
+      85: putstatic     #404                // Field fastPlaceMaxDelay:I
+      88: iconst_0
+      89: putstatic     #407                // Field fastPlaceBlocks:Z
+      92: iconst_0
+      93: putstatic     #410                // Field fastPlaceItems:Z
+      96: iconst_1
+      97: putstatic     #413                // Field discordRpcEnabled:Z
+     100: iconst_1
+     101: putstatic     #449                // Field titleBiggerExplosions:Z
+     104: iconst_1
+     105: putstatic     #458                // Field sheepWarsEnabled:Z
+     108: iconst_1
+     109: putstatic     #452                // Field titlePunchBows:Z
+     112: iconst_0
+     113: putstatic     #455                // Field titleExplosiveArrows:Z
+     116: invokestatic  #660                // Method resetSheepHudPositions:()V
+     119: invokestatic  #195                // Method save:()V
+     122: return
+
+  public static void resetSheepHudPositions();
+    Code:
+       0: dconst_1
+       1: putstatic     #461                // Field sheepHudX:D
+       4: ldc2_w        #649                // double 10.0d
+       7: putstatic     #464                // Field sheepHudY:D
+      10: dconst_1
+      11: putstatic     #467                // Field sheepHudScale:D
+      14: dconst_1
+      15: putstatic     #470                // Field currentHudX:D
+      18: ldc2_w        #661                // double 30.0d
+      21: putstatic     #473                // Field currentHudY:D
+      24: dconst_1
+      25: putstatic     #476                // Field currentHudScale:D
+      28: ldc2_w        #663                // double 70.0d
+      31: putstatic     #479                // Field oppositeHudX:D
+      34: ldc2_w        #661                // double 30.0d
+      37: putstatic     #482                // Field oppositeHudY:D
+      40: dconst_1
+      41: putstatic     #485                // Field oppositeHudScale:D
+      44: return
+
+  public static boolean debugKeyEnabled(java.lang.String);
+    Code:
+       0: getstatic     #489                // Field debugKeyToggles:Ljava/util/Map;
+       3: invokeinterface #627,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       8: invokeinterface #505,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      13: astore_1
+      14: aload_1
+      15: invokeinterface #510,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      20: ifeq          79
+      23: aload_1
+      24: invokeinterface #514,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      29: checkcast     #7                  // class java/util/Map$Entry
+      32: astore_2
+      33: aload_2
+      34: invokeinterface #517,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      39: checkcast     #235                // class java/lang/String
+      42: astore_3
+      43: aload_0
+      44: aload_3
+      45: invokevirtual #670                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      48: ifne          59
+      51: aload_0
+      52: aload_3
+      53: invokevirtual #673                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      56: ifeq          76
+      59: aload_2
+      60: invokeinterface #520,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      65: checkcast     #522                // class java/lang/Boolean
+      68: invokevirtual #676                // Method java/lang/Boolean.booleanValue:()Z
+      71: ifne          76
+      74: iconst_0
+      75: ireturn
+      76: goto          14
+      79: iconst_1
+      80: ireturn
+
+  public static void resetRender();
+    Code:
+       0: iconst_1
+       1: putstatic     #261                // Field renderEnabled:Z
+       4: iconst_1
+       5: putstatic     #267                // Field itemEspEnabled:Z
+       8: iconst_0
+       9: putstatic     #297                // Field boxEspEnabled:Z
+      12: iconst_1
+      13: putstatic     #300                // Field droppedBowBoxEnabled:Z
+      16: iconst_1
+      17: putstatic     #303                // Field chamsEnabled:Z
+      20: iconst_1
+      21: putstatic     #318                // Field passiveMobEspEnabled:Z
+      24: iconst_1
+      25: putstatic     #309                // Field nametagEnabled:Z
+      28: iconst_1
+      29: putstatic     #312                // Field nametagShadow:Z
+      32: dconst_1
+      33: putstatic     #572                // Field nametagScale:D
+      36: iconst_2
+      37: putstatic     #533                // Field espThickness:I
+      40: iconst_1
+      41: putstatic     #321                // Field antiBlindEnabled:Z
+      44: invokestatic  #195                // Method save:()V
+      47: return
+
+  public static int getBackgroundRgb();
+    Code:
+       0: getstatic     #238                // Field backgroundColor:Ljava/lang/String;
+       3: invokevirtual #682                // Method java/lang/String.trim:()Ljava/lang/String;
+       6: ldc_w         #684                // String #
+       9: ldc_w         #686                // String
+      12: invokevirtual #690                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      15: astore_0
+      16: aload_0
+      17: invokevirtual #693                // Method java/lang/String.length:()I
+      20: bipush        6
+      22: if_icmpeq     27
+      25: iconst_0
+      26: ireturn
+      27: aload_0
+      28: bipush        16
+      30: invokestatic  #697                // Method java/lang/Integer.parseInt:(Ljava/lang/String;I)I
+      33: ireturn
+      34: astore_0
+      35: iconst_0
+      36: ireturn
+    Exception table:
+       from    to  target type
+           0    26    34   Class java/lang/Exception
+          27    33    34   Class java/lang/Exception
+
+  private static void clamp();
+    Code:
+       0: getstatic     #233                // Field textFormat:Ljava/lang/String;
+       3: ifnull        15
+       6: getstatic     #233                // Field textFormat:Ljava/lang/String;
+       9: invokevirtual #701                // Method java/lang/String.isBlank:()Z
+      12: ifeq          20
+      15: ldc           #16                 // String Players: {count} ({delta})
+      17: putstatic     #233                // Field textFormat:Ljava/lang/String;
+      20: getstatic     #238                // Field backgroundColor:Ljava/lang/String;
+      23: ifnull        38
+      26: getstatic     #238                // Field backgroundColor:Ljava/lang/String;
+      29: ldc_w         #703                // String #[0-9a-fA-F]{6}
+      32: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+      35: ifne          43
+      38: ldc           #19                 // String #000000
+      40: putstatic     #238                // Field backgroundColor:Ljava/lang/String;
+      43: dconst_0
+      44: ldc2_w        #707                // double 100.0d
+      47: getstatic     #245                // Field x:D
+      50: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+      53: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+      56: putstatic     #245                // Field x:D
+      59: dconst_0
+      60: ldc2_w        #707                // double 100.0d
+      63: getstatic     #248                // Field y:D
+      66: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+      69: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+      72: putstatic     #248                // Field y:D
+      75: ldc2_w        #718                // double 0.5d
+      78: ldc2_w        #720                // double 2.5d
+      81: getstatic     #251                // Field scale:D
+      84: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+      87: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+      90: putstatic     #251                // Field scale:D
+      93: dconst_0
+      94: dconst_1
+      95: getstatic     #254                // Field backgroundOpacity:D
+      98: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+     101: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+     104: putstatic     #254                // Field backgroundOpacity:D
+     107: dconst_0
+     108: ldc2_w        #707                // double 100.0d
+     111: getstatic     #560                // Field mfX:D
+     114: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+     117: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+     120: putstatic     #560                // Field mfX:D
+     123: dconst_0
+     124: ldc2_w        #707                // double 100.0d
+     127: getstatic     #563                // Field mfY:D
+     130: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+     133: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+     136: putstatic     #563                // Field mfY:D
+     139: ldc2_w        #718                // double 0.5d
+     142: ldc2_w        #720                // double 2.5d
+     145: getstatic     #566                // Field mfScale:D
+     148: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+     151: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+     154: putstatic     #566                // Field mfScale:D
+     157: dconst_0
+     158: dconst_1
+     159: getstatic     #569                // Field mfOpacity:D
+     162: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+     165: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+     168: putstatic     #569                // Field mfOpacity:D
+     171: iconst_1
+     172: bipush        6
+     174: getstatic     #533                // Field espThickness:I
+     177: invokestatic  #724                // Method java/lang/Math.min:(II)I
+     180: invokestatic  #726                // Method java/lang/Math.max:(II)I
+     183: putstatic     #533                // Field espThickness:I
+     186: getstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+     189: ifnull        204
+     192: getstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+     195: ldc_w         #703                // String #[0-9a-fA-F]{6}
+     198: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     201: ifne          209
+     204: ldc           #110                // String #37FF00
+     206: putstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+     209: getstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+     212: ifnull        227
+     215: getstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+     218: ldc_w         #703                // String #[0-9a-fA-F]{6}
+     221: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     224: ifne          232
+     227: ldc           #113                // String #FF1919
+     229: putstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+     232: getstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+     235: ifnull        250
+     238: getstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+     241: ldc_w         #703                // String #[0-9a-fA-F]{6}
+     244: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     247: ifne          255
+     250: ldc           #116                // String #1919FF
+     252: putstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+     255: getstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+     258: ifnull        273
+     261: getstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+     264: ldc_w         #703                // String #[0-9a-fA-F]{6}
+     267: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     270: ifne          278
+     273: ldc           #119                // String #FFAA00
+     275: putstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+     278: getstatic     #548                // Field itemFillColor:Ljava/lang/String;
+     281: ifnull        296
+     284: getstatic     #548                // Field itemFillColor:Ljava/lang/String;
+     287: ldc_w         #728                // String #[0-9a-fA-F]{8}
+     290: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     293: ifne          301
+     296: ldc           #122                // String #F3FF197F
+     298: putstatic     #548                // Field itemFillColor:Ljava/lang/String;
+     301: getstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+     304: ifnull        319
+     307: getstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+     310: ldc_w         #728                // String #[0-9a-fA-F]{8}
+     313: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     316: ifne          324
+     319: ldc           #125                // String #FF19FFFF
+     321: putstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+     324: getstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+     327: ifnull        342
+     330: getstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+     333: ldc_w         #703                // String #[0-9a-fA-F]{6}
+     336: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     339: ifne          347
+     342: ldc           #128                // String #FFFFFF
+     344: putstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+     347: getstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+     350: ifnull        365
+     353: getstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+     356: ldc_w         #703                // String #[0-9a-fA-F]{6}
+     359: invokevirtual #706                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+     362: ifne          370
+     365: ldc           #131                // String #00FFFF
+     367: putstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+     370: ldc2_w        #729                // double 0.05d
+     373: ldc2_w        #655                // double 2.0d
+     376: getstatic     #572                // Field nametagScale:D
+     379: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+     382: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+     385: putstatic     #572                // Field nametagScale:D
+     388: getstatic     #416                // Field lobbyCommand:Ljava/lang/String;
+     391: ifnull        403
+     394: getstatic     #416                // Field lobbyCommand:Ljava/lang/String;
+     397: invokevirtual #701                // Method java/lang/String.isBlank:()Z
+     400: ifeq          409
+     403: ldc_w         #654                // String /l
+     406: putstatic     #416                // Field lobbyCommand:Ljava/lang/String;
+     409: iconst_0
+     410: sipush        255
+     413: getstatic     #373                // Field blinkKeybind:I
+     416: invokestatic  #724                // Method java/lang/Math.min:(II)I
+     419: invokestatic  #726                // Method java/lang/Math.max:(II)I
+     422: putstatic     #373                // Field blinkKeybind:I
+     425: iconst_0
+     426: iconst_2
+     427: getstatic     #376                // Field blinkMode:I
+     430: invokestatic  #724                // Method java/lang/Math.min:(II)I
+     433: invokestatic  #726                // Method java/lang/Math.max:(II)I
+     436: putstatic     #376                // Field blinkMode:I
+     439: iconst_0
+     440: iconst_2
+     441: getstatic     #382                // Field blinkToggleMode:I
+     444: invokestatic  #724                // Method java/lang/Math.min:(II)I
+     447: invokestatic  #726                // Method java/lang/Math.max:(II)I
+     450: putstatic     #382                // Field blinkToggleMode:I
+     453: iconst_0
+     454: iconst_2
+     455: getstatic     #395                // Field timerToggleMode:I
+     458: invokestatic  #724                // Method java/lang/Math.min:(II)I
+     461: invokestatic  #726                // Method java/lang/Math.max:(II)I
+     464: putstatic     #395                // Field timerToggleMode:I
+     467: ldc_w         #731                // float 0.01f
+     470: fconst_1
+     471: getstatic     #392                // Field timerSpeedSetting:F
+     474: invokestatic  #734                // Method java/lang/Math.min:(FF)F
+     477: invokestatic  #736                // Method java/lang/Math.max:(FF)F
+     480: putstatic     #392                // Field timerSpeedSetting:F
+     483: iconst_1
+     484: iconst_4
+     485: getstatic     #401                // Field fastPlaceMinDelay:I
+     488: invokestatic  #724                // Method java/lang/Math.min:(II)I
+     491: invokestatic  #726                // Method java/lang/Math.max:(II)I
+     494: putstatic     #401                // Field fastPlaceMinDelay:I
+     497: iconst_1
+     498: iconst_4
+     499: getstatic     #404                // Field fastPlaceMaxDelay:I
+     502: invokestatic  #724                // Method java/lang/Math.min:(II)I
+     505: invokestatic  #726                // Method java/lang/Math.max:(II)I
+     508: putstatic     #404                // Field fastPlaceMaxDelay:I
+     511: getstatic     #422                // Field autoLobbyMurdererSpawnDist:D
+     514: ldc2_w        #737                // double 0.1d
+     517: ldc2_w        #739                // double 5.0d
+     520: invokestatic  #744                // Method clampDist:(DDD)D
+     523: putstatic     #422                // Field autoLobbyMurdererSpawnDist:D
+     526: getstatic     #428                // Field autoLobbyMurdererCloseDist:D
+     529: ldc2_w        #737                // double 0.1d
+     532: ldc2_w        #739                // double 5.0d
+     535: invokestatic  #744                // Method clampDist:(DDD)D
+     538: putstatic     #428                // Field autoLobbyMurdererCloseDist:D
+     541: getstatic     #434                // Field autoLobbyKnifeDist:D
+     544: ldc2_w        #737                // double 0.1d
+     547: ldc2_w        #739                // double 5.0d
+     550: invokestatic  #744                // Method clampDist:(DDD)D
+     553: putstatic     #434                // Field autoLobbyKnifeDist:D
+     556: getstatic     #446                // Field autoLobbyArrowDist:D
+     559: ldc2_w        #737                // double 0.1d
+     562: ldc2_w        #739                // double 5.0d
+     565: invokestatic  #744                // Method clampDist:(DDD)D
+     568: putstatic     #446                // Field autoLobbyArrowDist:D
+     571: getstatic     #440                // Field autoLobbyFallDist:D
+     574: ldc2_w        #739                // double 5.0d
+     577: ldc2_w        #745                // double 50.0d
+     580: invokestatic  #744                // Method clampDist:(DDD)D
+     583: putstatic     #440                // Field autoLobbyFallDist:D
+     586: return
+
+  private static double clampDist(double, double, double);
+    Code:
+       0: dload_0
+       1: invokestatic  #751                // Method java/lang/Double.isNaN:(D)Z
+       4: ifne          14
+       7: dload_0
+       8: invokestatic  #754                // Method java/lang/Double.isInfinite:(D)Z
+      11: ifeq          16
+      14: dload_2
+      15: dreturn
+      16: dload_2
+      17: dload         4
+      19: dload_0
+      20: invokestatic  #714                // Method java/lang/Math.min:(DD)D
+      23: invokestatic  #717                // Method java/lang/Math.max:(DD)D
+      26: dreturn
+
+  public static int parseRgb(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #682                // Method java/lang/String.trim:()Ljava/lang/String;
+       4: ldc_w         #684                // String #
+       7: ldc_w         #686                // String
+      10: invokevirtual #690                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      13: astore_2
+      14: aload_2
+      15: invokevirtual #693                // Method java/lang/String.length:()I
+      18: bipush        6
+      20: if_icmpge     25
+      23: iload_1
+      24: ireturn
+      25: aload_2
+      26: iconst_0
+      27: bipush        6
+      29: invokevirtual #760                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      32: bipush        16
+      34: invokestatic  #697                // Method java/lang/Integer.parseInt:(Ljava/lang/String;I)I
+      37: ireturn
+      38: astore_2
+      39: iload_1
+      40: ireturn
+    Exception table:
+       from    to  target type
+           0    24    38   Class java/lang/Exception
+          25    37    38   Class java/lang/Exception
+
+  public static int parseRgba(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #682                // Method java/lang/String.trim:()Ljava/lang/String;
+       4: ldc_w         #684                // String #
+       7: ldc_w         #686                // String
+      10: invokevirtual #690                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      13: astore_2
+      14: aload_2
+      15: invokevirtual #693                // Method java/lang/String.length:()I
+      18: bipush        8
+      20: if_icmpeq     25
+      23: iload_1
+      24: ireturn
+      25: aload_2
+      26: bipush        16
+      28: invokestatic  #767                // Method java/lang/Long.parseLong:(Ljava/lang/String;I)J
+      31: l2i
+      32: ireturn
+      33: astore_2
+      34: iload_1
+      35: ireturn
+    Exception table:
+       from    to  target type
+           0    24    33   Class java/lang/Exception
+          25    32    33   Class java/lang/Exception
+
+  public static int getOutlineRegular();
+    Code:
+       0: getstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+       3: ldc_w         #769                // int 3669760
+       6: invokestatic  #771                // Method parseRgb:(Ljava/lang/String;I)I
+       9: ireturn
+
+  public static int getOutlineMurderer();
+    Code:
+       0: getstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+       3: ldc_w         #773                // int 16718105
+       6: invokestatic  #771                // Method parseRgb:(Ljava/lang/String;I)I
+       9: ireturn
+
+  public static int getOutlineBow();
+    Code:
+       0: getstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+       3: ldc_w         #775                // int 1645055
+       6: invokestatic  #771                // Method parseRgb:(Ljava/lang/String;I)I
+       9: ireturn
+
+  public static int getOutlineBoth();
+    Code:
+       0: getstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+       3: ldc_w         #777                // int 16755200
+       6: invokestatic  #771                // Method parseRgb:(Ljava/lang/String;I)I
+       9: ireturn
+
+  public static int getOutlinePassiveMob();
+    Code:
+       0: getstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+       3: ldc_w         #779                // int 16777215
+       6: invokestatic  #771                // Method parseRgb:(Ljava/lang/String;I)I
+       9: ireturn
+
+  public static int getBowBoxOutline();
+    Code:
+       0: getstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+       3: ldc_w         #781                // int 65535
+       6: invokestatic  #771                // Method parseRgb:(Ljava/lang/String;I)I
+       9: ireturn
+
+  public static int getItemOutlineRgb();
+    Code:
+       0: getstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+       3: ldc_w         #783                // int -15073281
+       6: invokestatic  #785                // Method parseRgba:(Ljava/lang/String;I)I
+       9: bipush        8
+      11: iushr
+      12: ireturn
+
+  public static int getItemFillRgba();
+    Code:
+       0: getstatic     #548                // Field itemFillColor:Ljava/lang/String;
+       3: ldc_w         #787                // int -201385601
+       6: invokestatic  #785                // Method parseRgba:(Ljava/lang/String;I)I
+       9: ireturn
+
+  public static int getItemOutlineRgba();
+    Code:
+       0: getstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+       3: ldc_w         #783                // int -15073281
+       6: invokestatic  #785                // Method parseRgba:(Ljava/lang/String;I)I
+       9: ireturn
+
+  static {};
+    Code:
+       0: new           #791                // class com/google/gson/GsonBuilder
+       3: dup
+       4: invokespecial #792                // Method com/google/gson/GsonBuilder."<init>":()V
+       7: invokevirtual #796                // Method com/google/gson/GsonBuilder.setPrettyPrinting:()Lcom/google/gson/GsonBuilder;
+      10: invokevirtual #800                // Method com/google/gson/GsonBuilder.create:()Lcom/google/gson/Gson;
+      13: putstatic     #633                // Field GSON:Lcom/google/gson/Gson;
+      16: ldc           #16                 // String Players: {count} ({delta})
+      18: putstatic     #233                // Field textFormat:Ljava/lang/String;
+      21: ldc           #19                 // String #000000
+      23: putstatic     #238                // Field backgroundColor:Ljava/lang/String;
+      26: dconst_1
+      27: putstatic     #245                // Field x:D
+      30: dconst_1
+      31: putstatic     #248                // Field y:D
+      34: dconst_1
+      35: putstatic     #251                // Field scale:D
+      38: ldc2_w        #647                // double 0.25d
+      41: putstatic     #254                // Field backgroundOpacity:D
+      44: iconst_1
+      45: putstatic     #261                // Field renderEnabled:Z
+      48: iconst_1
+      49: putstatic     #264                // Field murdererFinderEnabled:Z
+      52: iconst_1
+      53: putstatic     #267                // Field itemEspEnabled:Z
+      56: iconst_1
+      57: putstatic     #270                // Field chatAlertsEnabled:Z
+      60: iconst_1
+      61: putstatic     #273                // Field murdererTracerEnabled:Z
+      64: iconst_0
+      65: putstatic     #276                // Field bowTracerEnabled:Z
+      68: iconst_0
+      69: putstatic     #279                // Field murdererCalloutTitle:Z
+      72: iconst_0
+      73: putstatic     #282                // Field bowCalloutTitle:Z
+      76: iconst_0
+      77: putstatic     #285                // Field infectionMode:Z
+      80: iconst_1
+      81: putstatic     #288                // Field alphaTracerEnabled:Z
+      84: iconst_1
+      85: putstatic     #291                // Field infectedTracerEnabled:Z
+      88: iconst_1
+      89: putstatic     #294                // Field alphaCalloutTitle:Z
+      92: iconst_0
+      93: putstatic     #297                // Field boxEspEnabled:Z
+      96: iconst_1
+      97: putstatic     #300                // Field droppedBowBoxEnabled:Z
+     100: iconst_1
+     101: putstatic     #303                // Field chamsEnabled:Z
+     104: iconst_1
+     105: putstatic     #306                // Field roleDetectionEnabled:Z
+     108: iconst_1
+     109: putstatic     #309                // Field nametagEnabled:Z
+     112: iconst_1
+     113: putstatic     #312                // Field nametagShadow:Z
+     116: iconst_0
+     117: putstatic     #315                // Field roleSpecificTracers:Z
+     120: iconst_1
+     121: putstatic     #318                // Field passiveMobEspEnabled:Z
+     124: iconst_1
+     125: putstatic     #321                // Field antiBlindEnabled:Z
+     128: iconst_1
+     129: putstatic     #324                // Field knifeTrackEnabled:Z
+     132: iconst_1
+     133: putstatic     #327                // Field knifeAlertEnabled:Z
+     136: iconst_1
+     137: putstatic     #330                // Field magicWoolTracer:Z
+     140: iconst_1
+     141: putstatic     #333                // Field magicWoolTimer:Z
+     144: iconst_1
+     145: putstatic     #336                // Field bowEnchantDetector:Z
+     148: iconst_1
+     149: putstatic     #339                // Field onboardTimer:Z
+     152: iconst_0
+     153: putstatic     #342                // Field onboardTracer:Z
+     156: iconst_1
+     157: putstatic     #345                // Field teamPowerups:Z
+     160: iconst_1
+     161: putstatic     #351                // Field currentTeamHud:Z
+     164: iconst_1
+     165: putstatic     #354                // Field oppositeTeamHud:Z
+     168: iconst_1
+     169: putstatic     #357                // Field onboardFlagger:Z
+     172: iconst_0
+     173: putstatic     #360                // Field prioritizeBlackHoles:Z
+     176: iconst_0
+     177: putstatic     #363                // Field noJumpDelay:Z
+     180: iconst_0
+     181: putstatic     #366                // Field blinkEnabled:Z
+     184: iconst_0
+     185: putstatic     #802                // Field blinkFlush:Z
+     188: iconst_0
+     189: putstatic     #373                // Field blinkKeybind:I
+     192: iconst_0
+     193: putstatic     #376                // Field blinkMode:I
+     196: iconst_1
+     197: putstatic     #379                // Field blinkHudEnabled:Z
+     200: iconst_0
+     201: putstatic     #382                // Field blinkToggleMode:I
+     204: iconst_0
+     205: putstatic     #385                // Field timerKeybind:I
+     208: fconst_1
+     209: putstatic     #392                // Field timerSpeedSetting:F
+     212: iconst_0
+     213: putstatic     #395                // Field timerToggleMode:I
+     216: iconst_0
+     217: putstatic     #398                // Field fastPlaceEnabled:Z
+     220: iconst_1
+     221: putstatic     #401                // Field fastPlaceMinDelay:I
+     224: iconst_4
+     225: putstatic     #404                // Field fastPlaceMaxDelay:I
+     228: iconst_0
+     229: putstatic     #407                // Field fastPlaceBlocks:Z
+     232: iconst_0
+     233: putstatic     #410                // Field fastPlaceItems:Z
+     236: iconst_1
+     237: putstatic     #413                // Field discordRpcEnabled:Z
+     240: ldc_w         #654                // String /l
+     243: putstatic     #416                // Field lobbyCommand:Ljava/lang/String;
+     246: iconst_0
+     247: putstatic     #419                // Field autoLobbyMurdererSpawn:Z
+     250: ldc2_w        #655                // double 2.0d
+     253: putstatic     #422                // Field autoLobbyMurdererSpawnDist:D
+     256: iconst_0
+     257: putstatic     #425                // Field autoLobbyMurdererClose:Z
+     260: dconst_1
+     261: putstatic     #428                // Field autoLobbyMurdererCloseDist:D
+     264: iconst_0
+     265: putstatic     #431                // Field autoLobbyKnife:Z
+     268: dconst_1
+     269: putstatic     #434                // Field autoLobbyKnifeDist:D
+     272: iconst_0
+     273: putstatic     #437                // Field autoLobbyFall:Z
+     276: ldc2_w        #649                // double 10.0d
+     279: putstatic     #440                // Field autoLobbyFallDist:D
+     282: iconst_0
+     283: putstatic     #443                // Field autoLobbyArrow:Z
+     286: dconst_1
+     287: putstatic     #446                // Field autoLobbyArrowDist:D
+     290: iconst_1
+     291: putstatic     #449                // Field titleBiggerExplosions:Z
+     294: iconst_1
+     295: putstatic     #452                // Field titlePunchBows:Z
+     298: iconst_0
+     299: putstatic     #455                // Field titleExplosiveArrows:Z
+     302: iconst_1
+     303: putstatic     #458                // Field sheepWarsEnabled:Z
+     306: dconst_1
+     307: putstatic     #461                // Field sheepHudX:D
+     310: ldc2_w        #649                // double 10.0d
+     313: putstatic     #464                // Field sheepHudY:D
+     316: dconst_1
+     317: putstatic     #467                // Field sheepHudScale:D
+     320: dconst_1
+     321: putstatic     #470                // Field currentHudX:D
+     324: ldc2_w        #661                // double 30.0d
+     327: putstatic     #473                // Field currentHudY:D
+     330: dconst_1
+     331: putstatic     #476                // Field currentHudScale:D
+     334: ldc2_w        #663                // double 70.0d
+     337: putstatic     #479                // Field oppositeHudX:D
+     340: ldc2_w        #661                // double 30.0d
+     343: putstatic     #482                // Field oppositeHudY:D
+     346: dconst_1
+     347: putstatic     #485                // Field oppositeHudScale:D
+     350: iconst_1
+     351: putstatic     #348                // Field debugLogging:Z
+     354: new           #804                // class java/util/LinkedHashMap
+     357: dup
+     358: invokespecial #805                // Method java/util/LinkedHashMap."<init>":()V
+     361: putstatic     #489                // Field debugKeyToggles:Ljava/util/Map;
+     364: iconst_2
+     365: putstatic     #533                // Field espThickness:I
+     368: ldc           #110                // String #37FF00
+     370: putstatic     #536                // Field playerOutlineColor:Ljava/lang/String;
+     373: ldc           #113                // String #FF1919
+     375: putstatic     #539                // Field murdererOutlineColor:Ljava/lang/String;
+     378: ldc           #116                // String #1919FF
+     380: putstatic     #542                // Field bowOutlineColor:Ljava/lang/String;
+     383: ldc           #119                // String #FFAA00
+     385: putstatic     #545                // Field bothOutlineColor:Ljava/lang/String;
+     388: ldc           #122                // String #F3FF197F
+     390: putstatic     #548                // Field itemFillColor:Ljava/lang/String;
+     393: ldc           #125                // String #FF19FFFF
+     395: putstatic     #551                // Field itemOutlineColor:Ljava/lang/String;
+     398: ldc           #128                // String #FFFFFF
+     400: putstatic     #554                // Field passiveMobOutlineColor:Ljava/lang/String;
+     403: ldc           #131                // String #00FFFF
+     405: putstatic     #557                // Field bowBoxOutlineColor:Ljava/lang/String;
+     408: dconst_1
+     409: putstatic     #560                // Field mfX:D
+     412: ldc2_w        #649                // double 10.0d
+     415: putstatic     #563                // Field mfY:D
+     418: dconst_1
+     419: putstatic     #566                // Field mfScale:D
+     422: dconst_1
+     423: putstatic     #572                // Field nametagScale:D
+     426: ldc2_w        #647                // double 0.25d
+     429: putstatic     #569                // Field mfOpacity:D
+     432: return
+}

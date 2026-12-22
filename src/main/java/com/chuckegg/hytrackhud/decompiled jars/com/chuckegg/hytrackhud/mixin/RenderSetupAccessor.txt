@@ -1,0 +1,22 @@
+﻿Compiled from "RenderSetupAccessor.java"
+public interface com.chuckegg.hytrackhud.mixin.RenderSetupAccessor {
+  public abstract com.mojang.blaze3d.pipeline.RenderPipeline hytrack$getPipeline();
+
+  public abstract java.util.Map hytrack$getTextures();
+
+  public abstract net.minecraft.class_12250 hytrack$getTextureTransform();
+
+  public abstract net.minecraft.class_12245 hytrack$getLayeringTransform();
+
+  public abstract net.minecraft.class_12246 hytrack$getOutputTarget();
+
+  public abstract net.minecraft.class_12247$class_4750 hytrack$getOutlineMode();
+
+  public abstract boolean hytrack$isUseLightmap();
+
+  public abstract boolean hytrack$isUseOverlay();
+
+  public abstract boolean hytrack$isTranslucent();
+
+  public abstract int hytrack$getExpectedBufferSize();
+}

@@ -1,0 +1,128 @@
+﻿Compiled from "WorldRendererMixin.java"
+public class com.chuckegg.hytrackhud.mixin.WorldRendererMixin {
+  private static final double MAX_RENDER_DISTANCE_MULTIPLIER;
+
+  private static long hytrack$readyForcedCount;
+
+  private static long hytrack$readyForcedWindowStart;
+
+  public com.chuckegg.hytrackhud.mixin.WorldRendererMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #24                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$clearTurboBeforeGather(net.minecraft.class_4184, net.minecraft.class_4604, net.minecraft.class_9779, net.minecraft.class_11658, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: invokestatic  #44                 // Method com/chuckegg/hytrackhud/TurboBypass.tick:()V
+       3: return
+
+  private void hytrack$boostEntityRenderDistance(double);
+    Code:
+       0: getstatic     #62                 // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+       3: ifne          11
+       6: dload_1
+       7: invokestatic  #67                 // Method net/minecraft/class_1297.method_5840:(D)V
+      10: return
+      11: ldc           #69                 // String boost
+      13: dload_1
+      14: invokedynamic #81,  0             // InvokeDynamic #0:makeConcatWithConstants:(D)Ljava/lang/String;
+      19: invokestatic  #87                 // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+      22: ldc2_w        #16                 // double 1.0E9d
+      25: invokestatic  #67                 // Method net/minecraft/class_1297.method_5840:(D)V
+      28: return
+
+  private boolean hytrack$alwaysRenderingReady(net.minecraft.class_761, net.minecraft.class_2338);
+    Code:
+       0: getstatic     #62                 // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+       3: ifne          12
+       6: aload_1
+       7: aload_2
+       8: invokevirtual #98                 // Method net/minecraft/class_761.method_40050:(Lnet/minecraft/class_2338;)Z
+      11: ireturn
+      12: aload_1
+      13: aload_2
+      14: invokevirtual #98                 // Method net/minecraft/class_761.method_40050:(Lnet/minecraft/class_2338;)Z
+      17: istore_3
+      18: iload_3
+      19: ifne          89
+      22: getstatic     #100                // Field hytrack$readyForcedCount:J
+      25: lconst_1
+      26: ladd
+      27: putstatic     #100                // Field hytrack$readyForcedCount:J
+      30: invokestatic  #106                // Method java/lang/System.currentTimeMillis:()J
+      33: lstore        4
+      35: getstatic     #108                // Field hytrack$readyForcedWindowStart:J
+      38: lconst_0
+      39: lcmp
+      40: ifne          48
+      43: lload         4
+      45: putstatic     #108                // Field hytrack$readyForcedWindowStart:J
+      48: lload         4
+      50: getstatic     #108                // Field hytrack$readyForcedWindowStart:J
+      53: lsub
+      54: ldc2_w        #109                // long 5000l
+      57: lcmp
+      58: ifle          89
+      61: ldc           #112                // String ready
+      63: getstatic     #100                // Field hytrack$readyForcedCount:J
+      66: lload         4
+      68: getstatic     #108                // Field hytrack$readyForcedWindowStart:J
+      71: lsub
+      72: invokedynamic #117,  0            // InvokeDynamic #1:makeConcatWithConstants:(JJ)Ljava/lang/String;
+      77: invokestatic  #87                 // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+      80: lconst_0
+      81: putstatic     #100                // Field hytrack$readyForcedCount:J
+      84: lload         4
+      86: putstatic     #108                // Field hytrack$readyForcedWindowStart:J
+      89: iconst_1
+      90: ireturn
+
+  private boolean hytrack$forceEntityVisible(net.minecraft.class_898, net.minecraft.class_1297, net.minecraft.class_4604, double, double, double);
+    Code:
+       0: getstatic     #62                 // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+       3: ifne          19
+       6: aload_1
+       7: aload_2
+       8: aload_3
+       9: dload         4
+      11: dload         6
+      13: dload         8
+      15: invokevirtual #133                // Method net/minecraft/class_898.method_3950:(Lnet/minecraft/class_1297;Lnet/minecraft/class_4604;DDD)Z
+      18: ireturn
+      19: aload_2
+      20: instanceof    #135                // class net/minecraft/class_1657
+      23: ifeq          28
+      26: iconst_1
+      27: ireturn
+      28: aload_2
+      29: instanceof    #137                // class net/minecraft/class_1542
+      32: ifeq          43
+      35: getstatic     #140                // Field com/chuckegg/hytrackhud/HyTrackConfig.itemEspEnabled:Z
+      38: ifeq          43
+      41: iconst_1
+      42: ireturn
+      43: aload_2
+      44: instanceof    #142                // class net/minecraft/class_1296
+      47: ifeq          58
+      50: getstatic     #145                // Field com/chuckegg/hytrackhud/HyTrackConfig.passiveMobEspEnabled:Z
+      53: ifeq          58
+      56: iconst_1
+      57: ireturn
+      58: aload_1
+      59: aload_2
+      60: aload_3
+      61: dload         4
+      63: dload         6
+      65: dload         8
+      67: invokevirtual #133                // Method net/minecraft/class_898.method_3950:(Lnet/minecraft/class_1297;Lnet/minecraft/class_4604;DDD)Z
+      70: ireturn
+
+  static {};
+    Code:
+       0: lconst_0
+       1: putstatic     #100                // Field hytrack$readyForcedCount:J
+       4: lconst_0
+       5: putstatic     #108                // Field hytrack$readyForcedWindowStart:J
+       8: return
+}

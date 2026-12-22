@@ -394,6 +394,11 @@ public class HaxSettingsScreen extends Screen {
     @Override
     public boolean keyPressed(KeyInput keyInput) {
         if (listeningForBlinkKey) {
+            if (keyInput.getKeycode() == GLFW.GLFW_KEY_BACKSPACE) {
+                bindBlinkKey(InputUtil.Type.KEYSYM.createFromCode(GLFW.GLFW_KEY_UNKNOWN));
+                listeningForBlinkKey = false;
+                return true;
+            }
             if (keyInput.getKeycode() == GLFW.GLFW_KEY_ESCAPE) {
                 listeningForBlinkKey = false;
                 blinkKeyButton.setMessage(blinkKeyText());
@@ -408,6 +413,11 @@ public class HaxSettingsScreen extends Screen {
         }
 
         if (listeningForTimerKey) {
+            if (keyInput.getKeycode() == GLFW.GLFW_KEY_BACKSPACE) {
+                bindTimerKey(InputUtil.Type.KEYSYM.createFromCode(GLFW.GLFW_KEY_UNKNOWN));
+                listeningForTimerKey = false;
+                return true;
+            }
             if (keyInput.getKeycode() == GLFW.GLFW_KEY_ESCAPE) {
                 listeningForTimerKey = false;
                 timerKeyButton.setMessage(timerKeyText());

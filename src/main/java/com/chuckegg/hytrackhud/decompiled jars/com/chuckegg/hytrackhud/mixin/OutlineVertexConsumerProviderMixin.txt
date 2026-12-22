@@ -1,0 +1,15 @@
+﻿Compiled from "OutlineVertexConsumerProviderMixin.java"
+public class com.chuckegg.hytrackhud.mixin.OutlineVertexConsumerProviderMixin {
+  public com.chuckegg.hytrackhud.mixin.OutlineVertexConsumerProviderMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$logDraw(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: ldc           #25                 // String outline_draw
+       2: ldc           #27                 // String OutlineVertexConsumerProvider.draw()
+       4: invokestatic  #33                 // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+       7: return
+}

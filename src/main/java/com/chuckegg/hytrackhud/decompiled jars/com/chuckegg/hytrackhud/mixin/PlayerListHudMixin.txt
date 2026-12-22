@@ -1,0 +1,31 @@
+﻿Compiled from "PlayerListHudMixin.java"
+public class com.chuckegg.hytrackhud.mixin.PlayerListHudMixin {
+  public com.chuckegg.hytrackhud.mixin.PlayerListHudMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$decorateName(net.minecraft.class_640, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.class_2561>);
+    Code:
+       0: aload_2
+       1: invokevirtual #33                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+       4: checkcast     #35                 // class net/minecraft/class_2561
+       7: astore_3
+       8: aload_3
+       9: ifnonnull     13
+      12: return
+      13: aload_1
+      14: invokevirtual #41                 // Method net/minecraft/class_640.method_2966:()Lcom/mojang/authlib/GameProfile;
+      17: invokevirtual #47                 // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      20: aload_3
+      21: invokestatic  #53                 // Method com/chuckegg/hytrackhud/MurdererFinder.decorateTabName:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+      24: astore        4
+      26: aload         4
+      28: aload_3
+      29: if_acmpeq     38
+      32: aload_2
+      33: aload         4
+      35: invokevirtual #57                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      38: return
+}

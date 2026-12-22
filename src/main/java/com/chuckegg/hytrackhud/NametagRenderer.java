@@ -1,16 +1,22 @@
 package com.chuckegg.hytrackhud;
 
 import com.mojang.authlib.GameProfile;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.PlayerListEntry;
 import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.LightmapTextureManager;
+import net.minecraft.client.font.TextRenderer.TextLayerType;
+import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.scoreboard.Team;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.StyleSpriteSource;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -27,7 +33,8 @@ private NametagRenderer() {
 }
 
 public static void render(
-        DrawContext context
+        DrawContext context,
+        float tickDelta
 ) {
 
     MinecraftClient client =
@@ -56,7 +63,11 @@ public static void render(
             ).conjugate();
 
     float tanHalfFov =
-            ProjectionCapture.tanHalfFov();
+            (float) Math.tan(
+                    ((double) client.options.getFov().getValue()
+                            * MathHelper.RADIANS_PER_DEGREE)
+                            / 2.0
+            );
 
     if (tanHalfFov <= 0.0001F) {
         return;
@@ -76,14 +87,9 @@ public static void render(
     }
 
     float aspect =
-            ProjectionCapture.aspect(
-                    width,
-                    height
-            );
+            (float) width / (float) height;
 
-    float tickDelta =
-            client.getRenderTickCounter()
-                    .getTickProgress(false);
+    // Removed manual tickDelta calculation as it is now passed as an argument
 
 
 
@@ -262,6 +268,46 @@ public static void render(
     }
 }
 
+public static void renderWorld(WorldRenderContext context) {
+    MinecraftClient client = MinecraftClient.getInstance();
+    if (!HyTrackConfig.renderEnabled || !HyTrackConfig.nametagEnabled) return;
+    if (client.player == null || client.world == null) return;
+    if (!HyTrackConfig.useWorldSpaceRendering) return;
+
+    float tickDelta = client.getRenderTickCounter().getTickProgress(false);
+    float scale = (float) HyTrackConfig.nametagScale;
+    boolean shadow = HyTrackConfig.nametagShadow;
+    Vec3d cameraPos = context.worldState().cameraRenderState.pos;
+    var orientation = context.worldState().cameraRenderState.orientation;
+
+    for (PlayerEntity player : client.world.getPlayers()) {
+        if (player == client.player) continue;
+        if (!player.isAlive() || player.isSpectator()) continue;
+
+        Vec3d position = player.getLerpedPos(tickDelta);
+        Text base = hytrack$displayName(client, player, hytrack$name(player));
+        MutableText text = base.copy().styled(style -> style.withFont(new StyleSpriteSource.Font(FONT)));
+
+        float health = player.getHealth();
+        int healthColor = health < 5.0F ? 0xFFFF5555 : health < 10.0F ? 0xFFFFFF55 : 0xFF55FF55;
+        text.append(Text.literal(String.format(" %.1f", health)).styled(style -> style.withColor(healthColor).withBold(true)));
+
+        int color = hytrack$color(player);
+        int textWidth = client.textRenderer.getWidth(text);
+        Vec3d labelPosWorld = new Vec3d(position.x, position.y + player.getHeight() + 0.4, position.z);
+        float dist = (float) labelPosWorld.distanceTo(cameraPos);
+        float ws = 0.025f * scale * (dist / 10f + 0.5f);
+        var matrices = context.matrices();
+        matrices.push();
+        matrices.translate(labelPosWorld.x - cameraPos.x, labelPosWorld.y - cameraPos.y, labelPosWorld.z - cameraPos.z);
+        matrices.multiply(orientation);
+        matrices.scale(ws, -ws, ws);
+        // submitText: light, color, background(0=none), outline(0)
+        context.commandQueue().submitText(matrices, -textWidth / 2.0f, -client.textRenderer.fontHeight, text.asOrderedText(), shadow, TextLayerType.SEE_THROUGH, LightmapTextureManager.MAX_LIGHT_COORDINATE, color, 0, 0);
+        matrices.pop();
+    }
+}
+
 private static Vector3f toCamera(
         double x,
         double y,
@@ -295,7 +341,7 @@ private static String hytrack$name(
         return profile.name();
     }
 
-    return player.getName().getString();
+    return player.getName().getString().replaceAll("(?i)\\u00A7.", "").trim();
 }
 
 private static Text hytrack$displayName(
@@ -334,6 +380,10 @@ private static int hytrack$color(
 
     String profileName =
             hytrack$name(player);
+
+    if (profileName == null || profileName.isEmpty()) {
+        return 0xFFFFFFFF;
+    }
 
     boolean murderer =
             MurdererFinder.MURDERERS

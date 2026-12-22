@@ -1,9 +1,21 @@
 package com.chuckegg.hytrackhud;
 
 import com.mojang.authlib.GameProfile;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.platform.DepthTestFunction;
+import java.util.Optional;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.LayeringTransform;
+import net.minecraft.client.render.OutputTarget;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.RenderLayers;
+import net.minecraft.client.render.RenderSetup;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
@@ -18,11 +30,35 @@ import org.joml.Vector3f;
 
 public final class BoxEspRenderer {
 
+    private static final RenderLayer LINES_NO_DEPTH = createNoDepthLines();
+
+    private static RenderLayer createNoDepthLines() {
+        var orig = RenderPipelines.RENDERTYPE_LINES_SNIPPET;
+        var noDepth = new RenderPipeline.Snippet(
+                orig.vertexShader(), orig.fragmentShader(), orig.shaderDefines(),
+                orig.samplers(), orig.uniforms(), orig.blendFunction(),
+                Optional.of(DepthTestFunction.NO_DEPTH_TEST),
+                orig.polygonMode(), orig.cull(), orig.writeColor(), orig.writeAlpha(), orig.writeDepth(),
+                orig.colorLogic(), orig.vertexFormat(), orig.vertexFormatMode()
+        );
+        var pipeline = RenderPipeline.builder(noDepth, RenderPipelines.TRANSFORMS_AND_PROJECTION_SNIPPET)
+                .withLocation("pipeline/hytrack_lines_no_depth")
+                .build();
+        return RenderLayer.of("hytrack_lines_no_depth",
+                RenderSetup.builder(pipeline)
+                        .layeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+                        .outputTarget(OutputTarget.ITEM_ENTITY_TARGET)
+                        .build());
+    }
+
+    public static RenderLayer getLinesNoDepth() { return LINES_NO_DEPTH; }
+
 private BoxEspRenderer() {
 }
 
 public static void render(
-        DrawContext context
+        DrawContext context,
+        float tickDelta
 ) {
 
     MinecraftClient client =
@@ -32,7 +68,7 @@ public static void render(
         return;
     }
 
-    if (!HyTrackConfig.boxEspEnabled
+    if (!false
             && !HyTrackConfig.droppedBowBoxEnabled) {
         return;
     }
@@ -80,9 +116,7 @@ public static void render(
                     height
             );
 
-    float tickDelta =
-            client.getRenderTickCounter()
-                    .getTickProgress(false);
+    // Removed manual tickDelta calculation as it is now passed as an argument
 
 
 
@@ -119,7 +153,7 @@ public static void render(
         }
     }
 
-    if (!HyTrackConfig.boxEspEnabled) {
+    if (!false) {
         return;
     }
 
@@ -133,14 +167,14 @@ public static void render(
         GameProfile profile =
                 player.getGameProfile();
 
-        if (profile == null ||
-                profile.name() == null) {
+        String name =
+                profile != null && profile.name() != null
+                        ? profile.name()
+                        : player.getName().getString().replaceAll("(?i)\\u00A7.", "").trim();
 
+        if (name.isEmpty()) {
             continue;
         }
-
-        String name =
-                profile.name();
 
         boolean roleDetect =
                 HyTrackConfig.murdererFinderEnabled &&
@@ -434,15 +468,18 @@ static void drawBoxEdges(
         int height
 ) {
 
-    Vec3d position =
-            entity.getLerpedPos(tickDelta);
+    Box lerped = box;
+    if (entity != null) {
+        Vec3d position =
+                entity.getLerpedPos(tickDelta);
 
-    Box lerped =
-            box.offset(
-                    position.x - entity.getX(),
-                    position.y - entity.getY(),
-                    position.z - entity.getZ()
-            );
+        lerped =
+                box.offset(
+                        position.x - entity.getX(),
+                        position.y - entity.getY(),
+                        position.z - entity.getZ()
+                );
+    }
 
     Vector3f[] corners =
             new Vector3f[8];
@@ -522,6 +559,83 @@ static void drawBoxEdges(
 
     drawEdge(context, corners[3], corners[7], color,
             focalLength, aspect, width, height);
+}
+
+public static void renderWorld(WorldRenderContext context) {
+    if (!HyTrackConfig.useWorldSpaceRendering) return;
+    MinecraftClient client = MinecraftClient.getInstance();
+    if (!HyTrackConfig.renderEnabled || client.player == null || client.world == null) return;
+    if (!false && !HyTrackConfig.droppedBowBoxEnabled) return;
+
+    float tickDelta = client.getRenderTickCounter().getTickProgress(false);
+    Vec3d cameraPos = context.worldState().cameraRenderState.pos;
+    var matrices = context.matrices();
+    matrices.push();
+    if (false) {
+    for (PlayerEntity player : client.world.getPlayers()) {
+        if (player == client.player || !player.isAlive() || player.isSpectator()) continue;
+        Vec3d pos = player.getLerpedPos(tickDelta);
+        Box box = new Box(pos.x - 0.6, pos.y, pos.z - 0.6, pos.x + 0.6, pos.y + 1.8, pos.z + 0.6);
+        // Shift box to camera-relative space for submitCustom (matrices already contain camera offset via worldState)
+        Box rel = box.offset(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+        int color = MurdererFinder.MURDERERS.contains(player.getGameProfile().name()) ? 0xFFFF5555 : 0xFFFFFFFF;
+        float r = ((color >> 16) & 255) / 255f, g = ((color >> 8) & 255) / 255f, b = (color & 255) / 255f;
+        context.commandQueue().submitCustom(matrices, LINES_NO_DEPTH, (entry, vc) -> {
+            // Draw 12 edges via lines
+            // Bottom rectangle
+            drawLineWorld(entry, vc, rel.minX, rel.minY, rel.minZ, rel.maxX, rel.minY, rel.minZ, r, g, b);
+            drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.minZ, rel.maxX, rel.minY, rel.maxZ, r, g, b);
+            drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.maxZ, rel.minX, rel.minY, rel.maxZ, r, g, b);
+            drawLineWorld(entry, vc, rel.minX, rel.minY, rel.maxZ, rel.minX, rel.minY, rel.minZ, r, g, b);
+            // Top rectangle
+            drawLineWorld(entry, vc, rel.minX, rel.maxY, rel.minZ, rel.maxX, rel.maxY, rel.minZ, r, g, b);
+            drawLineWorld(entry, vc, rel.maxX, rel.maxY, rel.minZ, rel.maxX, rel.maxY, rel.maxZ, r, g, b);
+            drawLineWorld(entry, vc, rel.maxX, rel.maxY, rel.maxZ, rel.minX, rel.maxY, rel.maxZ, r, g, b);
+            drawLineWorld(entry, vc, rel.minX, rel.maxY, rel.maxZ, rel.minX, rel.maxY, rel.minZ, r, g, b);
+            // Verticals
+            drawLineWorld(entry, vc, rel.minX, rel.minY, rel.minZ, rel.minX, rel.maxY, rel.minZ, r, g, b);
+            drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.minZ, rel.maxX, rel.maxY, rel.minZ, r, g, b);
+            drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.maxZ, rel.maxX, rel.maxY, rel.maxZ, r, g, b);
+            drawLineWorld(entry, vc, rel.minX, rel.minY, rel.maxZ, rel.minX, rel.maxY, rel.maxZ, r, g, b);
+        });
+    }
+    }
+    matrices.pop();
+    // Dropped bow boxes (armor stands holding bows, dropped bow items) - world space mode
+    if (HyTrackConfig.droppedBowBoxEnabled) {
+        int bowColor = 0xFF000000 | HyTrackConfig.getBowBoxOutline();
+        float br = ((bowColor >> 16) & 255) / 255f;
+        float bg = ((bowColor >> 8) & 255) / 255f;
+        float bb = (bowColor & 255) / 255f;
+
+        for (Entity entity : client.world.getEntities()) {
+            Box bowBox = hytrack$droppedBowBox(entity);
+            if (bowBox == null) continue;
+
+            Box rel = bowBox.offset(-cameraPos.x, -cameraPos.y, -cameraPos.z);
+            matrices.push();
+            context.commandQueue().submitCustom(matrices, LINES_NO_DEPTH, (entry, vc) -> {
+                drawLineWorld(entry, vc, rel.minX, rel.minY, rel.minZ, rel.maxX, rel.minY, rel.minZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.minZ, rel.maxX, rel.minY, rel.maxZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.maxZ, rel.minX, rel.minY, rel.maxZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.minX, rel.minY, rel.maxZ, rel.minX, rel.minY, rel.minZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.minX, rel.maxY, rel.minZ, rel.maxX, rel.maxY, rel.minZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.maxX, rel.maxY, rel.minZ, rel.maxX, rel.maxY, rel.maxZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.maxX, rel.maxY, rel.maxZ, rel.minX, rel.maxY, rel.maxZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.minX, rel.maxY, rel.maxZ, rel.minX, rel.maxY, rel.minZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.minX, rel.minY, rel.minZ, rel.minX, rel.maxY, rel.minZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.minZ, rel.maxX, rel.maxY, rel.minZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.maxX, rel.minY, rel.maxZ, rel.maxX, rel.maxY, rel.maxZ, br, bg, bb);
+                drawLineWorld(entry, vc, rel.minX, rel.minY, rel.maxZ, rel.minX, rel.maxY, rel.maxZ, br, bg, bb);
+            });
+            matrices.pop();
+        }
+    }
+}
+
+public static void drawLineWorld(net.minecraft.client.util.math.MatrixStack.Entry entry, VertexConsumer vc, double x1, double y1, double z1, double x2, double y2, double z2, float r, float g, float b) {
+    vc.vertex(entry, (float)x1, (float)y1, (float)z1).color(r, g, b, 1.0f).light(15728880).normal(entry, (float)(x1-x2), (float)(y1-y2), (float)(z1-z2)).lineWidth(2.0f);
+    vc.vertex(entry, (float)x2, (float)y2, (float)z2).color(r, g, b, 1.0f).light(15728880).normal(entry, (float)(x1-x2), (float)(y1-y2), (float)(z1-z2)).lineWidth(2.0f);
 }
 
 }

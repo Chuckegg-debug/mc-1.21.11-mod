@@ -1,0 +1,87 @@
+﻿Compiled from "HaxSettingsScreen.java"
+class com.chuckegg.hytrackhud.HaxSettingsScreen$FastPlaceSlider extends net.minecraft.class_357 {
+  private final boolean isMin;
+
+  public com.chuckegg.hytrackhud.HaxSettingsScreen$FastPlaceSlider(com.chuckegg.hytrackhud.HaxSettingsScreen, int, int, int, int, boolean);
+    Code:
+       0: aload_0
+       1: iload_2
+       2: iload_3
+       3: iload         4
+       5: iload         5
+       7: iload         6
+       9: ifeq          17
+      12: ldc           #23                 // String FastPlace Min Delay: 1
+      14: goto          19
+      17: ldc           #25                 // String FastPlace Max Delay: 4
+      19: invokestatic  #33                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      22: iload         6
+      24: ifeq          33
+      27: getstatic     #39                 // Field com/chuckegg/hytrackhud/HyTrackConfig.fastPlaceMinDelay:I
+      30: goto          36
+      33: getstatic     #44                 // Field com/chuckegg/hytrackhud/HyTrackConfig.fastPlaceMaxDelay:I
+      36: iconst_1
+      37: isub
+      38: i2d
+      39: ldc2_w        #45                 // double 3.0d
+      42: ddiv
+      43: invokespecial #49                 // Method net/minecraft/class_357."<init>":(IIIILnet/minecraft/class_2561;D)V
+      46: aload_0
+      47: iload         6
+      49: putfield      #51                 // Field isMin:Z
+      52: aload_0
+      53: invokevirtual #55                 // Method method_25346:()V
+      56: return
+
+  protected void method_25346();
+    Code:
+       0: aload_0
+       1: getfield      #51                 // Field isMin:Z
+       4: ifeq          13
+       7: getstatic     #39                 // Field com/chuckegg/hytrackhud/HyTrackConfig.fastPlaceMinDelay:I
+      10: goto          16
+      13: getstatic     #44                 // Field com/chuckegg/hytrackhud/HyTrackConfig.fastPlaceMaxDelay:I
+      16: istore_1
+      17: aload_0
+      18: aload_0
+      19: getfield      #51                 // Field isMin:Z
+      22: ifeq          30
+      25: ldc           #59                 // String FastPlace Min Delay:
+      27: goto          32
+      30: ldc           #61                 // String FastPlace Max Delay:
+      32: iload_1
+      33: invokedynamic #73,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+      38: invokestatic  #33                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      41: invokevirtual #77                 // Method method_25355:(Lnet/minecraft/class_2561;)V
+      44: return
+
+  protected void method_25344();
+    Code:
+       0: dconst_1
+       1: aload_0
+       2: getfield      #83                 // Field field_22753:D
+       5: ldc2_w        #45                 // double 3.0d
+       8: dmul
+       9: dadd
+      10: invokestatic  #89                 // Method java/lang/Math.round:(D)J
+      13: l2i
+      14: istore_1
+      15: iconst_1
+      16: iconst_4
+      17: iload_1
+      18: invokestatic  #93                 // Method java/lang/Math.min:(II)I
+      21: invokestatic  #96                 // Method java/lang/Math.max:(II)I
+      24: istore_1
+      25: aload_0
+      26: getfield      #51                 // Field isMin:Z
+      29: ifeq          39
+      32: iload_1
+      33: putstatic     #39                 // Field com/chuckegg/hytrackhud/HyTrackConfig.fastPlaceMinDelay:I
+      36: goto          43
+      39: iload_1
+      40: putstatic     #44                 // Field com/chuckegg/hytrackhud/HyTrackConfig.fastPlaceMaxDelay:I
+      43: aload_0
+      44: invokevirtual #55                 // Method method_25346:()V
+      47: invokestatic  #99                 // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      50: return
+}

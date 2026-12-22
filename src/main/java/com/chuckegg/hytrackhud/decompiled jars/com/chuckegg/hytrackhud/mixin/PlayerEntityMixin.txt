@@ -1,0 +1,99 @@
+﻿Compiled from "PlayerEntityMixin.java"
+public abstract class com.chuckegg.hytrackhud.mixin.PlayerEntityMixin {
+  public com.chuckegg.hytrackhud.mixin.PlayerEntityMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$decorateName(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.class_2561>);
+    Code:
+       0: aload_0
+       1: checkcast     #28                 // class net/minecraft/class_1657
+       4: astore_2
+       5: aload_2
+       6: invokevirtual #32                 // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+       9: astore_3
+      10: aload_3
+      11: ifnull        21
+      14: aload_3
+      15: invokevirtual #38                 // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      18: ifnonnull     22
+      21: return
+      22: aload_1
+      23: invokevirtual #44                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+      26: checkcast     #46                 // class net/minecraft/class_2561
+      29: astore        4
+      31: aload         4
+      33: ifnonnull     37
+      36: return
+      37: aload_3
+      38: invokevirtual #38                 // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      41: aload         4
+      43: invokestatic  #52                 // Method com/chuckegg/hytrackhud/MurdererFinder.decorateTabName:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+      46: astore        5
+      48: aload         5
+      50: aload         4
+      52: if_acmpeq     61
+      55: aload_1
+      56: aload         5
+      58: invokevirtual #56                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      61: return
+
+  private void hytrack$decorateDisplayName(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.class_2561>);
+    Code:
+       0: aload_0
+       1: checkcast     #28                 // class net/minecraft/class_1657
+       4: astore_2
+       5: aload_2
+       6: invokevirtual #32                 // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+       9: astore_3
+      10: aload_3
+      11: ifnull        21
+      14: aload_3
+      15: invokevirtual #38                 // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      18: ifnonnull     22
+      21: return
+      22: aload_1
+      23: invokevirtual #44                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+      26: checkcast     #46                 // class net/minecraft/class_2561
+      29: astore        4
+      31: aload         4
+      33: ifnonnull     37
+      36: return
+      37: aload_3
+      38: invokevirtual #38                 // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      41: aload         4
+      43: invokestatic  #52                 // Method com/chuckegg/hytrackhud/MurdererFinder.decorateTabName:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+      46: astore        5
+      48: aload         5
+      50: aload         4
+      52: if_acmpeq     61
+      55: aload_1
+      56: aload         5
+      58: invokevirtual #56                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      61: return
+
+  private void hytrack$antiBlind(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<java.lang.Boolean>);
+    Code:
+       0: getstatic     #76                 // Field com/chuckegg/hytrackhud/HyTrackConfig.antiBlindEnabled:Z
+       3: ifne          7
+       6: return
+       7: aload_0
+       8: checkcast     #28                 // class net/minecraft/class_1657
+      11: astore_2
+      12: invokestatic  #82                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      15: astore_3
+      16: aload_3
+      17: getfield      #86                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      20: ifnull        39
+      23: aload_2
+      24: aload_3
+      25: getfield      #86                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      28: if_acmpne     39
+      31: aload_1
+      32: iconst_0
+      33: invokestatic  #92                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      36: invokevirtual #56                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      39: return
+}

@@ -1,0 +1,857 @@
+﻿Compiled from "SheepWarsConfigScreen.java"
+public class com.chuckegg.hytrackhud.SheepWarsConfigScreen extends net.minecraft.class_437 {
+  private final net.minecraft.class_437 parent;
+
+  private net.minecraft.class_4185 woolTracerButton;
+
+  private net.minecraft.class_4185 woolTimerButton;
+
+  private net.minecraft.class_4185 bowDetectorButton;
+
+  private net.minecraft.class_4185 onboardTimerButton;
+
+  private net.minecraft.class_4185 onboardTracerButton;
+
+  private net.minecraft.class_4185 teamPowerupsButton;
+
+  private net.minecraft.class_4185 currentTeamHudButton;
+
+  private net.minecraft.class_4185 oppositeTeamHudButton;
+
+  private net.minecraft.class_4185 onboardFlaggerButton;
+
+  private net.minecraft.class_4185 titleBiggerButton;
+
+  private net.minecraft.class_4185 titlePunchButton;
+
+  private net.minecraft.class_4185 titleExplosiveButton;
+
+  private net.minecraft.class_4185 prioritizeBlackHolesButton;
+
+  public com.chuckegg.hytrackhud.SheepWarsConfigScreen(net.minecraft.class_437);
+    Code:
+       0: aload_0
+       1: ldc           #38                 // String Sheep Wars Settings
+       3: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+       6: invokespecial #47                 // Method net/minecraft/class_437."<init>":(Lnet/minecraft/class_2561;)V
+       9: aload_0
+      10: aload_1
+      11: putfield      #49                 // Field parent:Lnet/minecraft/class_437;
+      14: return
+
+  protected void method_25426();
+    Code:
+       0: aload_0
+       1: invokespecial #55                 // Method net/minecraft/class_437.method_25426:()V
+       4: aload_0
+       5: getfield      #59                 // Field field_22789:I
+       8: iconst_2
+       9: idiv
+      10: istore_1
+      11: iload_1
+      12: sipush        150
+      15: isub
+      16: istore_2
+      17: aload_0
+      18: aload_0
+      19: invokevirtual #63                 // Method woolTracerText:()Lnet/minecraft/class_2561;
+      22: aload_0
+      23: invokedynamic #80,  0             // InvokeDynamic #0:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+      28: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      31: iload_2
+      32: bipush        40
+      34: sipush        145
+      37: bipush        20
+      39: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+      42: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+      45: putfield      #94                 // Field woolTracerButton:Lnet/minecraft/class_4185;
+      48: aload_0
+      49: aload_0
+      50: getfield      #94                 // Field woolTracerButton:Lnet/minecraft/class_4185;
+      53: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+      56: pop
+      57: aload_0
+      58: aload_0
+      59: invokevirtual #101                // Method woolTimerText:()Lnet/minecraft/class_2561;
+      62: aload_0
+      63: invokedynamic #106,  0            // InvokeDynamic #1:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+      68: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      71: iload_2
+      72: sipush        155
+      75: iadd
+      76: bipush        40
+      78: sipush        145
+      81: bipush        20
+      83: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+      86: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+      89: putfield      #108                // Field woolTimerButton:Lnet/minecraft/class_4185;
+      92: aload_0
+      93: aload_0
+      94: getfield      #108                // Field woolTimerButton:Lnet/minecraft/class_4185;
+      97: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     100: pop
+     101: aload_0
+     102: aload_0
+     103: invokevirtual #111                // Method bowDetectorText:()Lnet/minecraft/class_2561;
+     106: aload_0
+     107: invokedynamic #116,  0            // InvokeDynamic #2:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     112: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     115: iload_2
+     116: bipush        70
+     118: sipush        145
+     121: bipush        20
+     123: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     126: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     129: putfield      #118                // Field bowDetectorButton:Lnet/minecraft/class_4185;
+     132: aload_0
+     133: aload_0
+     134: getfield      #118                // Field bowDetectorButton:Lnet/minecraft/class_4185;
+     137: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     140: pop
+     141: aload_0
+     142: aload_0
+     143: invokevirtual #121                // Method onboardTimerText:()Lnet/minecraft/class_2561;
+     146: aload_0
+     147: invokedynamic #126,  0            // InvokeDynamic #3:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     152: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     155: iload_2
+     156: sipush        155
+     159: iadd
+     160: bipush        70
+     162: sipush        145
+     165: bipush        20
+     167: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     170: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     173: putfield      #128                // Field onboardTimerButton:Lnet/minecraft/class_4185;
+     176: aload_0
+     177: aload_0
+     178: getfield      #128                // Field onboardTimerButton:Lnet/minecraft/class_4185;
+     181: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     184: pop
+     185: aload_0
+     186: aload_0
+     187: invokevirtual #131                // Method onboardTracerText:()Lnet/minecraft/class_2561;
+     190: aload_0
+     191: invokedynamic #136,  0            // InvokeDynamic #4:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     196: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     199: iload_2
+     200: bipush        100
+     202: sipush        145
+     205: bipush        20
+     207: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     210: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     213: putfield      #138                // Field onboardTracerButton:Lnet/minecraft/class_4185;
+     216: aload_0
+     217: aload_0
+     218: getfield      #138                // Field onboardTracerButton:Lnet/minecraft/class_4185;
+     221: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     224: pop
+     225: aload_0
+     226: aload_0
+     227: invokevirtual #141                // Method teamPowerupsText:()Lnet/minecraft/class_2561;
+     230: aload_0
+     231: invokedynamic #146,  0            // InvokeDynamic #5:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     236: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     239: iload_2
+     240: sipush        155
+     243: iadd
+     244: bipush        100
+     246: sipush        145
+     249: bipush        20
+     251: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     254: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     257: putfield      #148                // Field teamPowerupsButton:Lnet/minecraft/class_4185;
+     260: aload_0
+     261: aload_0
+     262: getfield      #148                // Field teamPowerupsButton:Lnet/minecraft/class_4185;
+     265: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     268: pop
+     269: aload_0
+     270: aload_0
+     271: invokevirtual #151                // Method currentTeamHudText:()Lnet/minecraft/class_2561;
+     274: aload_0
+     275: invokedynamic #156,  0            // InvokeDynamic #6:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     280: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     283: iload_2
+     284: sipush        130
+     287: sipush        145
+     290: bipush        20
+     292: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     295: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     298: putfield      #158                // Field currentTeamHudButton:Lnet/minecraft/class_4185;
+     301: aload_0
+     302: aload_0
+     303: getfield      #158                // Field currentTeamHudButton:Lnet/minecraft/class_4185;
+     306: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     309: pop
+     310: aload_0
+     311: aload_0
+     312: invokevirtual #161                // Method oppositeTeamHudText:()Lnet/minecraft/class_2561;
+     315: aload_0
+     316: invokedynamic #166,  0            // InvokeDynamic #7:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     321: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     324: iload_2
+     325: sipush        155
+     328: iadd
+     329: sipush        130
+     332: sipush        145
+     335: bipush        20
+     337: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     340: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     343: putfield      #168                // Field oppositeTeamHudButton:Lnet/minecraft/class_4185;
+     346: aload_0
+     347: aload_0
+     348: getfield      #168                // Field oppositeTeamHudButton:Lnet/minecraft/class_4185;
+     351: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     354: pop
+     355: aload_0
+     356: aload_0
+     357: invokevirtual #171                // Method onboardFlaggerText:()Lnet/minecraft/class_2561;
+     360: aload_0
+     361: invokedynamic #176,  0            // InvokeDynamic #8:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     366: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     369: iload_2
+     370: sipush        160
+     373: sipush        145
+     376: bipush        20
+     378: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     381: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     384: putfield      #178                // Field onboardFlaggerButton:Lnet/minecraft/class_4185;
+     387: aload_0
+     388: aload_0
+     389: getfield      #178                // Field onboardFlaggerButton:Lnet/minecraft/class_4185;
+     392: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     395: pop
+     396: aload_0
+     397: aload_0
+     398: invokevirtual #181                // Method prioritizeBlackHolesText:()Lnet/minecraft/class_2561;
+     401: aload_0
+     402: invokedynamic #186,  0            // InvokeDynamic #9:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     407: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     410: iload_2
+     411: sipush        196
+     414: sipush        300
+     417: bipush        20
+     419: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     422: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     425: putfield      #188                // Field prioritizeBlackHolesButton:Lnet/minecraft/class_4185;
+     428: aload_0
+     429: aload_0
+     430: getfield      #188                // Field prioritizeBlackHolesButton:Lnet/minecraft/class_4185;
+     433: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     436: pop
+     437: aload_0
+     438: ldc           #190                // String HUD Positions...
+     440: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     443: aload_0
+     444: invokedynamic #195,  0            // InvokeDynamic #10:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     449: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     452: iload_2
+     453: sipush        155
+     456: iadd
+     457: sipush        160
+     460: sipush        145
+     463: bipush        20
+     465: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     468: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     471: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     474: pop
+     475: aload_0
+     476: aload_0
+     477: invokevirtual #198                // Method titleBiggerText:()Lnet/minecraft/class_2561;
+     480: aload_0
+     481: invokedynamic #203,  0            // InvokeDynamic #11:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     486: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     489: iload_2
+     490: sipush        226
+     493: bipush        95
+     495: bipush        20
+     497: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     500: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     503: putfield      #205                // Field titleBiggerButton:Lnet/minecraft/class_4185;
+     506: aload_0
+     507: aload_0
+     508: getfield      #205                // Field titleBiggerButton:Lnet/minecraft/class_4185;
+     511: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     514: pop
+     515: aload_0
+     516: aload_0
+     517: invokevirtual #208                // Method titlePunchText:()Lnet/minecraft/class_2561;
+     520: aload_0
+     521: invokedynamic #213,  0            // InvokeDynamic #12:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     526: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     529: iload_2
+     530: bipush        103
+     532: iadd
+     533: sipush        226
+     536: bipush        95
+     538: bipush        20
+     540: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     543: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     546: putfield      #215                // Field titlePunchButton:Lnet/minecraft/class_4185;
+     549: aload_0
+     550: aload_0
+     551: getfield      #215                // Field titlePunchButton:Lnet/minecraft/class_4185;
+     554: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     557: pop
+     558: aload_0
+     559: aload_0
+     560: invokevirtual #218                // Method titleExplosiveText:()Lnet/minecraft/class_2561;
+     563: aload_0
+     564: invokedynamic #223,  0            // InvokeDynamic #13:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     569: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     572: iload_2
+     573: sipush        206
+     576: iadd
+     577: sipush        226
+     580: bipush        95
+     582: bipush        20
+     584: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     587: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     590: putfield      #225                // Field titleExplosiveButton:Lnet/minecraft/class_4185;
+     593: aload_0
+     594: aload_0
+     595: getfield      #225                // Field titleExplosiveButton:Lnet/minecraft/class_4185;
+     598: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     601: pop
+     602: aload_0
+     603: ldc           #227                // String Reset
+     605: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     608: aload_0
+     609: invokedynamic #232,  0            // InvokeDynamic #14:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     614: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     617: iload_2
+     618: sipush        256
+     621: sipush        145
+     624: bipush        20
+     626: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     629: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     632: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     635: pop
+     636: aload_0
+     637: ldc           #234                // String Done
+     639: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     642: aload_0
+     643: invokedynamic #239,  0            // InvokeDynamic #15:onPress:(Lcom/chuckegg/hytrackhud/SheepWarsConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     648: invokestatic  #84                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     651: iload_2
+     652: sipush        155
+     655: iadd
+     656: sipush        256
+     659: sipush        145
+     662: bipush        20
+     664: invokevirtual #88                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     667: invokevirtual #92                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     670: invokevirtual #98                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     673: pop
+     674: return
+
+  private net.minecraft.class_2561 woolTracerText();
+    Code:
+       0: getstatic     #247                // Field com/chuckegg/hytrackhud/HyTrackConfig.magicWoolTracer:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #265,  0            // InvokeDynamic #16:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 woolTimerText();
+    Code:
+       0: getstatic     #268                // Field com/chuckegg/hytrackhud/HyTrackConfig.magicWoolTimer:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #271,  0            // InvokeDynamic #17:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 bowDetectorText();
+    Code:
+       0: getstatic     #274                // Field com/chuckegg/hytrackhud/HyTrackConfig.bowEnchantDetector:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #277,  0            // InvokeDynamic #18:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 onboardTimerText();
+    Code:
+       0: getstatic     #280                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardTimer:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #283,  0            // InvokeDynamic #19:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 onboardTracerText();
+    Code:
+       0: getstatic     #286                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardTracer:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #289,  0            // InvokeDynamic #20:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 teamPowerupsText();
+    Code:
+       0: getstatic     #292                // Field com/chuckegg/hytrackhud/HyTrackConfig.teamPowerups:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #295,  0            // InvokeDynamic #21:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 currentTeamHudText();
+    Code:
+       0: getstatic     #298                // Field com/chuckegg/hytrackhud/HyTrackConfig.currentTeamHud:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #301,  0            // InvokeDynamic #22:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 oppositeTeamHudText();
+    Code:
+       0: getstatic     #304                // Field com/chuckegg/hytrackhud/HyTrackConfig.oppositeTeamHud:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #307,  0            // InvokeDynamic #23:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 onboardFlaggerText();
+    Code:
+       0: getstatic     #310                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardFlagger:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #313,  0            // InvokeDynamic #24:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 prioritizeBlackHolesText();
+    Code:
+       0: getstatic     #316                // Field com/chuckegg/hytrackhud/HyTrackConfig.prioritizeBlackHoles:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #319,  0            // InvokeDynamic #25:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 titleBiggerText();
+    Code:
+       0: getstatic     #322                // Field com/chuckegg/hytrackhud/HyTrackConfig.titleBiggerExplosions:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #325,  0            // InvokeDynamic #26:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 titlePunchText();
+    Code:
+       0: getstatic     #328                // Field com/chuckegg/hytrackhud/HyTrackConfig.titlePunchBows:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #331,  0            // InvokeDynamic #27:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 titleExplosiveText();
+    Code:
+       0: getstatic     #334                // Field com/chuckegg/hytrackhud/HyTrackConfig.titleExplosiveArrows:Z
+       3: ifeq          11
+       6: ldc           #249                // String ON
+       8: goto          13
+      11: ldc           #251                // String OFF
+      13: invokedynamic #337,  0            // InvokeDynamic #28:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private void resetToggles();
+    Code:
+       0: invokestatic  #341                // Method com/chuckegg/hytrackhud/HyTrackConfig.resetSheepWars:()V
+       3: aload_0
+       4: getfield      #94                 // Field woolTracerButton:Lnet/minecraft/class_4185;
+       7: aload_0
+       8: invokevirtual #63                 // Method woolTracerText:()Lnet/minecraft/class_2561;
+      11: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      14: aload_0
+      15: getfield      #108                // Field woolTimerButton:Lnet/minecraft/class_4185;
+      18: aload_0
+      19: invokevirtual #101                // Method woolTimerText:()Lnet/minecraft/class_2561;
+      22: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      25: aload_0
+      26: getfield      #118                // Field bowDetectorButton:Lnet/minecraft/class_4185;
+      29: aload_0
+      30: invokevirtual #111                // Method bowDetectorText:()Lnet/minecraft/class_2561;
+      33: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      36: aload_0
+      37: getfield      #128                // Field onboardTimerButton:Lnet/minecraft/class_4185;
+      40: aload_0
+      41: invokevirtual #121                // Method onboardTimerText:()Lnet/minecraft/class_2561;
+      44: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      47: aload_0
+      48: getfield      #138                // Field onboardTracerButton:Lnet/minecraft/class_4185;
+      51: aload_0
+      52: invokevirtual #131                // Method onboardTracerText:()Lnet/minecraft/class_2561;
+      55: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      58: aload_0
+      59: getfield      #148                // Field teamPowerupsButton:Lnet/minecraft/class_4185;
+      62: aload_0
+      63: invokevirtual #141                // Method teamPowerupsText:()Lnet/minecraft/class_2561;
+      66: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      69: aload_0
+      70: getfield      #158                // Field currentTeamHudButton:Lnet/minecraft/class_4185;
+      73: aload_0
+      74: invokevirtual #151                // Method currentTeamHudText:()Lnet/minecraft/class_2561;
+      77: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      80: aload_0
+      81: getfield      #168                // Field oppositeTeamHudButton:Lnet/minecraft/class_4185;
+      84: aload_0
+      85: invokevirtual #161                // Method oppositeTeamHudText:()Lnet/minecraft/class_2561;
+      88: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      91: aload_0
+      92: getfield      #178                // Field onboardFlaggerButton:Lnet/minecraft/class_4185;
+      95: aload_0
+      96: invokevirtual #171                // Method onboardFlaggerText:()Lnet/minecraft/class_2561;
+      99: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+     102: aload_0
+     103: getfield      #188                // Field prioritizeBlackHolesButton:Lnet/minecraft/class_4185;
+     106: aload_0
+     107: invokevirtual #181                // Method prioritizeBlackHolesText:()Lnet/minecraft/class_2561;
+     110: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+     113: aload_0
+     114: getfield      #205                // Field titleBiggerButton:Lnet/minecraft/class_4185;
+     117: aload_0
+     118: invokevirtual #198                // Method titleBiggerText:()Lnet/minecraft/class_2561;
+     121: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+     124: aload_0
+     125: getfield      #215                // Field titlePunchButton:Lnet/minecraft/class_4185;
+     128: aload_0
+     129: invokevirtual #208                // Method titlePunchText:()Lnet/minecraft/class_2561;
+     132: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+     135: aload_0
+     136: getfield      #225                // Field titleExplosiveButton:Lnet/minecraft/class_4185;
+     139: aload_0
+     140: invokevirtual #218                // Method titleExplosiveText:()Lnet/minecraft/class_2561;
+     143: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+     146: return
+
+  private void goBack();
+    Code:
+       0: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+       3: aload_0
+       4: getfield      #352                // Field field_22787:Lnet/minecraft/class_310;
+       7: ifnull        21
+      10: aload_0
+      11: getfield      #352                // Field field_22787:Lnet/minecraft/class_310;
+      14: aload_0
+      15: getfield      #49                 // Field parent:Lnet/minecraft/class_437;
+      18: invokevirtual #357                // Method net/minecraft/class_310.method_1507:(Lnet/minecraft/class_437;)V
+      21: return
+
+  public void method_25419();
+    Code:
+       0: aload_0
+       1: invokevirtual #360                // Method goBack:()V
+       4: return
+
+  public void method_25394(net.minecraft.class_332, int, int, float);
+    Code:
+       0: aload_0
+       1: getfield      #59                 // Field field_22789:I
+       4: iconst_2
+       5: idiv
+       6: sipush        150
+       9: isub
+      10: istore        5
+      12: aload_1
+      13: aload_0
+      14: getfield      #370                // Field field_22793:Lnet/minecraft/class_327;
+      17: aload_0
+      18: getfield      #374                // Field field_22785:Lnet/minecraft/class_2561;
+      21: aload_0
+      22: getfield      #59                 // Field field_22789:I
+      25: iconst_2
+      26: idiv
+      27: bipush        15
+      29: iconst_m1
+      30: invokevirtual #380                // Method net/minecraft/class_332.method_27534:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      33: aload_1
+      34: aload_0
+      35: getfield      #370                // Field field_22793:Lnet/minecraft/class_327;
+      38: ldc_w         #382                // String Title alerts (enemy team only):
+      41: invokestatic  #44                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      44: iload         5
+      46: sipush        186
+      49: ldc_w         #383                // int -5592406
+      52: invokevirtual #386                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      55: aload_0
+      56: aload_1
+      57: iload_2
+      58: iload_3
+      59: fload         4
+      61: invokespecial #388                // Method net/minecraft/class_437.method_25394:(Lnet/minecraft/class_332;IIF)V
+      64: return
+
+  public boolean method_25421();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private void lambda$init$15(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: invokevirtual #360                // Method goBack:()V
+       4: return
+
+  private void lambda$init$14(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: invokevirtual #395                // Method resetToggles:()V
+       4: return
+
+  private void lambda$init$13(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #334                // Field com/chuckegg/hytrackhud/HyTrackConfig.titleExplosiveArrows:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #334                // Field com/chuckegg/hytrackhud/HyTrackConfig.titleExplosiveArrows:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #225                // Field titleExplosiveButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #218                // Method titleExplosiveText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$12(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #328                // Field com/chuckegg/hytrackhud/HyTrackConfig.titlePunchBows:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #328                // Field com/chuckegg/hytrackhud/HyTrackConfig.titlePunchBows:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #215                // Field titlePunchButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #208                // Method titlePunchText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$11(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #322                // Field com/chuckegg/hytrackhud/HyTrackConfig.titleBiggerExplosions:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #322                // Field com/chuckegg/hytrackhud/HyTrackConfig.titleBiggerExplosions:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #205                // Field titleBiggerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #198                // Method titleBiggerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$10(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: getfield      #352                // Field field_22787:Lnet/minecraft/class_310;
+       4: ifnull        22
+       7: aload_0
+       8: getfield      #352                // Field field_22787:Lnet/minecraft/class_310;
+      11: new           #397                // class com/chuckegg/hytrackhud/SheepHudPositionsScreen
+      14: dup
+      15: aload_0
+      16: invokespecial #399                // Method com/chuckegg/hytrackhud/SheepHudPositionsScreen."<init>":(Lnet/minecraft/class_437;)V
+      19: invokevirtual #357                // Method net/minecraft/class_310.method_1507:(Lnet/minecraft/class_437;)V
+      22: return
+
+  private void lambda$init$9(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #316                // Field com/chuckegg/hytrackhud/HyTrackConfig.prioritizeBlackHoles:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #316                // Field com/chuckegg/hytrackhud/HyTrackConfig.prioritizeBlackHoles:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #188                // Field prioritizeBlackHolesButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #181                // Method prioritizeBlackHolesText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$8(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #310                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardFlagger:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #310                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardFlagger:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #178                // Field onboardFlaggerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #171                // Method onboardFlaggerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$7(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #304                // Field com/chuckegg/hytrackhud/HyTrackConfig.oppositeTeamHud:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #304                // Field com/chuckegg/hytrackhud/HyTrackConfig.oppositeTeamHud:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #168                // Field oppositeTeamHudButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #161                // Method oppositeTeamHudText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$6(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #298                // Field com/chuckegg/hytrackhud/HyTrackConfig.currentTeamHud:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #298                // Field com/chuckegg/hytrackhud/HyTrackConfig.currentTeamHud:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #158                // Field currentTeamHudButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #151                // Method currentTeamHudText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$5(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #292                // Field com/chuckegg/hytrackhud/HyTrackConfig.teamPowerups:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #292                // Field com/chuckegg/hytrackhud/HyTrackConfig.teamPowerups:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #148                // Field teamPowerupsButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #141                // Method teamPowerupsText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$4(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #286                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardTracer:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #286                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardTracer:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #138                // Field onboardTracerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #131                // Method onboardTracerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$3(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #280                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardTimer:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #280                // Field com/chuckegg/hytrackhud/HyTrackConfig.onboardTimer:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #128                // Field onboardTimerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #121                // Method onboardTimerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$2(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #274                // Field com/chuckegg/hytrackhud/HyTrackConfig.bowEnchantDetector:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #274                // Field com/chuckegg/hytrackhud/HyTrackConfig.bowEnchantDetector:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #118                // Field bowDetectorButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #111                // Method bowDetectorText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$1(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #268                // Field com/chuckegg/hytrackhud/HyTrackConfig.magicWoolTimer:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #268                // Field com/chuckegg/hytrackhud/HyTrackConfig.magicWoolTimer:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #108                // Field woolTimerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #101                // Method woolTimerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$0(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #247                // Field com/chuckegg/hytrackhud/HyTrackConfig.magicWoolTracer:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #247                // Field com/chuckegg/hytrackhud/HyTrackConfig.magicWoolTracer:Z
+      14: invokestatic  #348                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #94                 // Field woolTracerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #63                 // Method woolTracerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #344                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+}

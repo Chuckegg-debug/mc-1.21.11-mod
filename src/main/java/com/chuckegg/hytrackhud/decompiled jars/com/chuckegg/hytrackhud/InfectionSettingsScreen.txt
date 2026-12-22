@@ -1,0 +1,433 @@
+﻿Compiled from "InfectionSettingsScreen.java"
+public class com.chuckegg.hytrackhud.InfectionSettingsScreen extends net.minecraft.class_437 {
+  private final net.minecraft.class_437 parent;
+
+  private net.minecraft.class_4185 detectionButton;
+
+  private net.minecraft.class_4185 alertsButton;
+
+  private net.minecraft.class_4185 alphaTracerButton;
+
+  private net.minecraft.class_4185 infectedTracerButton;
+
+  private net.minecraft.class_4185 alphaCalloutTitleButton;
+
+  private net.minecraft.class_4185 knifeTrackButton;
+
+  private net.minecraft.class_4185 knifeAlertButton;
+
+  public com.chuckegg.hytrackhud.InfectionSettingsScreen(net.minecraft.class_437);
+    Code:
+       0: aload_0
+       1: ldc           #32                 // String Infection Settings
+       3: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+       6: invokespecial #41                 // Method net/minecraft/class_437."<init>":(Lnet/minecraft/class_2561;)V
+       9: aload_0
+      10: aload_1
+      11: putfield      #43                 // Field parent:Lnet/minecraft/class_437;
+      14: return
+
+  protected void method_25426();
+    Code:
+       0: aload_0
+       1: invokespecial #49                 // Method net/minecraft/class_437.method_25426:()V
+       4: aload_0
+       5: getfield      #53                 // Field field_22789:I
+       8: iconst_2
+       9: idiv
+      10: istore_1
+      11: iload_1
+      12: sipush        150
+      15: isub
+      16: istore_2
+      17: aload_0
+      18: aload_0
+      19: invokevirtual #57                 // Method detectionText:()Lnet/minecraft/class_2561;
+      22: aload_0
+      23: invokedynamic #74,  0             // InvokeDynamic #0:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+      28: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      31: iload_2
+      32: bipush        40
+      34: sipush        145
+      37: bipush        20
+      39: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+      42: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+      45: putfield      #88                 // Field detectionButton:Lnet/minecraft/class_4185;
+      48: aload_0
+      49: aload_0
+      50: getfield      #88                 // Field detectionButton:Lnet/minecraft/class_4185;
+      53: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+      56: pop
+      57: aload_0
+      58: aload_0
+      59: invokevirtual #95                 // Method alertsText:()Lnet/minecraft/class_2561;
+      62: aload_0
+      63: invokedynamic #100,  0            // InvokeDynamic #1:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+      68: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      71: iload_2
+      72: sipush        155
+      75: iadd
+      76: bipush        40
+      78: sipush        145
+      81: bipush        20
+      83: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+      86: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+      89: putfield      #102                // Field alertsButton:Lnet/minecraft/class_4185;
+      92: aload_0
+      93: aload_0
+      94: getfield      #102                // Field alertsButton:Lnet/minecraft/class_4185;
+      97: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     100: pop
+     101: aload_0
+     102: aload_0
+     103: invokevirtual #105                // Method alphaTracerText:()Lnet/minecraft/class_2561;
+     106: aload_0
+     107: invokedynamic #110,  0            // InvokeDynamic #2:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+     112: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     115: iload_2
+     116: bipush        70
+     118: sipush        145
+     121: bipush        20
+     123: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     126: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     129: putfield      #112                // Field alphaTracerButton:Lnet/minecraft/class_4185;
+     132: aload_0
+     133: aload_0
+     134: getfield      #112                // Field alphaTracerButton:Lnet/minecraft/class_4185;
+     137: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     140: pop
+     141: aload_0
+     142: aload_0
+     143: invokevirtual #115                // Method infectedTracerText:()Lnet/minecraft/class_2561;
+     146: aload_0
+     147: invokedynamic #120,  0            // InvokeDynamic #3:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+     152: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     155: iload_2
+     156: sipush        155
+     159: iadd
+     160: bipush        70
+     162: sipush        145
+     165: bipush        20
+     167: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     170: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     173: putfield      #122                // Field infectedTracerButton:Lnet/minecraft/class_4185;
+     176: aload_0
+     177: aload_0
+     178: getfield      #122                // Field infectedTracerButton:Lnet/minecraft/class_4185;
+     181: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     184: pop
+     185: aload_0
+     186: aload_0
+     187: invokevirtual #125                // Method alphaCalloutTitleText:()Lnet/minecraft/class_2561;
+     190: aload_0
+     191: invokedynamic #130,  0            // InvokeDynamic #4:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+     196: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     199: iload_2
+     200: bipush        100
+     202: sipush        145
+     205: bipush        20
+     207: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     210: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     213: putfield      #132                // Field alphaCalloutTitleButton:Lnet/minecraft/class_4185;
+     216: aload_0
+     217: aload_0
+     218: getfield      #132                // Field alphaCalloutTitleButton:Lnet/minecraft/class_4185;
+     221: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     224: pop
+     225: aload_0
+     226: aload_0
+     227: invokevirtual #135                // Method knifeTrackText:()Lnet/minecraft/class_2561;
+     230: aload_0
+     231: invokedynamic #140,  0            // InvokeDynamic #5:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+     236: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     239: iload_2
+     240: sipush        155
+     243: iadd
+     244: bipush        100
+     246: sipush        145
+     249: bipush        20
+     251: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     254: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     257: putfield      #142                // Field knifeTrackButton:Lnet/minecraft/class_4185;
+     260: aload_0
+     261: aload_0
+     262: getfield      #142                // Field knifeTrackButton:Lnet/minecraft/class_4185;
+     265: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     268: pop
+     269: aload_0
+     270: aload_0
+     271: invokevirtual #145                // Method knifeAlertText:()Lnet/minecraft/class_2561;
+     274: aload_0
+     275: invokedynamic #150,  0            // InvokeDynamic #6:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+     280: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     283: iload_2
+     284: sipush        130
+     287: sipush        145
+     290: bipush        20
+     292: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     295: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     298: putfield      #152                // Field knifeAlertButton:Lnet/minecraft/class_4185;
+     301: aload_0
+     302: aload_0
+     303: getfield      #152                // Field knifeAlertButton:Lnet/minecraft/class_4185;
+     306: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     309: pop
+     310: aload_0
+     311: ldc           #154                // String Done
+     313: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     316: aload_0
+     317: invokedynamic #159,  0            // InvokeDynamic #7:onPress:(Lcom/chuckegg/hytrackhud/InfectionSettingsScreen;)Lnet/minecraft/class_4185$class_4241;
+     322: invokestatic  #78                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     325: iload_1
+     326: bipush        50
+     328: isub
+     329: sipush        160
+     332: bipush        100
+     334: bipush        20
+     336: invokevirtual #82                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     339: invokevirtual #86                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     342: invokevirtual #92                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     345: pop
+     346: return
+
+  private net.minecraft.class_2561 detectionText();
+    Code:
+       0: getstatic     #167                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+       3: ifeq          11
+       6: ldc           #169                // String ON
+       8: goto          13
+      11: ldc           #171                // String OFF
+      13: invokedynamic #185,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 alertsText();
+    Code:
+       0: getstatic     #188                // Field com/chuckegg/hytrackhud/HyTrackConfig.chatAlertsEnabled:Z
+       3: ifeq          11
+       6: ldc           #169                // String ON
+       8: goto          13
+      11: ldc           #171                // String OFF
+      13: invokedynamic #191,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 alphaTracerText();
+    Code:
+       0: getstatic     #194                // Field com/chuckegg/hytrackhud/HyTrackConfig.alphaTracerEnabled:Z
+       3: ifeq          11
+       6: ldc           #169                // String ON
+       8: goto          13
+      11: ldc           #171                // String OFF
+      13: invokedynamic #197,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 infectedTracerText();
+    Code:
+       0: getstatic     #200                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectedTracerEnabled:Z
+       3: ifeq          11
+       6: ldc           #169                // String ON
+       8: goto          13
+      11: ldc           #171                // String OFF
+      13: invokedynamic #203,  0            // InvokeDynamic #11:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 alphaCalloutTitleText();
+    Code:
+       0: getstatic     #206                // Field com/chuckegg/hytrackhud/HyTrackConfig.alphaCalloutTitle:Z
+       3: ifeq          11
+       6: ldc           #169                // String ON
+       8: goto          13
+      11: ldc           #171                // String OFF
+      13: invokedynamic #209,  0            // InvokeDynamic #12:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 knifeTrackText();
+    Code:
+       0: getstatic     #212                // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeTrackEnabled:Z
+       3: ifeq          11
+       6: ldc           #169                // String ON
+       8: goto          13
+      11: ldc           #171                // String OFF
+      13: invokedynamic #215,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 knifeAlertText();
+    Code:
+       0: getstatic     #218                // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeAlertEnabled:Z
+       3: ifeq          11
+       6: ldc           #169                // String ON
+       8: goto          13
+      11: ldc           #171                // String OFF
+      13: invokedynamic #221,  0            // InvokeDynamic #14:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #38                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private void goBack();
+    Code:
+       0: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+       3: aload_0
+       4: getfield      #229                // Field field_22787:Lnet/minecraft/class_310;
+       7: ifnull        21
+      10: aload_0
+      11: getfield      #229                // Field field_22787:Lnet/minecraft/class_310;
+      14: aload_0
+      15: getfield      #43                 // Field parent:Lnet/minecraft/class_437;
+      18: invokevirtual #234                // Method net/minecraft/class_310.method_1507:(Lnet/minecraft/class_437;)V
+      21: return
+
+  public void method_25419();
+    Code:
+       0: aload_0
+       1: invokevirtual #237                // Method goBack:()V
+       4: return
+
+  public void method_25394(net.minecraft.class_332, int, int, float);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #247                // Field field_22793:Lnet/minecraft/class_327;
+       5: aload_0
+       6: getfield      #251                // Field field_22785:Lnet/minecraft/class_2561;
+       9: aload_0
+      10: getfield      #53                 // Field field_22789:I
+      13: iconst_2
+      14: idiv
+      15: bipush        15
+      17: iconst_m1
+      18: invokevirtual #257                // Method net/minecraft/class_332.method_27534:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      21: aload_0
+      22: aload_1
+      23: iload_2
+      24: iload_3
+      25: fload         4
+      27: invokespecial #259                // Method net/minecraft/class_437.method_25394:(Lnet/minecraft/class_332;IIF)V
+      30: return
+
+  public boolean method_25421();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private void lambda$init$7(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: invokevirtual #237                // Method goBack:()V
+       4: return
+
+  private void lambda$init$6(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #218                // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeAlertEnabled:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #218                // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeAlertEnabled:Z
+      14: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #152                // Field knifeAlertButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #145                // Method knifeAlertText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #267                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$5(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #212                // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeTrackEnabled:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #212                // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeTrackEnabled:Z
+      14: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #142                // Field knifeTrackButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #135                // Method knifeTrackText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #267                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$4(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #206                // Field com/chuckegg/hytrackhud/HyTrackConfig.alphaCalloutTitle:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #206                // Field com/chuckegg/hytrackhud/HyTrackConfig.alphaCalloutTitle:Z
+      14: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #132                // Field alphaCalloutTitleButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #125                // Method alphaCalloutTitleText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #267                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$3(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #200                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectedTracerEnabled:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #200                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectedTracerEnabled:Z
+      14: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #122                // Field infectedTracerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #115                // Method infectedTracerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #267                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$2(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #194                // Field com/chuckegg/hytrackhud/HyTrackConfig.alphaTracerEnabled:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #194                // Field com/chuckegg/hytrackhud/HyTrackConfig.alphaTracerEnabled:Z
+      14: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #112                // Field alphaTracerButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #105                // Method alphaTracerText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #267                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$1(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #188                // Field com/chuckegg/hytrackhud/HyTrackConfig.chatAlertsEnabled:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #188                // Field com/chuckegg/hytrackhud/HyTrackConfig.chatAlertsEnabled:Z
+      14: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #102                // Field alertsButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #95                 // Method alertsText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #267                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  private void lambda$init$0(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #167                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #167                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+      14: invokestatic  #225                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #88                 // Field detectionButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #57                 // Method detectionText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #267                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+}

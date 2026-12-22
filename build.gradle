@@ -23,6 +23,11 @@ repositories {
             includeGroup "maven.modrinth"
         }
     }
+
+    maven {
+        name = "Hypixel"
+        url = "https://repo.hypixel.net/repository/Hypixel/"
+    }
 }
 
 dependencies {
@@ -32,6 +37,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     modCompileOnly "maven.modrinth:mOgUt4GM:Tyk71iSw"
+    modImplementation "net.hypixel:mod-api:1.0.3"
 }
 
 processResources {
@@ -58,7 +64,49 @@ jar {
     }
 }
 
+// Hot-reloadable clutch implementation: compiled separately so /reloadmod can
+// swap it at runtime without restarting the game.
+sourceSets {
+    hot {
+        java.srcDir 'src/hot/java'
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += output + compileClasspath
+    }
+}
+
 def lunarModsDir = "C:/Users/Timothy/.lunarclient/profiles/1.21/mods/fabric-1.21.11"
+def lunarHotDir = "C:/Users/Timothy/.lunarclient/profiles/1.21/hytrack-hot"
+
+import net.fabricmc.loom.task.RemapJarTask
+
+def hotStamp = System.currentTimeMillis()
+
+def hotBaseJar = tasks.register('hotBaseJar', Jar) {
+    archiveFileName = 'clutch-impl-unmapped.jar'
+    destinationDirectory = file('build/hot')
+    from sourceSets.hot.output
+}
+
+tasks.register('buildHot', RemapJarTask) {
+    group = 'build'
+    description = 'Builds a remapped timestamped clutch-impl jar and copies it to Lunar for /reloadmod'
+    inputFile = hotBaseJar.flatMap { it.archiveFile }
+    archiveFileName = "clutch-impl-${hotStamp}.jar"
+    destinationDirectory = file('build/hot')
+    classpath.from(sourceSets.hot.compileClasspath)
+    useMixinAP = false
+    addNestedDependencies = false
+    doLast {
+        File dir = file(lunarHotDir)
+        dir.mkdirs()
+        java.nio.file.Files.copy(
+                archiveFile.get().asFile.toPath(),
+                new File(dir, archiveFileName.get()).toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+        )
+        println "Copied ${archiveFileName.get()} to ${dir} (run /reloadmod in game)"
+    }
+}
 
 tasks.register('deployToLunar') {
     group = 'build'

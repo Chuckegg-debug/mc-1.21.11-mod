@@ -1,0 +1,529 @@
+﻿Compiled from "HyTrackPlayerCountHudClient.java"
+public class com.chuckegg.hytrackhud.HyTrackPlayerCountHudClient implements net.fabricmc.api.ClientModInitializer {
+  private static final java.util.concurrent.atomic.AtomicLong LAST_REQUEST;
+
+  private static final java.util.concurrent.atomic.AtomicInteger PLAYERS;
+
+  private static final java.util.concurrent.atomic.AtomicInteger DELTA;
+
+  public static boolean visible;
+
+  static net.minecraft.class_304 toggleKey;
+
+  static net.minecraft.class_304 lobbyKey;
+
+  static net.minecraft.class_304 blinkKey;
+
+  static net.minecraft.class_304 timerKey;
+
+  static net.minecraft.class_304 murdererFinderKey;
+
+  private static long blinkKeyDownTime;
+
+  private static long blinkStartTime;
+
+  private static long timerKeyDownTime;
+
+  public com.chuckegg.hytrackhud.HyTrackPlayerCountHudClient();
+    Code:
+       0: aload_0
+       1: invokespecial #71                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public void onInitializeClient();
+    Code:
+       0: invokestatic  #79                 // Method com/chuckegg/hytrackhud/HyTrackConfig.load:()V
+       3: new           #16                 // class net/minecraft/class_304
+       6: dup
+       7: ldc           #81                 // String key.hytrack_player_count.toggle
+       9: getstatic     #85                 // Field net/minecraft/class_3675$class_307.field_1668:Lnet/minecraft/class_3675$class_307;
+      12: iconst_m1
+      13: getstatic     #89                 // Field net/minecraft/class_304$class_11900.field_62556:Lnet/minecraft/class_304$class_11900;
+      16: invokespecial #92                 // Method net/minecraft/class_304."<init>":(Ljava/lang/String;Lnet/minecraft/class_3675$class_307;ILnet/minecraft/class_304$class_11900;)V
+      19: invokestatic  #98                 // Method net/fabricmc/fabric/api/client/keybinding/v1/KeyBindingHelper.registerKeyBinding:(Lnet/minecraft/class_304;)Lnet/minecraft/class_304;
+      22: putstatic     #100                // Field toggleKey:Lnet/minecraft/class_304;
+      25: new           #16                 // class net/minecraft/class_304
+      28: dup
+      29: ldc           #102                // String key.hytrack_player_count.lobby
+      31: getstatic     #85                 // Field net/minecraft/class_3675$class_307.field_1668:Lnet/minecraft/class_3675$class_307;
+      34: iconst_m1
+      35: getstatic     #89                 // Field net/minecraft/class_304$class_11900.field_62556:Lnet/minecraft/class_304$class_11900;
+      38: invokespecial #92                 // Method net/minecraft/class_304."<init>":(Ljava/lang/String;Lnet/minecraft/class_3675$class_307;ILnet/minecraft/class_304$class_11900;)V
+      41: invokestatic  #98                 // Method net/fabricmc/fabric/api/client/keybinding/v1/KeyBindingHelper.registerKeyBinding:(Lnet/minecraft/class_304;)Lnet/minecraft/class_304;
+      44: putstatic     #104                // Field lobbyKey:Lnet/minecraft/class_304;
+      47: new           #16                 // class net/minecraft/class_304
+      50: dup
+      51: ldc           #106                // String key.hytrack_player_count.blink
+      53: getstatic     #85                 // Field net/minecraft/class_3675$class_307.field_1668:Lnet/minecraft/class_3675$class_307;
+      56: iconst_m1
+      57: getstatic     #89                 // Field net/minecraft/class_304$class_11900.field_62556:Lnet/minecraft/class_304$class_11900;
+      60: invokespecial #92                 // Method net/minecraft/class_304."<init>":(Ljava/lang/String;Lnet/minecraft/class_3675$class_307;ILnet/minecraft/class_304$class_11900;)V
+      63: invokestatic  #98                 // Method net/fabricmc/fabric/api/client/keybinding/v1/KeyBindingHelper.registerKeyBinding:(Lnet/minecraft/class_304;)Lnet/minecraft/class_304;
+      66: putstatic     #108                // Field blinkKey:Lnet/minecraft/class_304;
+      69: new           #16                 // class net/minecraft/class_304
+      72: dup
+      73: ldc           #110                // String key.hytrack_player_count.timer
+      75: getstatic     #85                 // Field net/minecraft/class_3675$class_307.field_1668:Lnet/minecraft/class_3675$class_307;
+      78: iconst_m1
+      79: getstatic     #89                 // Field net/minecraft/class_304$class_11900.field_62556:Lnet/minecraft/class_304$class_11900;
+      82: invokespecial #92                 // Method net/minecraft/class_304."<init>":(Ljava/lang/String;Lnet/minecraft/class_3675$class_307;ILnet/minecraft/class_304$class_11900;)V
+      85: invokestatic  #98                 // Method net/fabricmc/fabric/api/client/keybinding/v1/KeyBindingHelper.registerKeyBinding:(Lnet/minecraft/class_304;)Lnet/minecraft/class_304;
+      88: putstatic     #112                // Field timerKey:Lnet/minecraft/class_304;
+      91: new           #16                 // class net/minecraft/class_304
+      94: dup
+      95: ldc           #114                // String key.hytrack_player_count.murderer_toggle
+      97: getstatic     #85                 // Field net/minecraft/class_3675$class_307.field_1668:Lnet/minecraft/class_3675$class_307;
+     100: sipush        298
+     103: getstatic     #89                 // Field net/minecraft/class_304$class_11900.field_62556:Lnet/minecraft/class_304$class_11900;
+     106: invokespecial #92                 // Method net/minecraft/class_304."<init>":(Ljava/lang/String;Lnet/minecraft/class_3675$class_307;ILnet/minecraft/class_304$class_11900;)V
+     109: invokestatic  #98                 // Method net/fabricmc/fabric/api/client/keybinding/v1/KeyBindingHelper.registerKeyBinding:(Lnet/minecraft/class_304;)Lnet/minecraft/class_304;
+     112: putstatic     #116                // Field murdererFinderKey:Lnet/minecraft/class_304;
+     115: invokestatic  #121                // Method com/chuckegg/hytrackhud/SheepWars.init:()V
+     118: invokestatic  #124                // Method com/chuckegg/hytrackhud/DiscordRpcManager.init:()V
+     121: getstatic     #128                // Field net/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents.JOIN:Lnet/fabricmc/fabric/api/event/Event;
+     124: invokedynamic #145,  0            // InvokeDynamic #0:onPlayReady:()Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayConnectionEvents$Join;
+     129: invokevirtual #151                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     132: getstatic     #154                // Field net/fabricmc/fabric/api/client/message/v1/ClientReceiveMessageEvents.CHAT:Lnet/fabricmc/fabric/api/event/Event;
+     135: invokedynamic #164,  0            // InvokeDynamic #1:onReceiveChatMessage:()Lnet/fabricmc/fabric/api/client/message/v1/ClientReceiveMessageEvents$Chat;
+     140: invokevirtual #151                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     143: getstatic     #167                // Field net/fabricmc/fabric/api/client/message/v1/ClientReceiveMessageEvents.GAME:Lnet/fabricmc/fabric/api/event/Event;
+     146: invokedynamic #177,  0            // InvokeDynamic #2:onReceiveGameMessage:()Lnet/fabricmc/fabric/api/client/message/v1/ClientReceiveMessageEvents$Game;
+     151: invokevirtual #151                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     154: getstatic     #180                // Field net/fabricmc/fabric/api/client/rendering/v1/world/WorldRenderEvents.END_MAIN:Lnet/fabricmc/fabric/api/event/Event;
+     157: invokedynamic #190,  0            // InvokeDynamic #3:endMain:()Lnet/fabricmc/fabric/api/client/rendering/v1/world/WorldRenderEvents$EndMain;
+     162: invokevirtual #151                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     165: getstatic     #193                // Field net/fabricmc/fabric/api/client/event/lifecycle/v1/ClientTickEvents.END_CLIENT_TICK:Lnet/fabricmc/fabric/api/event/Event;
+     168: invokedynamic #203,  0            // InvokeDynamic #4:onEndTick:()Lnet/fabricmc/fabric/api/client/event/lifecycle/v1/ClientTickEvents$EndTick;
+     173: invokevirtual #151                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     176: getstatic     #208                // Field net/fabricmc/fabric/api/client/rendering/v1/HudRenderCallback.EVENT:Lnet/fabricmc/fabric/api/event/Event;
+     179: invokedynamic #218,  0            // InvokeDynamic #5:onHudRender:()Lnet/fabricmc/fabric/api/client/rendering/v1/HudRenderCallback;
+     184: invokevirtual #151                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     187: return
+
+  private static void render(net.minecraft.class_332);
+    Code:
+       0: getstatic     #224                // Field com/chuckegg/hytrackhud/HyTrackConfig.sheepWarsEnabled:Z
+       3: ifne          7
+       6: return
+       7: invokestatic  #230                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      10: astore_1
+      11: getstatic     #232                // Field visible:Z
+      14: ifeq          34
+      17: aload_1
+      18: getfield      #236                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      21: ifnull        34
+      24: aload_1
+      25: getfield      #240                // Field net/minecraft/class_310.field_1690:Lnet/minecraft/class_315;
+      28: getfield      #245                // Field net/minecraft/class_315.field_1842:Z
+      31: ifeq          35
+      34: return
+      35: getstatic     #247                // Field PLAYERS:Ljava/util/concurrent/atomic/AtomicInteger;
+      38: invokevirtual #253                // Method java/util/concurrent/atomic/AtomicInteger.get:()I
+      41: istore_2
+      42: getstatic     #255                // Field DELTA:Ljava/util/concurrent/atomic/AtomicInteger;
+      45: invokevirtual #253                // Method java/util/concurrent/atomic/AtomicInteger.get:()I
+      48: istore_3
+      49: iload_2
+      50: iload_3
+      51: invokestatic  #259                // Method formatText:(II)Ljava/lang/String;
+      54: astore        4
+      56: iconst_5
+      57: istore        5
+      59: iconst_2
+      60: istore        6
+      62: aload_1
+      63: getfield      #263                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+      66: aload         4
+      68: invokevirtual #269                // Method net/minecraft/class_327.method_1727:(Ljava/lang/String;)I
+      71: istore        7
+      73: aload_1
+      74: getfield      #263                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+      77: invokestatic  #275                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      80: pop
+      81: bipush        9
+      83: istore        8
+      85: aload_1
+      86: invokevirtual #279                // Method net/minecraft/class_310.method_22683:()Lnet/minecraft/class_1041;
+      89: invokevirtual #284                // Method net/minecraft/class_1041.method_4486:()I
+      92: iload         7
+      94: isub
+      95: iload         5
+      97: isub
+      98: istore        9
+     100: iload         6
+     102: istore        10
+     104: aload_0
+     105: aload_1
+     106: getfield      #263                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+     109: aload         4
+     111: invokestatic  #290                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     114: iload         9
+     116: iload         10
+     118: iconst_m1
+     119: invokevirtual #296                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     122: return
+
+  private static java.lang.String formatText(int, int);
+    Code:
+       0: iload_0
+       1: invokestatic  #317                // Method java/lang/String.valueOf:(I)Ljava/lang/String;
+       4: astore_2
+       5: iload_1
+       6: iflt          15
+       9: ldc_w         #319                // String +
+      12: goto          18
+      15: ldc_w         #321                // String
+      18: iload_1
+      19: invokedynamic #333,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+      24: astore_3
+      25: getstatic     #336                // Field com/chuckegg/hytrackhud/HyTrackConfig.textFormat:Ljava/lang/String;
+      28: ldc_w         #338                // String {count}
+      31: aload_2
+      32: invokevirtual #342                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      35: ldc_w         #344                // String {delta}
+      38: aload_3
+      39: invokevirtual #342                // Method java/lang/String.replace:(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+      42: areturn
+
+  private static void fetchPlayerCount();
+    Code:
+       0: return
+
+  private static void lambda$onInitializeClient$5(net.minecraft.class_332, net.minecraft.class_9779);
+    Code:
+       0: aload_0
+       1: invokestatic  #351                // Method render:(Lnet/minecraft/class_332;)V
+       4: aload_0
+       5: invokestatic  #354                // Method com/chuckegg/hytrackhud/MurdererFinder.render:(Lnet/minecraft/class_332;)V
+       8: aload_0
+       9: invokestatic  #357                // Method com/chuckegg/hytrackhud/TracerRenderer.render:(Lnet/minecraft/class_332;)V
+      12: aload_0
+      13: invokestatic  #360                // Method com/chuckegg/hytrackhud/BoxEspRenderer.render:(Lnet/minecraft/class_332;)V
+      16: aload_0
+      17: invokestatic  #363                // Method com/chuckegg/hytrackhud/KnifeTracker.render:(Lnet/minecraft/class_332;)V
+      20: aload_0
+      21: invokestatic  #366                // Method com/chuckegg/hytrackhud/NametagRenderer.render:(Lnet/minecraft/class_332;)V
+      24: aload_0
+      25: invokestatic  #367                // Method com/chuckegg/hytrackhud/SheepWars.render:(Lnet/minecraft/class_332;)V
+      28: aload_0
+      29: invokestatic  #370                // Method com/chuckegg/hytrackhud/AutoLobby.render:(Lnet/minecraft/class_332;)V
+      32: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+      35: ifeq          114
+      38: getstatic     #376                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkHudEnabled:Z
+      41: ifeq          114
+      44: invokestatic  #382                // Method java/lang/System.currentTimeMillis:()J
+      47: getstatic     #384                // Field blinkStartTime:J
+      50: lsub
+      51: lstore_2
+      52: lload_2
+      53: l2d
+      54: ldc2_w        #385                // double 1000.0d
+      57: ddiv
+      58: invokedynamic #391,  0            // InvokeDynamic #7:makeConcatWithConstants:(D)Ljava/lang/String;
+      63: astore        4
+      65: invokestatic  #230                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      68: invokevirtual #279                // Method net/minecraft/class_310.method_22683:()Lnet/minecraft/class_1041;
+      71: invokevirtual #284                // Method net/minecraft/class_1041.method_4486:()I
+      74: invokestatic  #230                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      77: getfield      #263                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+      80: aload         4
+      82: invokevirtual #269                // Method net/minecraft/class_327.method_1727:(Ljava/lang/String;)I
+      85: isub
+      86: iconst_2
+      87: idiv
+      88: istore        5
+      90: bipush        10
+      92: istore        6
+      94: aload_0
+      95: invokestatic  #230                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      98: getfield      #263                // Field net/minecraft/class_310.field_1772:Lnet/minecraft/class_327;
+     101: aload         4
+     103: invokestatic  #290                // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     106: iload         5
+     108: iload         6
+     110: iconst_m1
+     111: invokevirtual #296                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     114: return
+
+  private static void lambda$onInitializeClient$4(net.minecraft.class_310);
+    Code:
+       0: getstatic     #100                // Field toggleKey:Lnet/minecraft/class_304;
+       3: invokevirtual #397                // Method net/minecraft/class_304.method_1436:()Z
+       6: ifeq          26
+       9: getstatic     #232                // Field visible:Z
+      12: ifne          19
+      15: iconst_1
+      16: goto          20
+      19: iconst_0
+      20: putstatic     #232                // Field visible:Z
+      23: goto          0
+      26: aload_0
+      27: getfield      #236                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      30: ifnonnull     34
+      33: return
+      34: invokestatic  #382                // Method java/lang/System.currentTimeMillis:()J
+      37: lstore_1
+      38: getstatic     #116                // Field murdererFinderKey:Lnet/minecraft/class_304;
+      41: invokevirtual #397                // Method net/minecraft/class_304.method_1436:()Z
+      44: ifeq          67
+      47: getstatic     #400                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+      50: ifne          57
+      53: iconst_1
+      54: goto          58
+      57: iconst_0
+      58: putstatic     #400                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+      61: invokestatic  #403                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      64: goto          38
+      67: getstatic     #108                // Field blinkKey:Lnet/minecraft/class_304;
+      70: invokevirtual #406                // Method net/minecraft/class_304.method_1434:()Z
+      73: ifeq          231
+      76: getstatic     #408                // Field blinkKeyDownTime:J
+      79: ldc2_w        #409                // long -1l
+      82: lcmp
+      83: ifne          231
+      86: lload_1
+      87: putstatic     #408                // Field blinkKeyDownTime:J
+      90: getstatic     #413                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkToggleMode:I
+      93: iconst_1
+      94: if_icmpne     158
+      97: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     100: istore_3
+     101: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     104: ifne          111
+     107: iconst_1
+     108: goto          112
+     111: iconst_0
+     112: putstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     115: iload_3
+     116: ifeq          140
+     119: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     122: ifne          140
+     125: getstatic     #416                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkFlush:Z
+     128: ifeq          137
+     131: invokestatic  #421                // Method com/chuckegg/hytrackhud/BlinkManager.flush:()V
+     134: goto          140
+     137: invokestatic  #424                // Method com/chuckegg/hytrackhud/BlinkManager.clear:()V
+     140: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     143: ifeq          152
+     146: invokestatic  #382                // Method java/lang/System.currentTimeMillis:()J
+     149: putstatic     #384                // Field blinkStartTime:J
+     152: invokestatic  #403                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+     155: goto          231
+     158: getstatic     #413                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkToggleMode:I
+     161: iconst_2
+     162: if_icmpne     212
+     165: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     168: ifeq          196
+     171: iconst_0
+     172: putstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     175: getstatic     #416                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkFlush:Z
+     178: ifeq          187
+     181: invokestatic  #421                // Method com/chuckegg/hytrackhud/BlinkManager.flush:()V
+     184: goto          190
+     187: invokestatic  #424                // Method com/chuckegg/hytrackhud/BlinkManager.clear:()V
+     190: invokestatic  #403                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+     193: goto          231
+     196: iconst_1
+     197: putstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     200: invokestatic  #403                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+     203: invokestatic  #382                // Method java/lang/System.currentTimeMillis:()J
+     206: putstatic     #384                // Field blinkStartTime:J
+     209: goto          231
+     212: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     215: ifne          231
+     218: iconst_1
+     219: putstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     222: invokestatic  #403                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+     225: invokestatic  #382                // Method java/lang/System.currentTimeMillis:()J
+     228: putstatic     #384                // Field blinkStartTime:J
+     231: getstatic     #108                // Field blinkKey:Lnet/minecraft/class_304;
+     234: invokevirtual #406                // Method net/minecraft/class_304.method_1434:()Z
+     237: ifne          342
+     240: getstatic     #408                // Field blinkKeyDownTime:J
+     243: ldc2_w        #409                // long -1l
+     246: lcmp
+     247: ifeq          342
+     250: lload_1
+     251: getstatic     #408                // Field blinkKeyDownTime:J
+     254: lsub
+     255: lstore_3
+     256: getstatic     #413                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkToggleMode:I
+     259: ifne          293
+     262: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     265: ifeq          336
+     268: iconst_0
+     269: putstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     272: getstatic     #416                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkFlush:Z
+     275: ifeq          284
+     278: invokestatic  #421                // Method com/chuckegg/hytrackhud/BlinkManager.flush:()V
+     281: goto          287
+     284: invokestatic  #424                // Method com/chuckegg/hytrackhud/BlinkManager.clear:()V
+     287: invokestatic  #403                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+     290: goto          336
+     293: getstatic     #413                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkToggleMode:I
+     296: iconst_2
+     297: if_icmpne     336
+     300: lload_3
+     301: ldc2_w        #425                // long 500l
+     304: lcmp
+     305: iflt          336
+     308: getstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     311: ifeq          336
+     314: iconst_0
+     315: putstatic     #373                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+     318: getstatic     #416                // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkFlush:Z
+     321: ifeq          330
+     324: invokestatic  #421                // Method com/chuckegg/hytrackhud/BlinkManager.flush:()V
+     327: goto          333
+     330: invokestatic  #424                // Method com/chuckegg/hytrackhud/BlinkManager.clear:()V
+     333: invokestatic  #403                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+     336: ldc2_w        #409                // long -1l
+     339: putstatic     #408                // Field blinkKeyDownTime:J
+     342: getstatic     #112                // Field timerKey:Lnet/minecraft/class_304;
+     345: invokevirtual #406                // Method net/minecraft/class_304.method_1434:()Z
+     348: ifeq          431
+     351: getstatic     #428                // Field timerKeyDownTime:J
+     354: ldc2_w        #409                // long -1l
+     357: lcmp
+     358: ifne          431
+     361: lload_1
+     362: putstatic     #428                // Field timerKeyDownTime:J
+     365: getstatic     #431                // Field com/chuckegg/hytrackhud/HyTrackConfig.timerToggleMode:I
+     368: iconst_1
+     369: if_icmpne     395
+     372: getstatic     #437                // Field com/chuckegg/hytrackhud/TimerManager.timerSpeed:F
+     375: fconst_1
+     376: fcmpl
+     377: ifeq          386
+     380: invokestatic  #440                // Method com/chuckegg/hytrackhud/TimerManager.reset:()V
+     383: goto          431
+     386: getstatic     #443                // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+     389: invokestatic  #447                // Method com/chuckegg/hytrackhud/TimerManager.setSpeed:(F)V
+     392: goto          431
+     395: getstatic     #431                // Field com/chuckegg/hytrackhud/HyTrackConfig.timerToggleMode:I
+     398: iconst_2
+     399: if_icmpne     425
+     402: getstatic     #437                // Field com/chuckegg/hytrackhud/TimerManager.timerSpeed:F
+     405: fconst_1
+     406: fcmpl
+     407: ifeq          416
+     410: invokestatic  #440                // Method com/chuckegg/hytrackhud/TimerManager.reset:()V
+     413: goto          431
+     416: getstatic     #443                // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+     419: invokestatic  #447                // Method com/chuckegg/hytrackhud/TimerManager.setSpeed:(F)V
+     422: goto          431
+     425: getstatic     #443                // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+     428: invokestatic  #447                // Method com/chuckegg/hytrackhud/TimerManager.setSpeed:(F)V
+     431: getstatic     #112                // Field timerKey:Lnet/minecraft/class_304;
+     434: invokevirtual #406                // Method net/minecraft/class_304.method_1434:()Z
+     437: ifne          492
+     440: getstatic     #428                // Field timerKeyDownTime:J
+     443: ldc2_w        #409                // long -1l
+     446: lcmp
+     447: ifeq          492
+     450: lload_1
+     451: getstatic     #428                // Field timerKeyDownTime:J
+     454: lsub
+     455: lstore_3
+     456: getstatic     #431                // Field com/chuckegg/hytrackhud/HyTrackConfig.timerToggleMode:I
+     459: ifne          468
+     462: invokestatic  #440                // Method com/chuckegg/hytrackhud/TimerManager.reset:()V
+     465: goto          486
+     468: getstatic     #431                // Field com/chuckegg/hytrackhud/HyTrackConfig.timerToggleMode:I
+     471: iconst_2
+     472: if_icmpne     486
+     475: lload_3
+     476: ldc2_w        #425                // long 500l
+     479: lcmp
+     480: iflt          486
+     483: invokestatic  #440                // Method com/chuckegg/hytrackhud/TimerManager.reset:()V
+     486: ldc2_w        #409                // long -1l
+     489: putstatic     #428                // Field timerKeyDownTime:J
+     492: aload_0
+     493: getfield      #236                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     496: ifnull        506
+     499: aload_0
+     500: getfield      #451                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+     503: ifnonnull     509
+     506: invokestatic  #440                // Method com/chuckegg/hytrackhud/TimerManager.reset:()V
+     509: lload_1
+     510: getstatic     #453                // Field LAST_REQUEST:Ljava/util/concurrent/atomic/AtomicLong;
+     513: invokevirtual #457                // Method java/util/concurrent/atomic/AtomicLong.get:()J
+     516: lsub
+     517: ldc2_w        #458                // long 5000l
+     520: lcmp
+     521: iflt          534
+     524: getstatic     #453                // Field LAST_REQUEST:Ljava/util/concurrent/atomic/AtomicLong;
+     527: lload_1
+     528: invokevirtual #463                // Method java/util/concurrent/atomic/AtomicLong.set:(J)V
+     531: invokestatic  #465                // Method fetchPlayerCount:()V
+     534: aload_0
+     535: invokestatic  #468                // Method com/chuckegg/hytrackhud/MurdererFinder.tick:(Lnet/minecraft/class_310;)V
+     538: aload_0
+     539: invokestatic  #469                // Method com/chuckegg/hytrackhud/KnifeTracker.tick:(Lnet/minecraft/class_310;)V
+     542: aload_0
+     543: invokestatic  #470                // Method com/chuckegg/hytrackhud/AutoLobby.tick:(Lnet/minecraft/class_310;)V
+     546: aload_0
+     547: invokestatic  #471                // Method com/chuckegg/hytrackhud/SheepWars.tick:(Lnet/minecraft/class_310;)V
+     550: aload_0
+     551: invokestatic  #472                // Method com/chuckegg/hytrackhud/DiscordRpcManager.tick:(Lnet/minecraft/class_310;)V
+     554: return
+
+  private static void lambda$onInitializeClient$3(net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext);
+    Code:
+       0: aload_0
+       1: invokeinterface #481,  1          // InterfaceMethod net/fabricmc/fabric/api/client/rendering/v1/world/WorldRenderContext.consumers:()Lnet/minecraft/class_4597;
+       6: invokestatic  #487                // Method com/chuckegg/hytrackhud/Chams.renderDeferred:(Lnet/minecraft/class_4597;)V
+       9: return
+
+  private static void lambda$onInitializeClient$2(net.minecraft.class_2561, boolean);
+    Code:
+       0: aload_0
+       1: invokeinterface #494,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+       6: invokestatic  #498                // Method com/chuckegg/hytrackhud/MurdererFinder.onChatMessage:(Ljava/lang/String;)V
+       9: aload_0
+      10: invokeinterface #494,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      15: invokestatic  #499                // Method com/chuckegg/hytrackhud/DiscordRpcManager.onChatMessage:(Ljava/lang/String;)V
+      18: return
+
+  private static void lambda$onInitializeClient$1(net.minecraft.class_2561, net.minecraft.class_7471, com.mojang.authlib.GameProfile, net.minecraft.class_2556$class_7602, java.time.Instant);
+    Code:
+       0: aload_0
+       1: invokestatic  #507                // Method com/chuckegg/hytrackhud/SheepWars.onChatMessage:(Lnet/minecraft/class_2561;)V
+       4: aload_0
+       5: invokeinterface #494,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      10: invokestatic  #498                // Method com/chuckegg/hytrackhud/MurdererFinder.onChatMessage:(Ljava/lang/String;)V
+      13: return
+
+  private static void lambda$onInitializeClient$0(net.minecraft.class_634, net.fabricmc.fabric.api.networking.v1.PacketSender, net.minecraft.class_310);
+    Code:
+       0: invokestatic  #515                // Method com/chuckegg/hytrackhud/DiscordRpcManager.onWorldChange:()V
+       3: return
+
+  static {};
+    Code:
+       0: new           #455                // class java/util/concurrent/atomic/AtomicLong
+       3: dup
+       4: lconst_0
+       5: invokespecial #520                // Method java/util/concurrent/atomic/AtomicLong."<init>":(J)V
+       8: putstatic     #453                // Field LAST_REQUEST:Ljava/util/concurrent/atomic/AtomicLong;
+      11: new           #249                // class java/util/concurrent/atomic/AtomicInteger
+      14: dup
+      15: iconst_0
+      16: invokespecial #523                // Method java/util/concurrent/atomic/AtomicInteger."<init>":(I)V
+      19: putstatic     #247                // Field PLAYERS:Ljava/util/concurrent/atomic/AtomicInteger;
+      22: new           #249                // class java/util/concurrent/atomic/AtomicInteger
+      25: dup
+      26: iconst_0
+      27: invokespecial #523                // Method java/util/concurrent/atomic/AtomicInteger."<init>":(I)V
+      30: putstatic     #255                // Field DELTA:Ljava/util/concurrent/atomic/AtomicInteger;
+      33: iconst_1
+      34: putstatic     #232                // Field visible:Z
+      37: ldc2_w        #409                // long -1l
+      40: putstatic     #408                // Field blinkKeyDownTime:J
+      43: ldc2_w        #409                // long -1l
+      46: putstatic     #384                // Field blinkStartTime:J
+      49: ldc2_w        #409                // long -1l
+      52: putstatic     #428                // Field timerKeyDownTime:J
+      55: return
+}

@@ -1,0 +1,580 @@
+﻿Compiled from "DebugConfigScreen.java"
+public class com.chuckegg.hytrackhud.DebugConfigScreen extends net.minecraft.class_437 {
+  private static final java.lang.String[] KEYS;
+
+  private static final int PER_PAGE;
+
+  private static final int PAGE_COUNT;
+
+  private final net.minecraft.class_437 parent;
+
+  private int page;
+
+  private net.minecraft.class_4185 masterButton;
+
+  private final net.minecraft.class_4185[] keyButtons;
+
+  public com.chuckegg.hytrackhud.DebugConfigScreen(net.minecraft.class_437);
+    Code:
+       0: aload_0
+       1: ldc           #36                 // String Debug Logging
+       3: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+       6: invokespecial #45                 // Method net/minecraft/class_437."<init>":(Lnet/minecraft/class_2561;)V
+       9: aload_0
+      10: iconst_0
+      11: putfield      #47                 // Field page:I
+      14: aload_0
+      15: bipush        12
+      17: anewarray     #9                  // class net/minecraft/class_4185
+      20: putfield      #49                 // Field keyButtons:[Lnet/minecraft/class_4185;
+      23: aload_0
+      24: aload_1
+      25: putfield      #51                 // Field parent:Lnet/minecraft/class_437;
+      28: return
+
+  protected void method_25426();
+    Code:
+       0: aload_0
+       1: invokespecial #57                 // Method net/minecraft/class_437.method_25426:()V
+       4: aload_0
+       5: getfield      #60                 // Field field_22789:I
+       8: iconst_2
+       9: idiv
+      10: istore_1
+      11: iload_1
+      12: sipush        150
+      15: isub
+      16: istore_2
+      17: aload_0
+      18: aload_0
+      19: invokevirtual #64                 // Method masterText:()Lnet/minecraft/class_2561;
+      22: aload_0
+      23: invokedynamic #81,  0             // InvokeDynamic #0:onPress:(Lcom/chuckegg/hytrackhud/DebugConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+      28: invokestatic  #85                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      31: iload_2
+      32: bipush        40
+      34: sipush        300
+      37: bipush        20
+      39: invokevirtual #89                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+      42: invokevirtual #93                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+      45: putfield      #95                 // Field masterButton:Lnet/minecraft/class_4185;
+      48: aload_0
+      49: aload_0
+      50: getfield      #95                 // Field masterButton:Lnet/minecraft/class_4185;
+      53: invokevirtual #99                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+      56: pop
+      57: iconst_0
+      58: istore_3
+      59: iload_3
+      60: bipush        12
+      62: if_icmpge     136
+      65: iload_3
+      66: istore        4
+      68: ldc           #101                // String
+      70: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      73: aload_0
+      74: iload         4
+      76: invokedynamic #109,  0            // InvokeDynamic #1:onPress:(Lcom/chuckegg/hytrackhud/DebugConfigScreen;I)Lnet/minecraft/class_4185$class_4241;
+      81: invokestatic  #85                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+      84: iload_2
+      85: iload_3
+      86: iconst_2
+      87: irem
+      88: sipush        155
+      91: imul
+      92: iadd
+      93: bipush        70
+      95: iload_3
+      96: iconst_2
+      97: idiv
+      98: bipush        30
+     100: imul
+     101: iadd
+     102: sipush        145
+     105: bipush        20
+     107: invokevirtual #89                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     110: invokevirtual #93                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     113: astore        5
+     115: aload_0
+     116: getfield      #49                 // Field keyButtons:[Lnet/minecraft/class_4185;
+     119: iload_3
+     120: aload         5
+     122: aastore
+     123: aload_0
+     124: aload         5
+     126: invokevirtual #99                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     129: pop
+     130: iinc          3, 1
+     133: goto          59
+     136: aload_0
+     137: invokevirtual #112                // Method refreshKeyButtons:()V
+     140: aload_0
+     141: ldc           #114                // String Prev
+     143: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     146: aload_0
+     147: invokedynamic #119,  0            // InvokeDynamic #2:onPress:(Lcom/chuckegg/hytrackhud/DebugConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     152: invokestatic  #85                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     155: iload_2
+     156: sipush        250
+     159: bipush        70
+     161: bipush        20
+     163: invokevirtual #89                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     166: invokevirtual #93                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     169: invokevirtual #99                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     172: pop
+     173: aload_0
+     174: ldc           #121                // String Next
+     176: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     179: aload_0
+     180: invokedynamic #126,  0            // InvokeDynamic #3:onPress:(Lcom/chuckegg/hytrackhud/DebugConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     185: invokestatic  #85                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     188: iload_2
+     189: sipush        230
+     192: iadd
+     193: sipush        250
+     196: bipush        70
+     198: bipush        20
+     200: invokevirtual #89                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     203: invokevirtual #93                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     206: invokevirtual #99                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     209: pop
+     210: aload_0
+     211: ldc           #128                // String Reset
+     213: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     216: aload_0
+     217: invokedynamic #133,  0            // InvokeDynamic #4:onPress:(Lcom/chuckegg/hytrackhud/DebugConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     222: invokestatic  #85                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     225: iload_2
+     226: sipush        280
+     229: sipush        145
+     232: bipush        20
+     234: invokevirtual #89                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     237: invokevirtual #93                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     240: invokevirtual #99                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     243: pop
+     244: aload_0
+     245: ldc           #135                // String Done
+     247: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     250: aload_0
+     251: invokedynamic #140,  0            // InvokeDynamic #5:onPress:(Lcom/chuckegg/hytrackhud/DebugConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     256: invokestatic  #85                 // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     259: iload_2
+     260: sipush        155
+     263: iadd
+     264: sipush        280
+     267: sipush        145
+     270: bipush        20
+     272: invokevirtual #89                 // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     275: invokevirtual #93                 // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     278: invokevirtual #99                 // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     281: pop
+     282: return
+
+  private void toggleKey(int);
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field page:I
+       4: bipush        12
+       6: imul
+       7: iload_1
+       8: iadd
+       9: istore_2
+      10: iload_2
+      11: getstatic     #149                // Field KEYS:[Ljava/lang/String;
+      14: arraylength
+      15: if_icmplt     19
+      18: return
+      19: getstatic     #149                // Field KEYS:[Ljava/lang/String;
+      22: iload_2
+      23: aaload
+      24: astore_3
+      25: getstatic     #155                // Field com/chuckegg/hytrackhud/HyTrackConfig.debugKeyToggles:Ljava/util/Map;
+      28: aload_3
+      29: aload_3
+      30: invokestatic  #159                // Method com/chuckegg/hytrackhud/HyTrackConfig.debugKeyEnabled:(Ljava/lang/String;)Z
+      33: ifne          40
+      36: iconst_1
+      37: goto          41
+      40: iconst_0
+      41: invokestatic  #169                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      44: invokeinterface #173,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      49: pop
+      50: invokestatic  #176                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      53: aload_0
+      54: invokevirtual #112                // Method refreshKeyButtons:()V
+      57: return
+
+  private void refreshKeyButtons();
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iload_1
+       3: bipush        12
+       5: if_icmpge     68
+       8: aload_0
+       9: getfield      #47                 // Field page:I
+      12: bipush        12
+      14: imul
+      15: iload_1
+      16: iadd
+      17: istore_2
+      18: aload_0
+      19: getfield      #49                 // Field keyButtons:[Lnet/minecraft/class_4185;
+      22: iload_1
+      23: aaload
+      24: astore_3
+      25: aload_3
+      26: ifnonnull     32
+      29: goto          62
+      32: iload_2
+      33: getstatic     #149                // Field KEYS:[Ljava/lang/String;
+      36: arraylength
+      37: if_icmplt     48
+      40: aload_3
+      41: iconst_0
+      42: putfield      #183                // Field net/minecraft/class_4185.field_22764:Z
+      45: goto          62
+      48: aload_3
+      49: iconst_1
+      50: putfield      #183                // Field net/minecraft/class_4185.field_22764:Z
+      53: aload_3
+      54: aload_0
+      55: iload_2
+      56: invokevirtual #187                // Method keyText:(I)Lnet/minecraft/class_2561;
+      59: invokevirtual #190                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      62: iinc          1, 1
+      65: goto          2
+      68: return
+
+  private net.minecraft.class_2561 masterText();
+    Code:
+       0: getstatic     #193                // Field com/chuckegg/hytrackhud/HyTrackConfig.debugLogging:Z
+       3: ifeq          11
+       6: ldc           #195                // String ON
+       8: goto          13
+      11: ldc           #197                // String OFF
+      13: invokedynamic #209,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      18: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      21: areturn
+
+  private net.minecraft.class_2561 keyText(int);
+    Code:
+       0: getstatic     #149                // Field KEYS:[Ljava/lang/String;
+       3: iload_1
+       4: aaload
+       5: astore_2
+       6: aload_2
+       7: aload_2
+       8: invokestatic  #159                // Method com/chuckegg/hytrackhud/HyTrackConfig.debugKeyEnabled:(Ljava/lang/String;)Z
+      11: ifeq          19
+      14: ldc           #195                // String ON
+      16: goto          21
+      19: ldc           #197                // String OFF
+      21: invokedynamic #214,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      26: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      29: areturn
+
+  private void goBack();
+    Code:
+       0: invokestatic  #176                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+       3: aload_0
+       4: getfield      #219                // Field field_22787:Lnet/minecraft/class_310;
+       7: ifnull        21
+      10: aload_0
+      11: getfield      #219                // Field field_22787:Lnet/minecraft/class_310;
+      14: aload_0
+      15: getfield      #51                 // Field parent:Lnet/minecraft/class_437;
+      18: invokevirtual #224                // Method net/minecraft/class_310.method_1507:(Lnet/minecraft/class_437;)V
+      21: return
+
+  public void method_25419();
+    Code:
+       0: aload_0
+       1: invokevirtual #227                // Method goBack:()V
+       4: return
+
+  public void method_25394(net.minecraft.class_332, int, int, float);
+    Code:
+       0: aload_0
+       1: getfield      #60                 // Field field_22789:I
+       4: iconst_2
+       5: idiv
+       6: istore        5
+       8: iload         5
+      10: sipush        150
+      13: isub
+      14: istore        6
+      16: aload_1
+      17: aload_0
+      18: getfield      #237                // Field field_22793:Lnet/minecraft/class_327;
+      21: aload_0
+      22: getfield      #241                // Field field_22785:Lnet/minecraft/class_2561;
+      25: iload         5
+      27: bipush        15
+      29: iconst_m1
+      30: invokevirtual #247                // Method net/minecraft/class_332.method_27534:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      33: aload_1
+      34: aload_0
+      35: getfield      #237                // Field field_22793:Lnet/minecraft/class_327;
+      38: ldc           #249                // String Controls [HyTrack] lines in latest.log
+      40: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      43: iload         6
+      45: bipush        28
+      47: ldc           #250                // int -5592406
+      49: invokevirtual #253                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      52: aload_1
+      53: aload_0
+      54: getfield      #237                // Field field_22793:Lnet/minecraft/class_327;
+      57: aload_0
+      58: getfield      #47                 // Field page:I
+      61: iconst_1
+      62: iadd
+      63: invokedynamic #258,  0            // InvokeDynamic #8:makeConcatWithConstants:(I)Ljava/lang/String;
+      68: invokestatic  #42                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      71: iload         6
+      73: bipush        85
+      75: iadd
+      76: sipush        256
+      79: ldc           #250                // int -5592406
+      81: invokevirtual #253                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      84: aload_0
+      85: aload_1
+      86: iload_2
+      87: iload_3
+      88: fload         4
+      90: invokespecial #260                // Method net/minecraft/class_437.method_25394:(Lnet/minecraft/class_332;IIF)V
+      93: return
+
+  public boolean method_25421();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private void lambda$init$5(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: invokevirtual #227                // Method goBack:()V
+       4: return
+
+  private void lambda$init$4(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #155                // Field com/chuckegg/hytrackhud/HyTrackConfig.debugKeyToggles:Ljava/util/Map;
+       3: invokeinterface #267,  1          // InterfaceMethod java/util/Map.clear:()V
+       8: invokestatic  #176                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      11: aload_0
+      12: invokevirtual #112                // Method refreshKeyButtons:()V
+      15: return
+
+  private void lambda$init$3(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field page:I
+       4: iconst_2
+       5: if_icmpge     18
+       8: aload_0
+       9: dup
+      10: getfield      #47                 // Field page:I
+      13: iconst_1
+      14: iadd
+      15: putfield      #47                 // Field page:I
+      18: aload_0
+      19: invokevirtual #112                // Method refreshKeyButtons:()V
+      22: return
+
+  private void lambda$init$2(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: getfield      #47                 // Field page:I
+       4: ifle          17
+       7: aload_0
+       8: dup
+       9: getfield      #47                 // Field page:I
+      12: iconst_1
+      13: isub
+      14: putfield      #47                 // Field page:I
+      17: aload_0
+      18: invokevirtual #112                // Method refreshKeyButtons:()V
+      21: return
+
+  private void lambda$init$1(int, net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokevirtual #270                // Method toggleKey:(I)V
+       5: return
+
+  private void lambda$init$0(net.minecraft.class_4185);
+    Code:
+       0: getstatic     #193                // Field com/chuckegg/hytrackhud/HyTrackConfig.debugLogging:Z
+       3: ifne          10
+       6: iconst_1
+       7: goto          11
+      10: iconst_0
+      11: putstatic     #193                // Field com/chuckegg/hytrackhud/HyTrackConfig.debugLogging:Z
+      14: invokestatic  #176                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      17: aload_0
+      18: getfield      #95                 // Field masterButton:Lnet/minecraft/class_4185;
+      21: aload_0
+      22: invokevirtual #64                 // Method masterText:()Lnet/minecraft/class_2561;
+      25: invokevirtual #190                // Method net/minecraft/class_4185.method_25355:(Lnet/minecraft/class_2561;)V
+      28: return
+
+  static {};
+    Code:
+       0: bipush        38
+       2: anewarray     #161                // class java/lang/String
+       5: dup
+       6: iconst_0
+       7: ldc_w         #273                // String chams_layer
+      10: aastore
+      11: dup
+      12: iconst_1
+      13: ldc_w         #275                // String chams_tex
+      16: aastore
+      17: dup
+      18: iconst_2
+      19: ldc_w         #277                // String chams_err
+      22: aastore
+      23: dup
+      24: iconst_3
+      25: ldc_w         #279                // String knife_first_
+      28: aastore
+      29: dup
+      30: iconst_4
+      31: ldc_w         #281                // String knife_path
+      34: aastore
+      35: dup
+      36: iconst_5
+      37: ldc_w         #283                // String knife_alert
+      40: aastore
+      41: dup
+      42: bipush        6
+      44: ldc_w         #285                // String outline_cmd
+      47: aastore
+      48: dup
+      49: bipush        7
+      51: ldc_w         #287                // String outline_draw
+      54: aastore
+      55: dup
+      56: bipush        8
+      58: ldc_w         #289                // String self_role
+      61: aastore
+      62: dup
+      63: bipush        9
+      65: ldc_w         #291                // String ready
+      68: aastore
+      69: dup
+      70: bipush        10
+      72: ldc_w         #293                // String boost
+      75: aastore
+      76: dup
+      77: bipush        11
+      79: ldc_w         #295                // String sheep_patterns
+      82: aastore
+      83: dup
+      84: bipush        12
+      86: ldc_w         #297                // String sheep_kill
+      89: aastore
+      90: dup
+      91: bipush        13
+      93: ldc_w         #299                // String sheep_active
+      96: aastore
+      97: dup
+      98: bipush        14
+     100: ldc_w         #301                // String sheep_sidebar
+     103: aastore
+     104: dup
+     105: bipush        15
+     107: ldc_w         #303                // String sheep_started
+     110: aastore
+     111: dup
+     112: bipush        16
+     114: ldc_w         #305                // String sheep_title
+     117: aastore
+     118: dup
+     119: bipush        17
+     121: ldc_w         #307                // String sheep_wool
+     124: aastore
+     125: dup
+     126: bipush        18
+     128: ldc_w         #309                // String sheep_bow
+     131: aastore
+     132: dup
+     133: bipush        19
+     135: ldc_w         #311                // String sheep_powerup
+     138: aastore
+     139: dup
+     140: bipush        20
+     142: ldc_w         #313                // String sheep_regen
+     145: aastore
+     146: dup
+     147: bipush        21
+     149: ldc_w         #315                // String alpha_revealed
+     152: aastore
+     153: dup
+     154: bipush        22
+     156: ldc_w         #317                // String onb_item
+     159: aastore
+     160: dup
+     161: bipush        23
+     163: ldc_w         #319                // String state-item-
+     166: aastore
+     167: dup
+     168: bipush        24
+     170: ldc_w         #321                // String state-passive
+     173: aastore
+     174: dup
+     175: bipush        25
+     177: ldc_w         #323                // String state-player-
+     180: aastore
+     181: dup
+     182: bipush        26
+     184: ldc_w         #325                // String turbo-discover
+     187: aastore
+     188: dup
+     189: bipush        27
+     191: ldc_w         #327                // String turbo-wr
+     194: aastore
+     195: dup
+     196: bipush        28
+     198: ldc_w         #329                // String turbo-erm
+     201: aastore
+     202: dup
+     203: bipush        29
+     205: ldc_w         #331                // String turbo-err
+     208: aastore
+     209: dup
+     210: bipush        30
+     212: ldc_w         #333                // String turbo-clear
+     215: aastore
+     216: dup
+     217: bipush        31
+     219: ldc_w         #335                // String turbo-global
+     222: aastore
+     223: dup
+     224: bipush        32
+     226: ldc_w         #337                // String auto_lobby
+     229: aastore
+     230: dup
+     231: bipush        33
+     233: ldc_w         #339                // String auto_lobby_murderer
+     236: aastore
+     237: dup
+     238: bipush        34
+     240: ldc_w         #341                // String auto_lobby_knife
+     243: aastore
+     244: dup
+     245: bipush        35
+     247: ldc_w         #343                // String auto_lobby_fall
+     250: aastore
+     251: dup
+     252: bipush        36
+     254: ldc_w         #345                // String auto_lobby_arrow
+     257: aastore
+     258: dup
+     259: bipush        37
+     261: ldc_w         #347                // String nojumpdelay
+     264: aastore
+     265: putstatic     #149                // Field KEYS:[Ljava/lang/String;
+     268: return
+}

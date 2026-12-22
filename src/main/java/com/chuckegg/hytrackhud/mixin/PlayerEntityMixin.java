@@ -22,12 +22,16 @@ public abstract class PlayerEntityMixin {
 private void hytrack$decorateName(
         CallbackInfoReturnable<Text> cir
 ) {
-
+ 
     PlayerEntity self = (PlayerEntity) (Object) this;
 
     GameProfile profile = self.getGameProfile();
 
-    if (profile == null || profile.name() == null) {
+    String name = profile != null && profile.name() != null
+            ? profile.name()
+            : self.getName().getString().replaceAll("(?i)\\u00A7.", "").trim();
+
+    if (name.isEmpty()) {
         return;
     }
 
@@ -39,7 +43,7 @@ private void hytrack$decorateName(
 
     Text decorated =
             MurdererFinder.decorateTabName(
-                    profile.name(),
+                    name,
                     original
             );
 
@@ -57,12 +61,16 @@ private void hytrack$decorateName(
 private void hytrack$decorateDisplayName(
         CallbackInfoReturnable<Text> cir
 ) {
-
+ 
     PlayerEntity self = (PlayerEntity) (Object) this;
 
     GameProfile profile = self.getGameProfile();
 
-    if (profile == null || profile.name() == null) {
+    String name = profile != null && profile.name() != null
+            ? profile.name()
+            : self.getName().getString().replaceAll("(?i)\\u00A7.", "").trim();
+
+    if (name.isEmpty()) {
         return;
     }
 
@@ -74,7 +82,7 @@ private void hytrack$decorateDisplayName(
 
     Text decorated =
             MurdererFinder.decorateTabName(
-                    profile.name(),
+                    name,
                     original
             );
 

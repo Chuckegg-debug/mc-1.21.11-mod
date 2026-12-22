@@ -174,19 +174,56 @@ private void hytrack$forceOutline(
             );
         }
 
-        if (entity instanceof PassiveEntity passiveEntity) {
+        // Ender Dragon (boss) - chams/glow support
+        if (entity instanceof net.minecraft.entity.boss.dragon.EnderDragonEntity dragonEntity) {
 
-            if (!HyTrackConfig.passiveMobEspEnabled) {
+            if (!HyTrackConfig.includeMobsEnabled) {
                 return;
             }
 
-            state.outlineColor =
-                    HyTrackConfig.getOutlinePassiveMob();
+            state.outlineColor = 0xFFFF5555;
 
             DebugLog.log(
-                    "state-passive",
-                    "PASSIVE reached updateRenderState: type="
-                            + passiveEntity.getType()
+                    "state-dragon",
+                    "DRAGON reached updateRenderState: dist="
+                            + Math.sqrt(state.squaredDistanceToCamera)
+                            + " outlineColor="
+                            + Integer.toHexString(state.outlineColor)
+            );
+        }
+
+        // Mobs (passive, hostile, ambient like bats, neutral) - exclude non-moving entities
+        // (armor stands, item frames, dropped items handled separately)
+        if (entity instanceof net.minecraft.entity.mob.MobEntity mobEntity
+                && !(entity instanceof net.minecraft.entity.decoration.ArmorStandEntity)) {
+
+            boolean hostile = entity instanceof net.minecraft.entity.mob.HostileEntity
+                    || entity instanceof net.minecraft.entity.mob.Monster;
+
+            if (hostile) {
+
+                if (!HyTrackConfig.includeMobsEnabled) {
+                    return;
+                }
+
+                state.outlineColor = 0xFFFF5555;
+
+            } else {
+
+                if (!HyTrackConfig.includeMobsEnabled &&
+                        !HyTrackConfig.passiveMobEspEnabled) {
+                    return;
+                }
+
+                state.outlineColor =
+                        HyTrackConfig.getOutlinePassiveMob();
+            }
+
+            DebugLog.log(
+                    "state-mob",
+                    (hostile ? "HOSTILE" : "PASSIVE")
+                            + " reached updateRenderState: type="
+                            + mobEntity.getType()
                             .getName()
                             .getString()
                             + " dist="
@@ -199,6 +236,21 @@ private void hytrack$forceOutline(
         }
 
         return;
+    }
+
+    // Capture held item from render state for replay detection
+    try {
+        if (state instanceof net.minecraft.client.render.entity.state.ArmedEntityRenderState armedState) {
+            net.minecraft.item.ItemStack mainHand = armedState.getMainHandItemStack();
+            if (mainHand != null && !mainHand.isEmpty()) {
+                java.util.UUID uuid = player.getUuid();
+                String name = player.getName().getString().replaceAll("(?i)\\u00A7.", "").trim();
+                if (!name.isEmpty()) {
+                    MurdererFinder.capturedHeldItems.put(uuid, mainHand.copy());
+                }
+            }
+        }
+    } catch (Exception ignored) {
     }
 
     GameProfile profile = player.getGameProfile();

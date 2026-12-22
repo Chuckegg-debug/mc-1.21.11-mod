@@ -33,6 +33,7 @@ private static final String[] KEYS = {
         "onb_item",
         "state-item-",
         "state-passive",
+        "state-mob",
         "state-player-",
         "turbo-discover",
         "turbo-wr",
@@ -46,12 +47,19 @@ private static final String[] KEYS = {
         "auto_lobby_fall",
         "auto_lobby_arrow",
         "nojumpdelay",
-        "disasters_powerup"
+        "disasters_powerup",
+        "discord_rpc",
+        "player_count",
+        "debug_mm_utils_tick",
+        "debug_mm_utils_player",
+        "debug_mm_utils_detect",
+        "debug_mm_utils_render",
+        "clutch_assist"
 };
 
 private static final int PER_PAGE = 12;
 
-private static final int PAGE_COUNT = 4;
+private static final int PAGE_COUNT = 5;
 
 private final Screen parent;
 

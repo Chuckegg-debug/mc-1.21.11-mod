@@ -1,0 +1,71 @@
+﻿Compiled from "Chams.java"
+final class com.chuckegg.hytrackhud.Chams$TextureTransformHolder {
+  private com.chuckegg.hytrackhud.Chams$TextureTransformHolder();
+    Code:
+       0: aload_0
+       1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static void hytrack$apply(com.chuckegg.hytrackhud.mixin.RenderSetupAccessor, net.minecraft.class_12247$class_12248);
+    Code:
+       0: aload_0
+       1: invokeinterface #32,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$getLayeringTransform:()Lnet/minecraft/class_12245;
+       6: astore_2
+       7: aload_2
+       8: ifnull        17
+      11: aload_1
+      12: aload_2
+      13: invokevirtual #36                 // Method net/minecraft/class_12247$class_12248.method_75930:(Lnet/minecraft/class_12245;)Lnet/minecraft/class_12247$class_12248;
+      16: pop
+      17: aload_0
+      18: invokeinterface #42,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$getTextureTransform:()Lnet/minecraft/class_12250;
+      23: astore_3
+      24: aload_3
+      25: ifnull        34
+      28: aload_1
+      29: aload_3
+      30: invokevirtual #46                 // Method net/minecraft/class_12247$class_12248.method_75933:(Lnet/minecraft/class_12250;)Lnet/minecraft/class_12247$class_12248;
+      33: pop
+      34: aload_0
+      35: invokeinterface #52,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$getOutputTarget:()Lnet/minecraft/class_12246;
+      40: astore        4
+      42: aload         4
+      44: ifnull        54
+      47: aload_1
+      48: aload         4
+      50: invokevirtual #56                 // Method net/minecraft/class_12247$class_12248.method_75931:(Lnet/minecraft/class_12246;)Lnet/minecraft/class_12247$class_12248;
+      53: pop
+      54: aload_0
+      55: invokeinterface #62,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$getOutlineMode:()Lnet/minecraft/class_12247$class_4750;
+      60: astore        5
+      62: aload         5
+      64: ifnull        74
+      67: aload_1
+      68: aload         5
+      70: invokevirtual #66                 // Method net/minecraft/class_12247$class_12248.method_75932:(Lnet/minecraft/class_12247$class_4750;)Lnet/minecraft/class_12247$class_12248;
+      73: pop
+      74: aload_0
+      75: invokeinterface #70,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$isUseLightmap:()Z
+      80: ifeq          88
+      83: aload_1
+      84: invokevirtual #74                 // Method net/minecraft/class_12247$class_12248.method_75928:()Lnet/minecraft/class_12247$class_12248;
+      87: pop
+      88: aload_0
+      89: invokeinterface #77,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$isUseOverlay:()Z
+      94: ifeq          102
+      97: aload_1
+      98: invokevirtual #80                 // Method net/minecraft/class_12247$class_12248.method_75935:()Lnet/minecraft/class_12247$class_12248;
+     101: pop
+     102: aload_0
+     103: invokeinterface #83,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$isTranslucent:()Z
+     108: ifeq          116
+     111: aload_1
+     112: invokevirtual #86                 // Method net/minecraft/class_12247$class_12248.method_75937:()Lnet/minecraft/class_12247$class_12248;
+     115: pop
+     116: aload_1
+     117: aload_0
+     118: invokeinterface #90,  1           // InterfaceMethod com/chuckegg/hytrackhud/mixin/RenderSetupAccessor.hytrack$getExpectedBufferSize:()I
+     123: invokevirtual #94                 // Method net/minecraft/class_12247$class_12248.method_75929:(I)Lnet/minecraft/class_12247$class_12248;
+     126: pop
+     127: return
+}

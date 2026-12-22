@@ -1,0 +1,50 @@
+﻿Compiled from "KnifeTracker.java"
+public final class com.chuckegg.hytrackhud.KnifeTracker$Track {
+  int entityId;
+
+  final java.util.List<double[]> samples;
+
+  int stillTicks;
+
+  boolean inDanger;
+
+  boolean firstPredictLogged;
+
+  long lastBellTime;
+
+  double boxHalfWidth;
+
+  double boxHeight;
+
+  net.minecraft.class_243 pathStart;
+
+  net.minecraft.class_243 pathEnd;
+
+  long lastPredictTick;
+
+  public com.chuckegg.hytrackhud.KnifeTracker$Track();
+    Code:
+       0: aload_0
+       1: invokespecial #30                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #32                 // class java/util/ArrayList
+       8: dup
+       9: invokespecial #33                 // Method java/util/ArrayList."<init>":()V
+      12: putfield      #35                 // Field samples:Ljava/util/List;
+      15: aload_0
+      16: ldc2_w        #36                 // double 0.25d
+      19: putfield      #39                 // Field boxHalfWidth:D
+      22: aload_0
+      23: ldc2_w        #40                 // double 1.975d
+      26: putfield      #43                 // Field boxHeight:D
+      29: aload_0
+      30: aconst_null
+      31: putfield      #45                 // Field pathStart:Lnet/minecraft/class_243;
+      34: aload_0
+      35: aconst_null
+      36: putfield      #47                 // Field pathEnd:Lnet/minecraft/class_243;
+      39: aload_0
+      40: lconst_0
+      41: putfield      #49                 // Field lastPredictTick:J
+      44: return
+}

@@ -19,7 +19,9 @@
     "TextureSpecAccessor",
     "StatusEffectFogModifierMixin",
     "MixinClientConnection",
-    "MixinFastPlace"
+    "MixinFastPlace",
+    "ParticleManagerMixin",
+    "MixinClientPlayNetworkHandlerTeam"
   ],
   "injectors": {
     "defaultRequire": 1

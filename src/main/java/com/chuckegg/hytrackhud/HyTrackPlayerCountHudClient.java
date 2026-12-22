@@ -39,6 +39,9 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
     static KeyBinding blinkKey;
     static KeyBinding timerKey;
     static KeyBinding murdererFinderKey;
+    static KeyBinding snapSecondKey;
+    static KeyBinding snapThirdKey;
+    private static int savedPerspective = -1;
 
     private static long blinkKeyDownTime = -1L;
     private static long blinkStartTime = -1L;
@@ -49,6 +52,28 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
     public void onInitializeClient() {
 
         HyTrackConfig.load();
+
+        // Hypixel Mod API integration (optional - only if the mod is installed)
+        // Loaded via reflection so the mod works without hypixel-mod-api installed
+        try {
+            Class<?> integration =
+                    Class.forName(
+                            "com.chuckegg.hytrackhud.ModApiIntegration"
+                    );
+            Boolean ok =
+                    (Boolean) integration.getMethod("init").invoke(null);
+            if (ok != null && ok) {
+                DiscordRpcManager.modApiAvailable = true;
+                if (HyTrackConfig.debugLogging) {
+                    DebugLog.log(
+                            "modapi",
+                            "Hypixel Mod API registered successfully (all packets)"
+                    );
+                }
+            }
+        } catch (Throwable ignored) {
+            DiscordRpcManager.modApiAvailable = false;
+        }
 
         toggleKey =
                 KeyBindingHelper.registerKeyBinding(
@@ -100,12 +125,46 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
                         )
                 );
 
+        snapSecondKey =
+                KeyBindingHelper.registerKeyBinding(
+                        new KeyBinding(
+                                "key.hytrack_player_count.snap_second",
+                                InputUtil.Type.KEYSYM,
+                                GLFW.GLFW_KEY_UNKNOWN,
+                                KeyBinding.Category.MISC
+                        )
+                );
+
+        snapThirdKey =
+                KeyBindingHelper.registerKeyBinding(
+                        new KeyBinding(
+                                "key.hytrack_player_count.snap_third",
+                                InputUtil.Type.KEYSYM,
+                                GLFW.GLFW_KEY_UNKNOWN,
+                                KeyBinding.Category.MISC
+                        )
+                );
+
         SheepWars.init();
 
+        // Load murderer item paths so knife/murderer detection works without
+        // requiring the user to manually click "Reload items list" in the config screen.
+        MurdererFinder.loadMurderItemPaths();
+
         DiscordRpcManager.init();
+        StatsCommands.register();
+        RamCommand.register();
+        MouseCommand.register();
+        ReloadCommand.register();
+        // Apply stored snap key codes (from config) to KeyBindings so polling works without restart
+        try {
+            if (HyTrackConfig.snapSecondKeyCode >= 0 && snapSecondKey != null) snapSecondKey.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(HyTrackConfig.snapSecondKeyCode));
+            if (HyTrackConfig.snapThirdKeyCode >= 0 && snapThirdKey != null) snapThirdKey.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(HyTrackConfig.snapThirdKeyCode));
+        } catch (Exception ignored) {}
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             DiscordRpcManager.onWorldChange();
+            MurdererFinder.clear();
         });
 
         ClientReceiveMessageEvents.CHAT.register(
@@ -126,13 +185,32 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
                 )
         );
 
+        WorldRenderEvents.AFTER_ENTITIES.register(context -> {
+            if (!HyTrackConfig.useWorldSpaceRendering) return;
+            NametagRenderer.renderWorld(context);
+            BoxEspRenderer.renderWorld(context);
+            TracerRenderer.renderWorld(context);
+            DisastersPowerupRenderer.renderWorld(context);
+            DisastersDigSiteRenderer.renderWorld(context);
+            KnifeTracker.renderWorld(context);
+            SheepWars.renderWorld(context);
+            AutoLobby.renderWorld(context);
+        });
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+
+            if (client.options != null) {
+                double want = HyTrackConfig.staticFovEnabled ? 0.0 : 1.0;
+                double cur = client.options.getFovEffectScale().getValue();
+                if (Math.abs(cur - want) > 0.001) client.options.getFovEffectScale().setValue(want);
+            }
 
             while (toggleKey.wasPressed()) {
                 visible = !visible;
             }
 
             if (client.player == null) {
+                DiscordRpcManager.tick(client);
                 return;
             }
 
@@ -143,6 +221,31 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
                 HyTrackConfig.murdererFinderEnabled = !HyTrackConfig.murdererFinderEnabled;
                 HyTrackConfig.save();
             }
+
+            // AutoLobby keybind handling
+            while (lobbyKey.wasPressed()) {
+                AutoLobby.lobby(client);
+            }
+
+            // Snaplook: hold for second/third person, release restores
+            try {
+                boolean secondHeld = snapSecondKey != null && (snapSecondKey.isPressed() || isBoundHeld(client, snapSecondKey));
+                boolean thirdHeld = snapThirdKey != null && (snapThirdKey.isPressed() || isBoundHeld(client, snapThirdKey));
+                int target = -1;
+                if (secondHeld) target = 1;
+                else if (thirdHeld) target = 2;
+                if (target != -1) {
+                    if (savedPerspective == -1) savedPerspective = client.options.getPerspective().ordinal();
+                    if (client.options.getPerspective().ordinal() != target) {
+                        client.options.setPerspective(net.minecraft.client.option.Perspective.values()[target]);
+                    }
+                } else if (savedPerspective != -1) {
+                    if (client.options.getPerspective().ordinal() != savedPerspective) {
+                        client.options.setPerspective(net.minecraft.client.option.Perspective.values()[savedPerspective]);
+                    }
+                    savedPerspective = -1;
+                }
+            } catch (Exception ignored) {}
 
             // Blink keybind handling
             if (blinkKey.isPressed() && blinkKeyDownTime == -1L) {
@@ -265,14 +368,43 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
             SheepWars.tick(client);
             DiscordRpcManager.tick(client);
             DisastersPowerupRenderer.tick(client);
+            DisastersDigSiteRenderer.tick(client);
+            ClutchAssist.tick(client);
+            // Prefetch tablist stats in background so prefixes appear instantly when Tab held
+            try {
+                if (client.getNetworkHandler() != null) {
+                    for (var entry : client.getNetworkHandler().getPlayerList()) {
+                        if (entry == null || entry.getProfile() == null) continue;
+                        String ign = entry.getProfile().name();
+                        if (ign == null) continue;
+                        if (StatsClient.getCached(ign) == null) {
+                            StatsClient.fetchAsync(ign, HyTrackConfig.overlayStatName, HyTrackConfig.overlayApiMode);
+                        }
+                        String fmt = HyTrackConfig.overlaySuffixFormat;
+                        if (fmt != null && !fmt.isEmpty()) {
+                            for (String s : StatsClient.suffixStats(fmt)) {
+                                if (StatsClient.getCachedSuffix(ign, s) == null) {
+                                    StatsClient.fetchSuffixAsync(ign, s, HyTrackConfig.overlayApiMode);
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (Exception ignored) {}
         });
 
         HudRenderCallback.EVENT.register(
-                (drawContext, tickDelta) -> {
-                    render(drawContext);
+                (drawContext, tickCounter) -> {
+                    float tickDelta = tickCounter.getTickProgress(false);
+                    render(drawContext, tickDelta);
+                    MurdererFinder.render(drawContext);
+                    if (HyTrackConfig.useWorldSpaceRendering) {
+                        return;
+                    }
                     TracerRenderer.render(drawContext, tickDelta);
                     BoxEspRenderer.render(drawContext, tickDelta);
                     DisastersPowerupRenderer.render(drawContext, tickDelta);
+                    DisastersDigSiteRenderer.render(drawContext, tickDelta);
                     KnifeTracker.render(drawContext, tickDelta);
                     NametagRenderer.render(drawContext, tickDelta);
                     SheepWars.render(drawContext, tickDelta);
@@ -288,10 +420,14 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
         );
     }
 
-    public static void render(DrawContext context) {
+    public static void render(DrawContext context, float tickDelta) {
         MinecraftClient client = MinecraftClient.getInstance();
 
         if (!visible || client.player == null || client.options.hudHidden) {
+            return;
+        }
+
+        if (!HyTrackConfig.sheepWarsEnabled) {
             return;
         }
 
@@ -300,16 +436,35 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
 
         String text = formatText(players, delta);
 
+        float scaleF = (float) HyTrackConfig.scale;
         int paddingX = 5;
         int paddingY = 2;
-
-        int textWidth = client.textRenderer.getWidth(text);
-        int textHeight = client.textRenderer.fontHeight;
-
-        int x = client.getWindow().getScaledWidth() - textWidth - paddingX;
-        int y = paddingY;
-
-        context.drawTextWithShadow(client.textRenderer, Text.literal(text), x, y, 0xFFFFFFFF);
+        int textWidthPx = client.textRenderer.getWidth(text);
+        int textHeightPx = client.textRenderer.fontHeight;
+        int boxWidth = (int)((textWidthPx + paddingX * 2) * scaleF);
+        int boxHeight = (int)((textHeightPx + paddingY * 2) * scaleF);
+        int screenWidth = context.getScaledWindowWidth();
+        int screenHeight = context.getScaledWindowHeight();
+        int maxX = Math.max(0, screenWidth - boxWidth);
+        int maxY = Math.max(0, screenHeight - boxHeight);
+        int x = (int)((HyTrackConfig.x / 100.0) * maxX);
+        int y = (int)((HyTrackConfig.y / 100.0) * maxY);
+        x = Math.min(x, Math.max(0, screenWidth - boxWidth));
+        y = Math.min(y, Math.max(0, screenHeight - boxHeight));
+        // Background box - outside at this point so we can use fill with opacity
+        try {
+            int bgColor = Integer.parseInt(HyTrackConfig.backgroundColor.replace("#", ""), 16);
+            int alpha = (int)(HyTrackConfig.backgroundOpacity * 255);
+            int argb = (alpha << 24) | bgColor;
+            context.fill(x, y, x + boxWidth, y + boxHeight, argb);
+        } catch (Exception ignored) {
+            context.fill(x, y, x + boxWidth, y + boxHeight, 0xAA000000);
+        }
+        context.getMatrices().pushMatrix();
+        context.getMatrices().translate(x + paddingX * scaleF, y + paddingY * scaleF);
+        context.getMatrices().scale(scaleF, scaleF);
+        context.drawTextWithShadow(client.textRenderer, Text.literal(text), 0, 0, 0xFFFFFFFF);
+        context.getMatrices().popMatrix();
     }
 
     private static String formatText(int count, int delta) {
@@ -321,7 +476,68 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
                 .replace("{delta}", deltaText);
     }
 
+    private static final String DEFAULT_PLAYER_COUNT_URL = "";
+
+    private static String resolvePlayerCountUrl() {
+        String url = HyTrackConfig.playerCountUrl;
+        if (url == null || url.isBlank()) url = DEFAULT_PLAYER_COUNT_URL;
+        return (url == null || url.isBlank()) ? null : url.trim();
+    }
+
+    private static int parsePlayerCount(String body) {
+        if (body == null) return -1;
+        String s = body.trim();
+        // Try plain number first
+        try { return (int) Float.parseFloat(s); } catch (NumberFormatException ignored) {}
+        // Try JSON with common keys
+        try {
+            var json = com.google.gson.JsonParser.parseString(s);
+            if (json.isJsonObject()) {
+                var obj = json.getAsJsonObject();
+                String[] keys = {"count", "players", "playerCount", "player_count", "online", "value"};
+                for (String k : keys) if (obj.has(k)) return obj.get(k).getAsInt();
+                // Fallback: first numeric value in object
+                for (var e : obj.entrySet()) {
+                    try { return e.getValue().getAsInt(); } catch (Exception ignored) {}
+                }
+            } else if (json.isJsonPrimitive()) {
+                return json.getAsInt();
+            }
+        } catch (Exception ignored) {}
+        // Fallback: first number in string
+        var m = java.util.regex.Pattern.compile("-?\\d+").matcher(s);
+        if (m.find()) return Integer.parseInt(m.group());
+        return -1;
+    }
+
+    private static boolean isBoundHeld(MinecraftClient client, KeyBinding binding) {
+        try {
+            if (binding == null || client.getWindow() == null) return false;
+            // Poll directly from stored codes so rebinding in settings takes effect without restart
+            int code = (binding == snapSecondKey) ? HyTrackConfig.snapSecondKeyCode : HyTrackConfig.snapThirdKeyCode;
+            if (code < 0) return false;
+            return InputUtil.isKeyPressed(client.getWindow(), code);
+        } catch (Exception ignored) {}
+        return false;
+    }
+
     private static void fetchPlayerCount() {
-        // stub
+        String fetchUrl = resolvePlayerCountUrl();
+        if (fetchUrl == null) return;
+        Thread.ofVirtual().start(() -> {
+            try {
+                HttpRequest req = HttpRequest.newBuilder().uri(URI.create(fetchUrl)).timeout(Duration.ofSeconds(5)).GET().build();
+                HttpResponse<String> res = HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString());
+                if (res.statusCode() == 200) {
+                    int count = parsePlayerCount(res.body());
+                    if (count >= 0) {
+                        int old = PLAYERS.getAndSet(count);
+                        DELTA.set(count - old);
+                    }
+                }
+            } catch (Exception e) {
+                DebugLog.log("player_count", "fetch failed for " + fetchUrl + ": " + e.getMessage());
+            }
+        });
     }
 }

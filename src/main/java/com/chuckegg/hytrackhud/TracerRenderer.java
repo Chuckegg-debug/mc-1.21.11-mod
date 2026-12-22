@@ -1,9 +1,14 @@
 package com.chuckegg.hytrackhud;
 
 import com.mojang.authlib.GameProfile;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.RenderLayers;
+import net.minecraft.client.render.VertexConsumer;
+import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -376,6 +381,18 @@ public static void renderTargetLine(
         return;
     }
 
+    if (HyTrackConfig.debugLogging) {
+        int targets = 0;
+        for (PlayerEntity p : client.world.getPlayers()) {
+            if (p == client.player) continue;
+            String n = p.getGameProfile() != null ? p.getGameProfile().name() : null;
+            if (n != null && (MurdererFinder.MURDERERS.contains(n) || MurdererFinder.BOW_HOLDERS.contains(n))) {
+                targets++;
+            }
+        }
+        DebugLog.log("tracer", "render targets=" + targets + " renderEnabled=" + HyTrackConfig.renderEnabled);
+    }
+
     Camera camera =
             client.gameRenderer.getCamera();
 
@@ -583,6 +600,65 @@ static void drawLine(
     );
 
     context.getMatrices().popMatrix();
+}
+
+public static void renderWorld(WorldRenderContext context) {
+    if (!HyTrackConfig.useWorldSpaceRendering) return;
+    MinecraftClient client = MinecraftClient.getInstance();
+    if (client.player == null || client.world == null) return;
+    if (!HyTrackConfig.murdererFinderEnabled) return;
+    if (HyTrackConfig.infectionMode) {
+        if (!HyTrackConfig.alphaTracerEnabled && !HyTrackConfig.infectedTracerEnabled) return;
+    } else if (!HyTrackConfig.roleSpecificTracers && !HyTrackConfig.murdererTracerEnabled && !HyTrackConfig.bowTracerEnabled) {
+        return;
+    }
+    float tickDelta = client.getRenderTickCounter().getTickProgress(false);
+    Vec3d cameraPos = context.worldState().cameraRenderState.pos;
+    var matrices = context.matrices();
+    matrices.push();
+    Vec3d eyeRaw = client.player.getLerpedPos(tickDelta).add(0, client.player.getEyeHeight(client.player.getPose()), 0).subtract(cameraPos);
+    Vec3d forward = client.player.getRotationVec(tickDelta);
+    final Vec3d eye = eyeRaw.add(forward.multiply(0.6));
+    boolean roleMurderer = false, roleCrew = false, selfCrew = false;
+    if (HyTrackConfig.infectionMode) {
+        if (HyTrackConfig.roleDetectionEnabled) selfCrew = MurdererFinder.getSelfRole(client) == MurdererFinder.ROLE_CREW;
+    } else if (HyTrackConfig.roleSpecificTracers && HyTrackConfig.roleDetectionEnabled) {
+        int role = MurdererFinder.getSelfRole(client);
+        if (role == MurdererFinder.ROLE_MURDERER) roleMurderer = true;
+        else if (role == MurdererFinder.ROLE_CREW) roleCrew = true;
+    }
+    for (PlayerEntity player : client.world.getPlayers()) {
+        if (player == client.player || !player.isAlive() || player.isSpectator()) continue;
+        GameProfile profile = player.getGameProfile();
+        if (profile == null || profile.name() == null) continue;
+        String name = profile.name();
+        boolean murderer = MurdererFinder.MURDERERS.contains(name);
+        boolean bow = MurdererFinder.BOW_HOLDERS.contains(name);
+        boolean infected = MurdererFinder.INFECTED.contains(name);
+        boolean drawMurderer, drawBow;
+        if (HyTrackConfig.infectionMode) {
+            drawMurderer = murderer && HyTrackConfig.alphaTracerEnabled;
+            drawBow = infected && HyTrackConfig.infectedTracerEnabled && selfCrew;
+        } else if (roleMurderer) {
+            drawMurderer = false; drawBow = bow;
+        } else if (roleCrew) {
+            drawMurderer = murderer; drawBow = false;
+        } else if (HyTrackConfig.roleSpecificTracers && HyTrackConfig.roleDetectionEnabled) {
+            drawMurderer = murderer && HyTrackConfig.murdererTracerEnabled; drawBow = false;
+        } else {
+            drawMurderer = murderer && HyTrackConfig.murdererTracerEnabled;
+            drawBow = bow && HyTrackConfig.bowTracerEnabled;
+        }
+        if (!drawMurderer && !drawBow) continue;
+        Vec3d target = player.getLerpedPos(tickDelta).add(0, 1.0, 0).subtract(cameraPos);
+        int color = drawMurderer ? COLOR_MURDERER : COLOR_BOW;
+        float r = ((color >> 16) & 255) / 255f, g = ((color >> 8) & 255) / 255f, b = (color & 255) / 255f;
+        context.commandQueue().submitCustom(matrices, BoxEspRenderer.getLinesNoDepth(), (entry, vc) -> {
+            vc.vertex(entry, (float)eye.x, (float)eye.y, (float)eye.z).color(r, g, b, 1.0f).light(15728880).normal(entry, (float)(eye.x-target.x), (float)(eye.y-target.y), (float)(eye.z-target.z)).lineWidth(2.0f);
+            vc.vertex(entry, (float)target.x, (float)target.y, (float)target.z).color(r, g, b, 1.0f).light(15728880).normal(entry, (float)(eye.x-target.x), (float)(eye.y-target.y), (float)(eye.z-target.z)).lineWidth(2.0f);
+        });
+    }
+    matrices.pop();
 }
 
 }

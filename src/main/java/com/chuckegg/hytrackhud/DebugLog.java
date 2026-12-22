@@ -3,6 +3,7 @@ package com.chuckegg.hytrackhud;
 import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -12,7 +13,12 @@ private static final Logger LOGGER =
         LogUtils.getLogger();
 
 private static final Map<String, Long> LAST_LOGGED =
-        new ConcurrentHashMap<>();
+        new LinkedHashMap<String, Long>(16, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<String, Long> eldest) {
+                return size() > 200;
+            }
+        };
 
 private DebugLog() {
 }

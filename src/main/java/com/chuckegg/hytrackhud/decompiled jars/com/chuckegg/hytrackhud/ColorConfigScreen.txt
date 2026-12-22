@@ -1,0 +1,445 @@
+﻿Compiled from "ColorConfigScreen.java"
+public class com.chuckegg.hytrackhud.ColorConfigScreen extends net.minecraft.class_437 {
+  private final net.minecraft.class_437 parent;
+
+  private net.minecraft.class_342 playerField;
+
+  private net.minecraft.class_342 murdererField;
+
+  private net.minecraft.class_342 bowField;
+
+  private net.minecraft.class_342 bothField;
+
+  private net.minecraft.class_342 itemFillField;
+
+  private net.minecraft.class_342 itemOutlineField;
+
+  private net.minecraft.class_342 passiveMobField;
+
+  private net.minecraft.class_342 bowBoxField;
+
+  public com.chuckegg.hytrackhud.ColorConfigScreen(net.minecraft.class_437);
+    Code:
+       0: aload_0
+       1: ldc           #33                 // String ESP Colors
+       3: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+       6: invokespecial #42                 // Method net/minecraft/class_437."<init>":(Lnet/minecraft/class_2561;)V
+       9: aload_0
+      10: aload_1
+      11: putfield      #44                 // Field parent:Lnet/minecraft/class_437;
+      14: return
+
+  protected void method_25426();
+    Code:
+       0: aload_0
+       1: invokespecial #50                 // Method net/minecraft/class_437.method_25426:()V
+       4: aload_0
+       5: getfield      #54                 // Field field_22789:I
+       8: iconst_2
+       9: idiv
+      10: istore_1
+      11: sipush        300
+      14: istore_2
+      15: iload_1
+      16: iload_2
+      17: iconst_2
+      18: idiv
+      19: isub
+      20: istore_3
+      21: aload_0
+      22: aload_0
+      23: iload_3
+      24: bipush        45
+      26: getstatic     #60                 // Field com/chuckegg/hytrackhud/HyTrackConfig.playerOutlineColor:Ljava/lang/String;
+      29: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+      32: putfield      #66                 // Field playerField:Lnet/minecraft/class_342;
+      35: aload_0
+      36: aload_0
+      37: iload_3
+      38: bipush        95
+      40: getstatic     #69                 // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererOutlineColor:Ljava/lang/String;
+      43: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+      46: putfield      #71                 // Field murdererField:Lnet/minecraft/class_342;
+      49: aload_0
+      50: aload_0
+      51: iload_3
+      52: sipush        145
+      55: getstatic     #74                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bowOutlineColor:Ljava/lang/String;
+      58: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+      61: putfield      #76                 // Field bowField:Lnet/minecraft/class_342;
+      64: aload_0
+      65: aload_0
+      66: iload_3
+      67: sipush        195
+      70: getstatic     #79                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bothOutlineColor:Ljava/lang/String;
+      73: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+      76: putfield      #81                 // Field bothField:Lnet/minecraft/class_342;
+      79: aload_0
+      80: aload_0
+      81: iload_3
+      82: sipush        245
+      85: getstatic     #84                 // Field com/chuckegg/hytrackhud/HyTrackConfig.itemFillColor:Ljava/lang/String;
+      88: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+      91: putfield      #86                 // Field itemFillField:Lnet/minecraft/class_342;
+      94: aload_0
+      95: aload_0
+      96: iload_3
+      97: sipush        295
+     100: getstatic     #89                 // Field com/chuckegg/hytrackhud/HyTrackConfig.itemOutlineColor:Ljava/lang/String;
+     103: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+     106: putfield      #91                 // Field itemOutlineField:Lnet/minecraft/class_342;
+     109: aload_0
+     110: aload_0
+     111: iload_3
+     112: sipush        345
+     115: getstatic     #94                 // Field com/chuckegg/hytrackhud/HyTrackConfig.passiveMobOutlineColor:Ljava/lang/String;
+     118: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+     121: putfield      #96                 // Field passiveMobField:Lnet/minecraft/class_342;
+     124: aload_0
+     125: aload_0
+     126: iload_3
+     127: sipush        395
+     130: getstatic     #99                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bowBoxOutlineColor:Ljava/lang/String;
+     133: invokevirtual #64                 // Method colorField:(IILjava/lang/String;)Lnet/minecraft/class_342;
+     136: putfield      #101                // Field bowBoxField:Lnet/minecraft/class_342;
+     139: aload_0
+     140: ldc           #103                // String Reset
+     142: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     145: aload_0
+     146: invokedynamic #120,  0            // InvokeDynamic #0:onPress:(Lcom/chuckegg/hytrackhud/ColorConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     151: invokestatic  #124                // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     154: iload_1
+     155: sipush        155
+     158: isub
+     159: sipush        430
+     162: bipush        100
+     164: bipush        20
+     166: invokevirtual #128                // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     169: invokevirtual #132                // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     172: invokevirtual #136                // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     175: pop
+     176: aload_0
+     177: ldc           #138                // String Done
+     179: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     182: aload_0
+     183: invokedynamic #143,  0            // InvokeDynamic #1:onPress:(Lcom/chuckegg/hytrackhud/ColorConfigScreen;)Lnet/minecraft/class_4185$class_4241;
+     188: invokestatic  #124                // Method net/minecraft/class_4185.method_46430:(Lnet/minecraft/class_2561;Lnet/minecraft/class_4185$class_4241;)Lnet/minecraft/class_4185$class_7840;
+     191: iload_1
+     192: bipush        55
+     194: iadd
+     195: sipush        430
+     198: bipush        100
+     200: bipush        20
+     202: invokevirtual #128                // Method net/minecraft/class_4185$class_7840.method_46434:(IIII)Lnet/minecraft/class_4185$class_7840;
+     205: invokevirtual #132                // Method net/minecraft/class_4185$class_7840.method_46431:()Lnet/minecraft/class_4185;
+     208: invokevirtual #136                // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+     211: pop
+     212: return
+
+  private net.minecraft.class_342 colorField(int, int, java.lang.String);
+    Code:
+       0: new           #150                // class net/minecraft/class_342
+       3: dup
+       4: aload_0
+       5: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+       8: iload_1
+       9: iload_2
+      10: sipush        300
+      13: bipush        20
+      15: ldc           #156                // String Color
+      17: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      20: invokespecial #159                // Method net/minecraft/class_342."<init>":(Lnet/minecraft/class_327;IIIILnet/minecraft/class_2561;)V
+      23: astore        4
+      25: aload         4
+      27: aload_3
+      28: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      31: aload         4
+      33: bipush        9
+      35: invokevirtual #167                // Method net/minecraft/class_342.method_1880:(I)V
+      38: aload_0
+      39: aload         4
+      41: invokevirtual #136                // Method method_37063:(Lnet/minecraft/class_364;)Lnet/minecraft/class_364;
+      44: pop
+      45: aload         4
+      47: areturn
+
+  private void resetFields();
+    Code:
+       0: invokestatic  #172                // Method com/chuckegg/hytrackhud/HyTrackConfig.resetColors:()V
+       3: aload_0
+       4: getfield      #66                 // Field playerField:Lnet/minecraft/class_342;
+       7: getstatic     #60                 // Field com/chuckegg/hytrackhud/HyTrackConfig.playerOutlineColor:Ljava/lang/String;
+      10: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      13: aload_0
+      14: getfield      #71                 // Field murdererField:Lnet/minecraft/class_342;
+      17: getstatic     #69                 // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererOutlineColor:Ljava/lang/String;
+      20: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      23: aload_0
+      24: getfield      #76                 // Field bowField:Lnet/minecraft/class_342;
+      27: getstatic     #74                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bowOutlineColor:Ljava/lang/String;
+      30: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      33: aload_0
+      34: getfield      #81                 // Field bothField:Lnet/minecraft/class_342;
+      37: getstatic     #79                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bothOutlineColor:Ljava/lang/String;
+      40: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      43: aload_0
+      44: getfield      #86                 // Field itemFillField:Lnet/minecraft/class_342;
+      47: getstatic     #84                 // Field com/chuckegg/hytrackhud/HyTrackConfig.itemFillColor:Ljava/lang/String;
+      50: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      53: aload_0
+      54: getfield      #91                 // Field itemOutlineField:Lnet/minecraft/class_342;
+      57: getstatic     #89                 // Field com/chuckegg/hytrackhud/HyTrackConfig.itemOutlineColor:Ljava/lang/String;
+      60: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      63: aload_0
+      64: getfield      #96                 // Field passiveMobField:Lnet/minecraft/class_342;
+      67: getstatic     #94                 // Field com/chuckegg/hytrackhud/HyTrackConfig.passiveMobOutlineColor:Ljava/lang/String;
+      70: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      73: aload_0
+      74: getfield      #101                // Field bowBoxField:Lnet/minecraft/class_342;
+      77: getstatic     #99                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bowBoxOutlineColor:Ljava/lang/String;
+      80: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      83: return
+
+  private void saveAndClose();
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #66                 // Field playerField:Lnet/minecraft/class_342;
+       5: ldc           #175                // String #37FF00
+       7: invokevirtual #179                // Method applyRgb:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+      10: putstatic     #60                 // Field com/chuckegg/hytrackhud/HyTrackConfig.playerOutlineColor:Ljava/lang/String;
+      13: aload_0
+      14: aload_0
+      15: getfield      #71                 // Field murdererField:Lnet/minecraft/class_342;
+      18: ldc           #181                // String #FF1919
+      20: invokevirtual #179                // Method applyRgb:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+      23: putstatic     #69                 // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererOutlineColor:Ljava/lang/String;
+      26: aload_0
+      27: aload_0
+      28: getfield      #76                 // Field bowField:Lnet/minecraft/class_342;
+      31: ldc           #183                // String #1919FF
+      33: invokevirtual #179                // Method applyRgb:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+      36: putstatic     #74                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bowOutlineColor:Ljava/lang/String;
+      39: aload_0
+      40: aload_0
+      41: getfield      #81                 // Field bothField:Lnet/minecraft/class_342;
+      44: ldc           #185                // String #FFAA00
+      46: invokevirtual #179                // Method applyRgb:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+      49: putstatic     #79                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bothOutlineColor:Ljava/lang/String;
+      52: aload_0
+      53: aload_0
+      54: getfield      #86                 // Field itemFillField:Lnet/minecraft/class_342;
+      57: ldc           #187                // String #F3FF197F
+      59: invokevirtual #190                // Method applyRgba:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+      62: putstatic     #84                 // Field com/chuckegg/hytrackhud/HyTrackConfig.itemFillColor:Ljava/lang/String;
+      65: aload_0
+      66: aload_0
+      67: getfield      #91                 // Field itemOutlineField:Lnet/minecraft/class_342;
+      70: ldc           #192                // String #FF19FFFF
+      72: invokevirtual #190                // Method applyRgba:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+      75: putstatic     #89                 // Field com/chuckegg/hytrackhud/HyTrackConfig.itemOutlineColor:Ljava/lang/String;
+      78: aload_0
+      79: aload_0
+      80: getfield      #96                 // Field passiveMobField:Lnet/minecraft/class_342;
+      83: ldc           #194                // String #FFFFFF
+      85: invokevirtual #179                // Method applyRgb:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+      88: putstatic     #94                 // Field com/chuckegg/hytrackhud/HyTrackConfig.passiveMobOutlineColor:Ljava/lang/String;
+      91: aload_0
+      92: aload_0
+      93: getfield      #101                // Field bowBoxField:Lnet/minecraft/class_342;
+      96: ldc           #196                // String #00FFFF
+      98: invokevirtual #179                // Method applyRgb:(Lnet/minecraft/class_342;Ljava/lang/String;)Ljava/lang/String;
+     101: putstatic     #99                 // Field com/chuckegg/hytrackhud/HyTrackConfig.bowBoxOutlineColor:Ljava/lang/String;
+     104: invokestatic  #199                // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+     107: aload_0
+     108: getfield      #203                // Field field_22787:Lnet/minecraft/class_310;
+     111: ifnull        125
+     114: aload_0
+     115: getfield      #203                // Field field_22787:Lnet/minecraft/class_310;
+     118: aload_0
+     119: getfield      #44                 // Field parent:Lnet/minecraft/class_437;
+     122: invokevirtual #208                // Method net/minecraft/class_310.method_1507:(Lnet/minecraft/class_437;)V
+     125: return
+
+  private java.lang.String applyRgb(net.minecraft.class_342, java.lang.String);
+    Code:
+       0: aload_1
+       1: invokevirtual #213                // Method net/minecraft/class_342.method_1882:()Ljava/lang/String;
+       4: invokevirtual #218                // Method java/lang/String.trim:()Ljava/lang/String;
+       7: astore_3
+       8: aload_3
+       9: ldc           #220                // String #[0-9a-fA-F]{6}
+      11: invokevirtual #224                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+      14: ifeq          19
+      17: aload_3
+      18: areturn
+      19: aload_1
+      20: aload_2
+      21: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      24: aload_2
+      25: areturn
+
+  private java.lang.String applyRgba(net.minecraft.class_342, java.lang.String);
+    Code:
+       0: aload_1
+       1: invokevirtual #213                // Method net/minecraft/class_342.method_1882:()Ljava/lang/String;
+       4: invokevirtual #218                // Method java/lang/String.trim:()Ljava/lang/String;
+       7: astore_3
+       8: aload_3
+       9: ldc           #227                // String #[0-9a-fA-F]{8}
+      11: invokevirtual #224                // Method java/lang/String.matches:(Ljava/lang/String;)Z
+      14: ifeq          19
+      17: aload_3
+      18: areturn
+      19: aload_1
+      20: aload_2
+      21: invokevirtual #163                // Method net/minecraft/class_342.method_1852:(Ljava/lang/String;)V
+      24: aload_2
+      25: areturn
+
+  public void method_25394(net.minecraft.class_332, int, int, float);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field field_22789:I
+       4: iconst_2
+       5: idiv
+       6: istore        5
+       8: aload_1
+       9: aload_0
+      10: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+      13: aload_0
+      14: getfield      #237                // Field field_22785:Lnet/minecraft/class_2561;
+      17: iload         5
+      19: bipush        15
+      21: iconst_m1
+      22: invokevirtual #243                // Method net/minecraft/class_332.method_27534:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      25: aload_1
+      26: aload_0
+      27: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+      30: ldc           #245                // String Player outline (#RRGGBB)
+      32: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      35: iload         5
+      37: sipush        150
+      40: isub
+      41: bipush        32
+      43: ldc           #246                // int -5592406
+      45: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      48: aload_1
+      49: aload_0
+      50: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+      53: ldc           #251                // String Murderer outline (#RRGGBB)
+      55: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      58: iload         5
+      60: sipush        150
+      63: isub
+      64: bipush        82
+      66: ldc           #246                // int -5592406
+      68: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      71: aload_1
+      72: aload_0
+      73: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+      76: ldc           #253                // String Bow outline (#RRGGBB)
+      78: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      81: iload         5
+      83: sipush        150
+      86: isub
+      87: sipush        132
+      90: ldc           #246                // int -5592406
+      92: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+      95: aload_1
+      96: aload_0
+      97: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+     100: ldc           #255                // String Murderer + bow outline (#RRGGBB)
+     102: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     105: iload         5
+     107: sipush        150
+     110: isub
+     111: sipush        182
+     114: ldc           #246                // int -5592406
+     116: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     119: aload_1
+     120: aload_0
+     121: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+     124: ldc_w         #257                // String Item ESP fill (#RRGGBBAA)
+     127: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     130: iload         5
+     132: sipush        150
+     135: isub
+     136: sipush        232
+     139: ldc           #246                // int -5592406
+     141: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     144: aload_1
+     145: aload_0
+     146: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+     149: ldc_w         #259                // String Item ESP outline (#RRGGBBAA)
+     152: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     155: iload         5
+     157: sipush        150
+     160: isub
+     161: sipush        282
+     164: ldc           #246                // int -5592406
+     166: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     169: aload_1
+     170: aload_0
+     171: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+     174: ldc_w         #261                // String Passive mob outline (#RRGGBB)
+     177: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     180: iload         5
+     182: sipush        150
+     185: isub
+     186: sipush        332
+     189: ldc           #246                // int -5592406
+     191: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     194: aload_1
+     195: aload_0
+     196: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+     199: ldc_w         #263                // String Bow box outline (#RRGGBB)
+     202: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     205: iload         5
+     207: sipush        150
+     210: isub
+     211: sipush        382
+     214: ldc           #246                // int -5592406
+     216: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     219: aload_1
+     220: aload_0
+     221: getfield      #154                // Field field_22793:Lnet/minecraft/class_327;
+     224: ldc_w         #265                // String Item fill default R243 G255 B25 A127, outline R255 G25 B255 A255
+     227: invokestatic  #39                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     230: iload         5
+     232: sipush        150
+     235: isub
+     236: sipush        460
+     239: ldc           #246                // int -5592406
+     241: invokevirtual #249                // Method net/minecraft/class_332.method_27535:(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;III)V
+     244: aload_0
+     245: aload_1
+     246: iload_2
+     247: iload_3
+     248: fload         4
+     250: invokespecial #267                // Method net/minecraft/class_437.method_25394:(Lnet/minecraft/class_332;IIF)V
+     253: return
+
+  public void method_25419();
+    Code:
+       0: aload_0
+       1: invokevirtual #272                // Method saveAndClose:()V
+       4: return
+
+  public boolean method_25421();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private void lambda$init$1(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: invokevirtual #272                // Method saveAndClose:()V
+       4: return
+
+  private void lambda$init$0(net.minecraft.class_4185);
+    Code:
+       0: aload_0
+       1: invokevirtual #278                // Method resetFields:()V
+       4: return
+}

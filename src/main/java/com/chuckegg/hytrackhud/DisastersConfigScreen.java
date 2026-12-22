@@ -11,6 +11,10 @@ private final Screen parent;
 
 private ButtonWidget powerupBoxButton;
 private ButtonWidget powerupTimerButton;
+private ButtonWidget powerupTracerButton;
+private ButtonWidget digSiteButton;
+private ButtonWidget gateButton;
+private HyTrackConfigScreen.ConfigSlider timerScaleSlider;
 
 public DisastersConfigScreen(Screen parent) {
     super(
@@ -83,6 +87,108 @@ protected void init() {
             powerupTimerButton
     );
 
+    // Powerup Tracer toggle
+    powerupTracerButton =
+            ButtonWidget.builder(
+                    powerupTracerText(),
+                    button -> {
+                        HyTrackConfig.disastersPowerupTracerEnabled =
+                                !HyTrackConfig.disastersPowerupTracerEnabled;
+                        HyTrackConfig.save();
+                        powerupTracerButton.setMessage(
+                                powerupTracerText()
+                        );
+                    }
+            ).dimensions(
+                    left,
+                    100,
+                    fieldWidth,
+                    20
+            ).build();
+
+    this.addDrawableChild(
+            powerupTracerButton
+    );
+
+    // Dig Site toggle
+    digSiteButton =
+            ButtonWidget.builder(
+                    digSiteText(),
+                    button -> {
+                        HyTrackConfig.disastersDigSiteEnabled =
+                                !HyTrackConfig.disastersDigSiteEnabled;
+                        HyTrackConfig.save();
+                        digSiteButton.setMessage(
+                                digSiteText()
+                        );
+                    }
+            ).dimensions(
+                    left,
+                    130,
+                    fieldWidth,
+                    20
+            ).build();
+
+    this.addDrawableChild(
+            digSiteButton
+    );
+    // Gate to Disasters toggle
+    gateButton =
+            ButtonWidget.builder(
+                    gateText(),
+                    button -> {
+                        HyTrackConfig.disastersGateEnabled =
+                                !HyTrackConfig.disastersGateEnabled;
+                        HyTrackConfig.save();
+                        gateButton.setMessage(
+                                gateText()
+                        );
+                    }
+            ).dimensions(
+                    left,
+                    160,
+                    fieldWidth,
+                    20
+            ).build();
+
+    this.addDrawableChild(
+            gateButton
+    );
+
+    // Timer scale slider 0.25 - 5
+    timerScaleSlider =
+            new HyTrackConfigScreen.ConfigSlider(
+                    left,
+                    190,
+                    fieldWidth,
+                    20,
+                    (HyTrackConfig.disastersTimerScale - 0.25) / 4.75
+            ) {
+                @Override
+                protected void updateMessage() {
+                    setMessage(
+                            Text.literal(
+                                    String.format(
+                                            "Timer scale: %.2fx",
+                                            HyTrackConfig.disastersTimerScale
+                                    )
+                            )
+                    );
+                }
+
+                @Override
+                protected void applyValue() {
+                    HyTrackConfig.disastersTimerScale =
+                            0.25 + this.value * 4.75;
+                }
+            };
+
+    timerScaleSlider.refreshMessage();
+
+    this.addDrawableChild(
+            timerScaleSlider
+    );
+
     // Reset
     this.addDrawableChild(
             ButtonWidget.builder(
@@ -91,7 +197,7 @@ protected void init() {
                             resetFields()
             ).dimensions(
                     centerX - 155,
-                    225,
+                    255,
                     100,
                     20
             ).build()
@@ -105,7 +211,7 @@ protected void init() {
                             saveAndClose()
             ).dimensions(
                     centerX + 55,
-                    225,
+                    255,
                     100,
                     20
             ).build()
@@ -130,9 +236,40 @@ private Text powerupTimerText() {
     );
 }
 
+private Text powerupTracerText() {
+    return Text.literal(
+            "Powerup Tracer: "
+                    + (HyTrackConfig.disastersPowerupTracerEnabled
+                    ? "ON"
+                    : "OFF")
+    );
+}
+
+private Text gateText() {
+    return Text.literal(
+            "Gate to Disasters: "
+                    + (HyTrackConfig.disastersGateEnabled
+                    ? "ON"
+                    : "OFF")
+    );
+}
+
+private Text digSiteText() {
+    return Text.literal(
+            "Dig Sites: "
+                    + (HyTrackConfig.disastersDigSiteEnabled
+                    ? "ON"
+                    : "OFF")
+    );
+}
+
 private void resetFields() {
     HyTrackConfig.disastersPowerupBoxEnabled = true;
     HyTrackConfig.disastersPowerupTimerEnabled = true;
+    HyTrackConfig.disastersPowerupTracerEnabled = false;
+    HyTrackConfig.disastersDigSiteEnabled = true;
+    HyTrackConfig.disastersGateEnabled = true;
+    HyTrackConfig.disastersTimerScale = 1.0;
     HyTrackConfig.save();
 
     powerupBoxButton.setMessage(
@@ -141,6 +278,18 @@ private void resetFields() {
 
     powerupTimerButton.setMessage(
             powerupTimerText()
+    );
+
+    powerupTracerButton.setMessage(
+            powerupTracerText()
+    );
+
+    gateButton.setMessage(
+            gateText()
+    );
+
+    timerScaleSlider.setValuePublic(
+            (HyTrackConfig.disastersTimerScale - 0.25) / 4.75
     );
 }
 

@@ -1,0 +1,316 @@
+﻿Compiled from "EntityRendererMixin.java"
+public class com.chuckegg.hytrackhud.mixin.EntityRendererMixin {
+  public com.chuckegg.hytrackhud.mixin.EntityRendererMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$decorateNametag(net.minecraft.class_1297, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.class_2561>);
+    Code:
+       0: aload_2
+       1: invokevirtual #38                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.getReturnValue:()Ljava/lang/Object;
+       4: checkcast     #40                 // class net/minecraft/class_2561
+       7: astore_3
+       8: aload_3
+       9: ifnonnull     13
+      12: return
+      13: getstatic     #46                 // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+      16: ifeq          205
+      19: getstatic     #49                 // Field com/chuckegg/hytrackhud/HyTrackConfig.nametagEnabled:Z
+      22: ifeq          205
+      25: invokestatic  #55                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      28: astore        4
+      30: aload_1
+      31: aload         4
+      33: getfield      #59                 // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      36: if_acmpne     40
+      39: return
+      40: aload_1
+      41: instanceof    #61                 // class net/minecraft/class_1657
+      44: ifne          48
+      47: return
+      48: aload_3
+      49: invokeinterface #65,  1           // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      54: astore        5
+      56: aload         5
+      58: ldc           #67                 // String \n
+      60: iconst_m1
+      61: invokevirtual #73                 // Method java/lang/String.split:(Ljava/lang/String;I)[Ljava/lang/String;
+      64: astore        6
+      66: aload         6
+      68: arraylength
+      69: iconst_1
+      70: if_icmpgt     81
+      73: aload_2
+      74: invokestatic  #77                 // InterfaceMethod net/minecraft/class_2561.method_43473:()Lnet/minecraft/class_5250;
+      77: invokevirtual #81                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+      80: return
+      81: aload         6
+      83: arraylength
+      84: iconst_2
+      85: isub
+      86: istore        7
+      88: aload         6
+      90: iload         7
+      92: ldc           #85                 // String
+      94: aastore
+      95: new           #87                 // class java/lang/StringBuilder
+      98: dup
+      99: invokespecial #88                 // Method java/lang/StringBuilder."<init>":()V
+     102: astore        8
+     104: iconst_0
+     105: istore        9
+     107: iload         9
+     109: aload         6
+     111: arraylength
+     112: if_icmpge     145
+     115: iload         9
+     117: ifle          128
+     120: aload         8
+     122: ldc           #67                 // String \n
+     124: invokevirtual #92                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     127: pop
+     128: aload         8
+     130: aload         6
+     132: iload         9
+     134: aaload
+     135: invokevirtual #92                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     138: pop
+     139: iinc          9, 1
+     142: goto          107
+     145: aload         8
+     147: invokevirtual #95                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     150: invokestatic  #99                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+     153: aload_3
+     154: invokeinterface #103,  1          // InterfaceMethod net/minecraft/class_2561.method_10866:()Lnet/minecraft/class_2583;
+     159: invokevirtual #109                // Method net/minecraft/class_5250.method_10862:(Lnet/minecraft/class_2583;)Lnet/minecraft/class_5250;
+     162: astore        9
+     164: aload_1
+     165: checkcast     #61                 // class net/minecraft/class_1657
+     168: invokevirtual #113                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+     171: astore        10
+     173: aload         10
+     175: ifnull        198
+     178: aload         10
+     180: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     183: ifnull        198
+     186: aload         10
+     188: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     191: aload         9
+     193: invokestatic  #124                // Method com/chuckegg/hytrackhud/SheepWars.decorateOnbSuffix:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+     196: astore        9
+     198: aload_2
+     199: aload         9
+     201: invokevirtual #81                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     204: return
+     205: aload_1
+     206: instanceof    #61                 // class net/minecraft/class_1657
+     209: ifeq          221
+     212: aload_1
+     213: checkcast     #61                 // class net/minecraft/class_1657
+     216: astore        4
+     218: goto          222
+     221: return
+     222: aload         4
+     224: invokevirtual #113                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+     227: astore        5
+     229: aload         5
+     231: ifnull        242
+     234: aload         5
+     236: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     239: ifnonnull     243
+     242: return
+     243: aload         5
+     245: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     248: aload_3
+     249: invokestatic  #131                // Method com/chuckegg/hytrackhud/MurdererFinder.decorateTabName:(Ljava/lang/String;Lnet/minecraft/class_2561;)Lnet/minecraft/class_2561;
+     252: astore        6
+     254: aload         6
+     256: aload_3
+     257: if_acmpeq     266
+     260: aload_2
+     261: aload         6
+     263: invokevirtual #81                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable.setReturnValue:(Ljava/lang/Object;)V
+     266: return
+
+  private void hytrack$forceOutline(net.minecraft.class_1297, net.minecraft.class_10017, float, org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: getstatic     #46                 // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+       3: ifne          7
+       6: return
+       7: aload_1
+       8: instanceof    #61                 // class net/minecraft/class_1657
+      11: ifeq          23
+      14: aload_1
+      15: checkcast     #61                 // class net/minecraft/class_1657
+      18: astore        5
+      20: goto          182
+      23: aload_1
+      24: instanceof    #160                // class net/minecraft/class_1542
+      27: ifeq          114
+      30: aload_1
+      31: checkcast     #160                // class net/minecraft/class_1542
+      34: astore        6
+      36: getstatic     #163                // Field com/chuckegg/hytrackhud/HyTrackConfig.itemEspEnabled:Z
+      39: ifne          43
+      42: return
+      43: aload         6
+      45: invokevirtual #167                // Method net/minecraft/class_1542.method_6983:()Lnet/minecraft/class_1799;
+      48: invokevirtual #173                // Method net/minecraft/class_1799.method_7960:()Z
+      51: ifeq          55
+      54: return
+      55: aload_2
+      56: invokestatic  #177                // Method com/chuckegg/hytrackhud/HyTrackConfig.getItemOutlineRgb:()I
+      59: putfield      #182                // Field net/minecraft/class_10017.field_61821:I
+      62: aload         6
+      64: invokevirtual #167                // Method net/minecraft/class_1542.method_6983:()Lnet/minecraft/class_1799;
+      67: invokevirtual #186                // Method net/minecraft/class_1799.method_7909:()Lnet/minecraft/class_1792;
+      70: invokevirtual #189                // Method net/minecraft/class_1792.toString:()Ljava/lang/String;
+      73: invokedynamic #201,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      78: aload         6
+      80: invokevirtual #167                // Method net/minecraft/class_1542.method_6983:()Lnet/minecraft/class_1799;
+      83: invokevirtual #186                // Method net/minecraft/class_1799.method_7909:()Lnet/minecraft/class_1792;
+      86: invokevirtual #189                // Method net/minecraft/class_1792.toString:()Ljava/lang/String;
+      89: aload_2
+      90: getfield      #205                // Field net/minecraft/class_10017.field_53332:D
+      93: invokestatic  #211                // Method java/lang/Math.sqrt:(D)D
+      96: invokestatic  #215                // Method net/minecraft/class_1297.method_5824:()D
+      99: aload_2
+     100: getfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     103: invokestatic  #221                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+     106: invokedynamic #226,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;DDLjava/lang/String;)Ljava/lang/String;
+     111: invokestatic  #232                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     114: aload_1
+     115: instanceof    #234                // class net/minecraft/class_1296
+     118: ifeq          181
+     121: aload_1
+     122: checkcast     #234                // class net/minecraft/class_1296
+     125: astore        6
+     127: getstatic     #237                // Field com/chuckegg/hytrackhud/HyTrackConfig.passiveMobEspEnabled:Z
+     130: ifne          134
+     133: return
+     134: aload_2
+     135: invokestatic  #240                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlinePassiveMob:()I
+     138: putfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     141: ldc           #242                // String state-passive
+     143: aload         6
+     145: invokevirtual #246                // Method net/minecraft/class_1296.method_5864:()Lnet/minecraft/class_1299;
+     148: invokevirtual #252                // Method net/minecraft/class_1299.method_5897:()Lnet/minecraft/class_2561;
+     151: invokeinterface #65,  1           // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+     156: aload_2
+     157: getfield      #205                // Field net/minecraft/class_10017.field_53332:D
+     160: invokestatic  #211                // Method java/lang/Math.sqrt:(D)D
+     163: invokestatic  #215                // Method net/minecraft/class_1297.method_5824:()D
+     166: aload_2
+     167: getfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     170: invokestatic  #221                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+     173: invokedynamic #255,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;DDLjava/lang/String;)Ljava/lang/String;
+     178: invokestatic  #232                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     181: return
+     182: aload         5
+     184: invokevirtual #113                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+     187: astore        6
+     189: aload         6
+     191: ifnull        202
+     194: aload         6
+     196: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     199: ifnonnull     203
+     202: return
+     203: getstatic     #258                // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+     206: ifeq          219
+     209: getstatic     #261                // Field com/chuckegg/hytrackhud/HyTrackConfig.roleDetectionEnabled:Z
+     212: ifeq          219
+     215: iconst_1
+     216: goto          220
+     219: iconst_0
+     220: istore        7
+     222: iload         7
+     224: ifeq          247
+     227: getstatic     #265                // Field com/chuckegg/hytrackhud/MurdererFinder.MURDERERS:Ljava/util/Set;
+     230: aload         6
+     232: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     235: invokeinterface #271,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     240: ifeq          247
+     243: iconst_1
+     244: goto          248
+     247: iconst_0
+     248: istore        8
+     250: iload         7
+     252: ifeq          275
+     255: getstatic     #274                // Field com/chuckegg/hytrackhud/MurdererFinder.BOW_HOLDERS:Ljava/util/Set;
+     258: aload         6
+     260: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     263: invokeinterface #271,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     268: ifeq          275
+     271: iconst_1
+     272: goto          276
+     275: iconst_0
+     276: istore        9
+     278: iload         7
+     280: ifeq          303
+     283: getstatic     #277                // Field com/chuckegg/hytrackhud/MurdererFinder.INFECTED:Ljava/util/Set;
+     286: aload         6
+     288: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     291: invokeinterface #271,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     296: ifeq          303
+     299: iconst_1
+     300: goto          304
+     303: iconst_0
+     304: istore        10
+     306: iload         8
+     308: ifeq          331
+     311: iload         9
+     313: ifeq          331
+     316: aload_2
+     317: invokestatic  #280                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineBoth:()I
+     320: putfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     323: ldc_w         #282                // String MURD+BOW
+     326: astore        11
+     328: goto          403
+     331: iload         8
+     333: ifeq          351
+     336: aload_2
+     337: invokestatic  #285                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineMurderer:()I
+     340: putfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     343: ldc_w         #287                // String MURD
+     346: astore        11
+     348: goto          403
+     351: iload         9
+     353: ifeq          371
+     356: aload_2
+     357: invokestatic  #290                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineBow:()I
+     360: putfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     363: ldc_w         #292                // String BOW
+     366: astore        11
+     368: goto          403
+     371: iload         10
+     373: ifeq          391
+     376: aload_2
+     377: invokestatic  #280                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineBoth:()I
+     380: putfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     383: ldc_w         #293                // String INFECTED
+     386: astore        11
+     388: goto          403
+     391: aload_2
+     392: invokestatic  #296                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineRegular:()I
+     395: putfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     398: ldc_w         #298                // String regular
+     401: astore        11
+     403: aload         6
+     405: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     408: invokedynamic #301,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     413: aload         6
+     415: invokevirtual #118                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+     418: aload         11
+     420: aload_2
+     421: getfield      #205                // Field net/minecraft/class_10017.field_53332:D
+     424: invokestatic  #211                // Method java/lang/Math.sqrt:(D)D
+     427: invokestatic  #215                // Method net/minecraft/class_1297.method_5824:()D
+     430: aload_2
+     431: getfield      #182                // Field net/minecraft/class_10017.field_61821:I
+     434: invokestatic  #221                // Method java/lang/Integer.toHexString:(I)Ljava/lang/String;
+     437: invokedynamic #306,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;DDLjava/lang/String;)Ljava/lang/String;
+     442: invokestatic  #232                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     445: return
+}

@@ -1,0 +1,24 @@
+﻿Compiled from "MixinClientPlayNetworkHandlerIncoming.java"
+public class com.chuckegg.hytrackhud.mixin.MixinClientPlayNetworkHandlerIncoming {
+  public com.chuckegg.hytrackhud.mixin.MixinClientPlayNetworkHandlerIncoming();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  private void hytrack$onTick(org.spongepowered.asm.mixin.injection.callback.CallbackInfo);
+    Code:
+       0: getstatic     #31                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkEnabled:Z
+       3: ifeq          24
+       6: getstatic     #35                 // Field com/chuckegg/hytrackhud/HyTrackConfig.blinkMode:I
+       9: istore_2
+      10: iload_2
+      11: iconst_1
+      12: if_icmpeq     20
+      15: iload_2
+      16: iconst_2
+      17: if_icmpne     24
+      20: aload_1
+      21: invokevirtual #40                 // Method org/spongepowered/asm/mixin/injection/callback/CallbackInfo.cancel:()V
+      24: return
+}

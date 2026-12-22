@@ -210,7 +210,7 @@ protected void init() {
                     }
             ).dimensions(
                     left,
-                    215,
+                    220,
                     fieldWidth,
                     20
             ).build();
@@ -224,7 +224,7 @@ protected void init() {
             new TextFieldWidget(
                     this.textRenderer,
                     left,
-                    240,
+                    255,
                     fieldWidth,
                     20,
                     Text.literal("Lobby command")
@@ -245,7 +245,7 @@ protected void init() {
             new TextFieldWidget(
                     this.textRenderer,
                     left,
-                    285,
+                    295,
                     fieldWidth,
                     20,
                     Text.literal("X position")
@@ -268,7 +268,7 @@ protected void init() {
             new TextFieldWidget(
                     this.textRenderer,
                     left,
-                    330,
+                    340,
                     fieldWidth,
                     20,
                     Text.literal("Y position")
@@ -290,7 +290,7 @@ protected void init() {
     scaleSlider =
             new HyTrackConfigScreen.ConfigSlider(
                     left,
-                    375,
+                    380,
                     fieldWidth,
                     20,
                     (HyTrackConfig.mfScale - 0.5) / 2.0
@@ -328,7 +328,7 @@ protected void init() {
     opacitySlider =
             new HyTrackConfigScreen.ConfigSlider(
                     left,
-                    400,
+                    405,
                     fieldWidth,
                     20,
                     HyTrackConfig.mfOpacity
@@ -487,6 +487,11 @@ private Text modeText() {
 
         if (listeningForLobbyKey) {
 
+            if (keyInput.getKeycode() == GLFW.GLFW_KEY_BACKSPACE) {
+                bindLobbyKey(InputUtil.Type.KEYSYM.createFromCode(GLFW.GLFW_KEY_UNKNOWN));
+                return true;
+            }
+
             if (keyInput.getKeycode() ==
                     GLFW.GLFW_KEY_ESCAPE) {
 
@@ -510,6 +515,11 @@ private Text modeText() {
         }
 
         if (listeningForKey) {
+
+            if (keyInput.getKeycode() == GLFW.GLFW_KEY_BACKSPACE) {
+                bindKey(InputUtil.Type.KEYSYM.createFromCode(GLFW.GLFW_KEY_UNKNOWN));
+                return true;
+            }
 
             if (keyInput.getKeycode() ==
                     GLFW.GLFW_KEY_ESCAPE) {
@@ -679,7 +689,7 @@ public void render(
                     "Lobby command"
             ),
             centerX - 150,
-            231,
+            242,
             0xFFAAAAAA
     );
 
@@ -689,7 +699,7 @@ public void render(
                     "X position (0–100%)"
             ),
             centerX - 150,
-            276,
+            282,
             0xFFAAAAAA
     );
 
@@ -699,7 +709,7 @@ public void render(
                     "Y position (0–100%)"
             ),
             centerX - 150,
-            321,
+            327,
             0xFFAAAAAA
     );
 

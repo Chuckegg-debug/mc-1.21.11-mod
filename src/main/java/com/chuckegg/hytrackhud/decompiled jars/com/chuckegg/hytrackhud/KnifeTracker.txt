@@ -1,0 +1,1768 @@
+﻿Compiled from "KnifeTracker.java"
+public final class com.chuckegg.hytrackhud.KnifeTracker {
+  public static final double PATH_BOX_HALF_WIDTH;
+
+  public static final double PATH_BOX_HEIGHT;
+
+  public static final double PATH_LATERAL_OFFSET;
+
+  private static final int MIN_SAMPLES;
+
+  private static final int MAX_SAMPLES;
+
+  private static final double MOTION_EPSILON;
+
+  private static final int STILL_TICKS_DROP;
+
+  private static final double MIN_CREDIBLE_SPEED;
+
+  private static final double MAX_CREDIBLE_SPEED;
+
+  private static final double STEP_DISTANCE;
+
+  private static final double MAX_PATH_DISTANCE;
+
+  private static final int WALL_DEPTH_STOP;
+
+  private static final double SELF_HIT_EXPAND;
+
+  private static final long BELL_INTERVAL_MS;
+
+  private static final int FILL_COLOR;
+
+  private static final java.util.Map<java.lang.Integer, com.chuckegg.hytrackhud.KnifeTracker$Track> TRACKS;
+
+  private static long TICK;
+
+  private static long lastEntityScanTick;
+
+  private static final java.util.List<net.minecraft.class_1531> cachedKnifeEntities;
+
+  private com.chuckegg.hytrackhud.KnifeTracker();
+    Code:
+       0: aload_0
+       1: invokespecial #79                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void tick(net.minecraft.class_310);
+    Code:
+       0: getstatic     #86                 // Field TICK:J
+       3: lconst_1
+       4: ladd
+       5: putstatic     #86                 // Field TICK:J
+       8: getstatic     #92                 // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+      11: ifeq          34
+      14: getstatic     #95                 // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeTrackEnabled:Z
+      17: ifeq          34
+      20: aload_0
+      21: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      24: ifnull        34
+      27: aload_0
+      28: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      31: ifnonnull     43
+      34: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+      37: invokeinterface #110,  1          // InterfaceMethod java/util/Map.clear:()V
+      42: return
+      43: new           #112                // class java/util/HashSet
+      46: dup
+      47: invokespecial #113                // Method java/util/HashSet."<init>":()V
+      50: astore_1
+      51: getstatic     #86                 // Field TICK:J
+      54: getstatic     #115                // Field lastEntityScanTick:J
+      57: lsub
+      58: ldc2_w        #116                // long 10l
+      61: lcmp
+      62: ifge          76
+      65: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+      68: invokeinterface #121,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+      73: ifeq          160
+      76: getstatic     #125                // Field cachedKnifeEntities:Ljava/util/List;
+      79: invokeinterface #128,  1          // InterfaceMethod java/util/List.clear:()V
+      84: aload_0
+      85: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      88: invokevirtual #134                // Method net/minecraft/class_638.method_18112:()Ljava/lang/Iterable;
+      91: invokeinterface #140,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      96: astore_2
+      97: aload_2
+      98: invokeinterface #145,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     103: ifeq          154
+     106: aload_2
+     107: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     112: checkcast     #151                // class net/minecraft/class_1297
+     115: astore_3
+     116: aload_3
+     117: instanceof    #153                // class net/minecraft/class_1531
+     120: ifeq          151
+     123: aload_3
+     124: checkcast     #153                // class net/minecraft/class_1531
+     127: astore        4
+     129: aload         4
+     131: invokevirtual #157                // Method net/minecraft/class_1531.method_6047:()Lnet/minecraft/class_1799;
+     134: invokevirtual #162                // Method net/minecraft/class_1799.method_7960:()Z
+     137: ifne          151
+     140: getstatic     #125                // Field cachedKnifeEntities:Ljava/util/List;
+     143: aload         4
+     145: invokeinterface #166,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     150: pop
+     151: goto          97
+     154: getstatic     #86                 // Field TICK:J
+     157: putstatic     #115                // Field lastEntityScanTick:J
+     160: getstatic     #125                // Field cachedKnifeEntities:Ljava/util/List;
+     163: invokeinterface #167,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     168: astore_2
+     169: aload_2
+     170: invokeinterface #145,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     175: ifeq          621
+     178: aload_2
+     179: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     184: checkcast     #151                // class net/minecraft/class_1297
+     187: astore_3
+     188: aload_1
+     189: aload_3
+     190: invokevirtual #171                // Method net/minecraft/class_1297.method_5628:()I
+     193: invokestatic  #177                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     196: invokeinterface #178,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     201: pop
+     202: aload_3
+     203: invokevirtual #171                // Method net/minecraft/class_1297.method_5628:()I
+     206: istore        4
+     208: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+     211: iload         4
+     213: invokestatic  #177                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     216: invokeinterface #182,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+     221: checkcast     #7                  // class com/chuckegg/hytrackhud/KnifeTracker$Track
+     224: astore        5
+     226: aload_3
+     227: invokevirtual #186                // Method net/minecraft/class_1297.method_23317:()D
+     230: dstore        6
+     232: aload_3
+     233: invokevirtual #189                // Method net/minecraft/class_1297.method_23318:()D
+     236: dstore        8
+     238: aload_3
+     239: invokevirtual #192                // Method net/minecraft/class_1297.method_23321:()D
+     242: dstore        10
+     244: aload_3
+     245: invokevirtual #196                // Method net/minecraft/class_1297.method_5829:()Lnet/minecraft/class_238;
+     248: astore        12
+     250: aload         12
+     252: getfield      #201                // Field net/minecraft/class_238.field_1320:D
+     255: aload         12
+     257: getfield      #204                // Field net/minecraft/class_238.field_1323:D
+     260: dsub
+     261: ldc2_w        #49                 // double 0.5d
+     264: dmul
+     265: dstore        13
+     267: aload         12
+     269: getfield      #207                // Field net/minecraft/class_238.field_1325:D
+     272: aload         12
+     274: getfield      #210                // Field net/minecraft/class_238.field_1322:D
+     277: dsub
+     278: dstore        15
+     280: aload         5
+     282: ifnonnull     356
+     285: new           #7                  // class com/chuckegg/hytrackhud/KnifeTracker$Track
+     288: dup
+     289: invokespecial #211                // Method com/chuckegg/hytrackhud/KnifeTracker$Track."<init>":()V
+     292: astore        5
+     294: aload         5
+     296: iload         4
+     298: putfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+     301: aload         5
+     303: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+     306: iconst_4
+     307: newarray       double
+     309: dup
+     310: iconst_0
+     311: getstatic     #86                 // Field TICK:J
+     314: l2d
+     315: dastore
+     316: dup
+     317: iconst_1
+     318: dload         6
+     320: dastore
+     321: dup
+     322: iconst_2
+     323: dload         8
+     325: dastore
+     326: dup
+     327: iconst_3
+     328: dload         10
+     330: dastore
+     331: invokeinterface #166,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     336: pop
+     337: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+     340: iload         4
+     342: invokestatic  #177                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     345: aload         5
+     347: invokeinterface #221,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     352: pop
+     353: goto          169
+     356: dload         13
+     358: ldc2_w        #222                // double 1.0E-4d
+     361: dcmpl
+     362: ifle          388
+     365: dload         15
+     367: ldc2_w        #222                // double 1.0E-4d
+     370: dcmpl
+     371: ifle          388
+     374: aload         5
+     376: dload         13
+     378: putfield      #226                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHalfWidth:D
+     381: aload         5
+     383: dload         15
+     385: putfield      #229                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHeight:D
+     388: aload         5
+     390: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+     393: aload         5
+     395: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+     398: invokeinterface #232,  1          // InterfaceMethod java/util/List.size:()I
+     403: iconst_1
+     404: isub
+     405: invokeinterface #235,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     410: checkcast     #237                // class "[D"
+     413: astore        17
+     415: dload         6
+     417: aload         17
+     419: iconst_1
+     420: daload
+     421: dsub
+     422: dstore        18
+     424: dload         8
+     426: aload         17
+     428: iconst_2
+     429: daload
+     430: dsub
+     431: dstore        20
+     433: dload         10
+     435: aload         17
+     437: iconst_3
+     438: daload
+     439: dsub
+     440: dstore        22
+     442: dload         18
+     444: dload         18
+     446: dmul
+     447: dload         20
+     449: dload         20
+     451: dmul
+     452: dadd
+     453: dload         22
+     455: dload         22
+     457: dmul
+     458: dadd
+     459: invokestatic  #243                // Method java/lang/Math.sqrt:(D)D
+     462: dstore        24
+     464: dload         24
+     466: ldc2_w        #45                 // double 0.05d
+     469: dcmpg
+     470: ifge          510
+     473: aload         5
+     475: dup
+     476: getfield      #246                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.stillTicks:I
+     479: iconst_1
+     480: iadd
+     481: putfield      #246                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.stillTicks:I
+     484: aload         5
+     486: getfield      #246                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.stillTicks:I
+     489: iconst_2
+     490: if_icmplt     169
+     493: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+     496: iload         4
+     498: invokestatic  #177                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     501: invokeinterface #249,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+     506: pop
+     507: goto          169
+     510: aload         5
+     512: iconst_0
+     513: putfield      #246                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.stillTicks:I
+     516: aload         5
+     518: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+     521: iconst_4
+     522: newarray       double
+     524: dup
+     525: iconst_0
+     526: getstatic     #86                 // Field TICK:J
+     529: l2d
+     530: dastore
+     531: dup
+     532: iconst_1
+     533: dload         6
+     535: dastore
+     536: dup
+     537: iconst_2
+     538: dload         8
+     540: dastore
+     541: dup
+     542: iconst_3
+     543: dload         10
+     545: dastore
+     546: invokeinterface #166,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     551: pop
+     552: aload         5
+     554: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+     557: invokeinterface #232,  1          // InterfaceMethod java/util/List.size:()I
+     562: bipush        8
+     564: if_icmple     582
+     567: aload         5
+     569: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+     572: iconst_0
+     573: invokeinterface #251,  2          // InterfaceMethod java/util/List.remove:(I)Ljava/lang/Object;
+     578: pop
+     579: goto          552
+     582: aload         5
+     584: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+     587: invokeinterface #232,  1          // InterfaceMethod java/util/List.size:()I
+     592: iconst_2
+     593: if_icmplt     618
+     596: getstatic     #86                 // Field TICK:J
+     599: aload         5
+     601: getfield      #254                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.lastPredictTick:J
+     604: lsub
+     605: ldc2_w        #255                // long 3l
+     608: lcmp
+     609: iflt          618
+     612: aload         5
+     614: aload_0
+     615: invokestatic  #260                // Method hytrack$predict:(Lcom/chuckegg/hytrackhud/KnifeTracker$Track;Lnet/minecraft/class_310;)V
+     618: goto          169
+     621: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+     624: invokeinterface #264,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+     629: invokeinterface #265,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     634: astore_2
+     635: aload_2
+     636: invokeinterface #145,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     641: ifeq          676
+     644: aload_1
+     645: aload_2
+     646: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     651: checkcast     #10                 // class java/util/Map$Entry
+     654: invokeinterface #268,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+     659: invokeinterface #271,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     664: ifne          635
+     667: aload_2
+     668: invokeinterface #273,  1          // InterfaceMethod java/util/Iterator.remove:()V
+     673: goto          635
+     676: aload_0
+     677: invokestatic  #276                // Method hytrack$ringBells:(Lnet/minecraft/class_310;)V
+     680: return
+
+  public static double closestKnifeDistance(net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+       4: ifnull        14
+       7: aload_0
+       8: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      11: ifnonnull     18
+      14: ldc2_w        #37                 // double -1.0d
+      17: dreturn
+      18: new           #305                // class net/minecraft/class_243
+      21: dup
+      22: aload_0
+      23: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      26: invokevirtual #308                // Method net/minecraft/class_746.method_23317:()D
+      29: aload_0
+      30: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      33: invokevirtual #309                // Method net/minecraft/class_746.method_23318:()D
+      36: aload_0
+      37: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      40: invokevirtual #310                // Method net/minecraft/class_746.method_23321:()D
+      43: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+      46: astore_1
+      47: ldc2_w        #314                // double 1.7976931348623157E308d
+      50: dstore_2
+      51: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+      54: invokeinterface #319,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      59: invokeinterface #322,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      64: astore        4
+      66: aload         4
+      68: invokeinterface #145,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      73: ifeq          155
+      76: aload         4
+      78: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      83: checkcast     #7                  // class com/chuckegg/hytrackhud/KnifeTracker$Track
+      86: astore        5
+      88: aload_0
+      89: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      92: aload         5
+      94: getfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+      97: invokevirtual #326                // Method net/minecraft/class_638.method_8469:(I)Lnet/minecraft/class_1297;
+     100: astore        6
+     102: aload         6
+     104: ifnonnull     110
+     107: goto          66
+     110: new           #305                // class net/minecraft/class_243
+     113: dup
+     114: aload         6
+     116: invokevirtual #186                // Method net/minecraft/class_1297.method_23317:()D
+     119: aload         6
+     121: invokevirtual #189                // Method net/minecraft/class_1297.method_23318:()D
+     124: aload         6
+     126: invokevirtual #192                // Method net/minecraft/class_1297.method_23321:()D
+     129: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+     132: astore        7
+     134: aload         7
+     136: aload_1
+     137: invokevirtual #330                // Method net/minecraft/class_243.method_1022:(Lnet/minecraft/class_243;)D
+     140: dstore        8
+     142: dload         8
+     144: dload_2
+     145: dcmpg
+     146: ifge          152
+     149: dload         8
+     151: dstore_2
+     152: goto          66
+     155: dload_2
+     156: ldc2_w        #314                // double 1.7976931348623157E308d
+     159: dcmpl
+     160: ifne          169
+     163: ldc2_w        #37                 // double -1.0d
+     166: goto          170
+     169: dload_2
+     170: dreturn
+
+  public static double closestApproachingKnifeDistance(net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+       4: ifnull        14
+       7: aload_0
+       8: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      11: ifnonnull     18
+      14: ldc2_w        #37                 // double -1.0d
+      17: dreturn
+      18: new           #305                // class net/minecraft/class_243
+      21: dup
+      22: aload_0
+      23: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      26: invokevirtual #308                // Method net/minecraft/class_746.method_23317:()D
+      29: aload_0
+      30: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      33: invokevirtual #309                // Method net/minecraft/class_746.method_23318:()D
+      36: aload_0
+      37: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      40: invokevirtual #310                // Method net/minecraft/class_746.method_23321:()D
+      43: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+      46: astore_1
+      47: ldc2_w        #314                // double 1.7976931348623157E308d
+      50: dstore_2
+      51: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+      54: invokeinterface #319,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      59: invokeinterface #322,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      64: astore        4
+      66: aload         4
+      68: invokeinterface #145,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      73: ifeq          186
+      76: aload         4
+      78: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      83: checkcast     #7                  // class com/chuckegg/hytrackhud/KnifeTracker$Track
+      86: astore        5
+      88: aload         5
+      90: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+      93: invokeinterface #232,  1          // InterfaceMethod java/util/List.size:()I
+      98: iconst_2
+      99: if_icmpge     105
+     102: goto          66
+     105: aload_0
+     106: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+     109: aload         5
+     111: getfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+     114: invokevirtual #326                // Method net/minecraft/class_638.method_8469:(I)Lnet/minecraft/class_1297;
+     117: astore        6
+     119: aload         6
+     121: ifnonnull     127
+     124: goto          66
+     127: new           #305                // class net/minecraft/class_243
+     130: dup
+     131: aload         6
+     133: invokevirtual #186                // Method net/minecraft/class_1297.method_23317:()D
+     136: aload         6
+     138: invokevirtual #189                // Method net/minecraft/class_1297.method_23318:()D
+     141: aload         6
+     143: invokevirtual #192                // Method net/minecraft/class_1297.method_23321:()D
+     146: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+     149: astore        7
+     151: aload         7
+     153: aload_1
+     154: invokevirtual #330                // Method net/minecraft/class_243.method_1022:(Lnet/minecraft/class_243;)D
+     157: dstore        8
+     159: dload         8
+     161: dload_2
+     162: dcmpl
+     163: iflt          169
+     166: goto          66
+     169: aload         5
+     171: getfield      #339                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.inDanger:Z
+     174: ifne          180
+     177: goto          66
+     180: dload         8
+     182: dstore_2
+     183: goto          66
+     186: dload_2
+     187: ldc2_w        #314                // double 1.7976931348623157E308d
+     190: dcmpl
+     191: ifne          200
+     194: ldc2_w        #37                 // double -1.0d
+     197: goto          201
+     200: dload_2
+     201: dreturn
+
+  private static void hytrack$predict(com.chuckegg.hytrackhud.KnifeTracker$Track, net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getstatic     #86                 // Field TICK:J
+       4: putfield      #254                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.lastPredictTick:J
+       7: aload_0
+       8: getfield      #217                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.samples:Ljava/util/List;
+      11: astore_2
+      12: aload_2
+      13: aload_2
+      14: invokeinterface #232,  1          // InterfaceMethod java/util/List.size:()I
+      19: iconst_1
+      20: isub
+      21: invokeinterface #235,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      26: checkcast     #237                // class "[D"
+      29: astore_3
+      30: aload_2
+      31: aload_2
+      32: invokeinterface #232,  1          // InterfaceMethod java/util/List.size:()I
+      37: iconst_2
+      38: isub
+      39: invokeinterface #235,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      44: checkcast     #237                // class "[D"
+      47: astore        4
+      49: aload_3
+      50: iconst_0
+      51: daload
+      52: aload         4
+      54: iconst_0
+      55: daload
+      56: dsub
+      57: dstore        5
+      59: dload         5
+      61: ldc2_w        #341                // double 1.0E-6d
+      64: dcmpg
+      65: ifge          69
+      68: return
+      69: new           #305                // class net/minecraft/class_243
+      72: dup
+      73: aload_3
+      74: iconst_1
+      75: daload
+      76: aload         4
+      78: iconst_1
+      79: daload
+      80: dsub
+      81: dload         5
+      83: ddiv
+      84: aload_3
+      85: iconst_2
+      86: daload
+      87: aload         4
+      89: iconst_2
+      90: daload
+      91: dsub
+      92: dload         5
+      94: ddiv
+      95: aload_3
+      96: iconst_3
+      97: daload
+      98: aload         4
+     100: iconst_3
+     101: daload
+     102: dsub
+     103: dload         5
+     105: ddiv
+     106: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+     109: astore        7
+     111: aload         7
+     113: invokevirtual #345                // Method net/minecraft/class_243.method_1033:()D
+     116: dstore        8
+     118: dload         8
+     120: ldc2_w        #49                 // double 0.5d
+     123: dcmpg
+     124: iflt          136
+     127: dload         8
+     129: ldc2_w        #52                 // double 6.0d
+     132: dcmpl
+     133: ifle          142
+     136: aload_0
+     137: iconst_0
+     138: putfield      #339                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.inDanger:Z
+     141: return
+     142: aload         7
+     144: dconst_1
+     145: dload         8
+     147: ddiv
+     148: invokevirtual #349                // Method net/minecraft/class_243.method_1021:(D)Lnet/minecraft/class_243;
+     151: astore        10
+     153: new           #305                // class net/minecraft/class_243
+     156: dup
+     157: aload_3
+     158: iconst_1
+     159: daload
+     160: aload_3
+     161: iconst_2
+     162: daload
+     163: aload_3
+     164: iconst_3
+     165: daload
+     166: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+     169: astore        11
+     171: aload         11
+     173: astore        12
+     175: aload_1
+     176: invokestatic  #353                // Method hytrack$lateralShift:(Lnet/minecraft/class_310;)Lnet/minecraft/class_243;
+     179: astore        13
+     181: aload         11
+     183: aload         13
+     185: invokevirtual #357                // Method net/minecraft/class_243.method_1019:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     188: astore        11
+     190: aload_1
+     191: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+     194: astore        14
+     196: aload_1
+     197: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+     200: invokevirtual #358                // Method net/minecraft/class_746.method_5829:()Lnet/minecraft/class_238;
+     203: ldc2_w        #60                 // double 0.1d
+     206: invokevirtual #362                // Method net/minecraft/class_238.method_1014:(D)Lnet/minecraft/class_238;
+     209: astore        15
+     211: new           #112                // class java/util/HashSet
+     214: dup
+     215: invokespecial #113                // Method java/util/HashSet."<init>":()V
+     218: astore        16
+     220: aload         11
+     222: astore        17
+     224: iconst_0
+     225: istore        18
+     227: ldc2_w        #49                 // double 0.5d
+     230: dstore        19
+     232: dload         19
+     234: ldc2_w        #56                 // double 40.0d
+     237: dcmpg
+     238: ifgt          443
+     241: aload         11
+     243: aload         10
+     245: dload         19
+     247: invokevirtual #349                // Method net/minecraft/class_243.method_1021:(D)Lnet/minecraft/class_243;
+     250: invokevirtual #357                // Method net/minecraft/class_243.method_1019:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     253: astore        21
+     255: new           #198                // class net/minecraft/class_238
+     258: dup
+     259: aload         21
+     261: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     264: aload_0
+     265: getfield      #226                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHalfWidth:D
+     268: dsub
+     269: aload         21
+     271: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     274: aload         21
+     276: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     279: aload_0
+     280: getfield      #226                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHalfWidth:D
+     283: dsub
+     284: aload         21
+     286: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     289: aload_0
+     290: getfield      #226                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHalfWidth:D
+     293: dadd
+     294: aload         21
+     296: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     299: aload_0
+     300: getfield      #229                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHeight:D
+     303: dadd
+     304: aload         21
+     306: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     309: aload_0
+     310: getfield      #226                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHalfWidth:D
+     313: dadd
+     314: invokespecial #376                // Method net/minecraft/class_238."<init>":(DDDDDD)V
+     317: astore        22
+     319: aload         22
+     321: aload         15
+     323: invokevirtual #380                // Method net/minecraft/class_238.method_994:(Lnet/minecraft/class_238;)Z
+     326: ifeq          332
+     329: iconst_1
+     330: istore        18
+     332: aload         21
+     334: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     337: aload         21
+     339: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     342: aload_0
+     343: getfield      #229                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHeight:D
+     346: ldc2_w        #49                 // double 0.5d
+     349: dmul
+     350: dadd
+     351: aload         21
+     353: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     356: invokestatic  #386                // Method net/minecraft/class_2338.method_49637:(DDD)Lnet/minecraft/class_2338;
+     359: astore        23
+     361: aload         14
+     363: aload         23
+     365: invokevirtual #390                // Method net/minecraft/class_1937.method_8320:(Lnet/minecraft/class_2338;)Lnet/minecraft/class_2680;
+     368: aload         14
+     370: aload         23
+     372: invokevirtual #396                // Method net/minecraft/class_2680.method_26234:(Lnet/minecraft/class_1922;Lnet/minecraft/class_2338;)Z
+     375: ifeq          406
+     378: aload         16
+     380: aload         23
+     382: invokeinterface #178,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     387: pop
+     388: aload         16
+     390: invokeinterface #397,  1          // InterfaceMethod java/util/Set.size:()I
+     395: iconst_2
+     396: if_icmplt     406
+     399: aload         21
+     401: astore        17
+     403: goto          443
+     406: aload         21
+     408: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     411: aload         14
+     413: invokevirtual #400                // Method net/minecraft/class_1937.method_31607:()I
+     416: i2d
+     417: dcmpg
+     418: ifge          428
+     421: aload         21
+     423: astore        17
+     425: goto          443
+     428: aload         21
+     430: astore        17
+     432: dload         19
+     434: ldc2_w        #49                 // double 0.5d
+     437: dadd
+     438: dstore        19
+     440: goto          232
+     443: aload_0
+     444: aload         12
+     446: putfield      #403                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.pathStart:Lnet/minecraft/class_243;
+     449: aload_0
+     450: aload         17
+     452: aload         13
+     454: invokevirtual #406                // Method net/minecraft/class_243.method_1020:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     457: putfield      #409                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.pathEnd:Lnet/minecraft/class_243;
+     460: aload_0
+     461: iload         18
+     463: putfield      #339                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.inDanger:Z
+     466: aload_0
+     467: getfield      #412                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.firstPredictLogged:Z
+     470: ifne          526
+     473: aload_0
+     474: iconst_1
+     475: putfield      #412                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.firstPredictLogged:Z
+     478: aload_0
+     479: getfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+     482: invokedynamic #424,  0            // InvokeDynamic #0:makeConcatWithConstants:(I)Ljava/lang/String;
+     487: aload_0
+     488: getfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+     491: getstatic     #86                 // Field TICK:J
+     494: aload_2
+     495: invokeinterface #232,  1          // InterfaceMethod java/util/List.size:()I
+     500: ldc_w         #426                // String %.2f
+     503: iconst_1
+     504: anewarray     #4                  // class java/lang/Object
+     507: dup
+     508: iconst_0
+     509: dload         8
+     511: invokestatic  #431                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     514: aastore
+     515: invokestatic  #437                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     518: invokedynamic #442,  0            // InvokeDynamic #1:makeConcatWithConstants:(IJILjava/lang/String;)Ljava/lang/String;
+     523: invokestatic  #448                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     526: ldc_w         #450                // String knife_path
+     529: aload_0
+     530: getfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+     533: ldc_w         #426                // String %.2f
+     536: iconst_1
+     537: anewarray     #4                  // class java/lang/Object
+     540: dup
+     541: iconst_0
+     542: dload         8
+     544: invokestatic  #431                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     547: aastore
+     548: invokestatic  #437                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     551: ldc_w         #452                // String %.1f
+     554: iconst_1
+     555: anewarray     #4                  // class java/lang/Object
+     558: dup
+     559: iconst_0
+     560: aload         11
+     562: aload         17
+     564: invokevirtual #330                // Method net/minecraft/class_243.method_1022:(Lnet/minecraft/class_243;)D
+     567: invokestatic  #431                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     570: aastore
+     571: invokestatic  #437                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+     574: iload         18
+     576: invokedynamic #457,  0            // InvokeDynamic #2:makeConcatWithConstants:(ILjava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;
+     581: invokestatic  #448                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     584: return
+
+  private static void hytrack$ringBells(net.minecraft.class_310);
+    Code:
+       0: getstatic     #481                // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeAlertEnabled:Z
+       3: ifne          7
+       6: return
+       7: getstatic     #484                // Field com/chuckegg/hytrackhud/HyTrackConfig.infectionMode:Z
+      10: ifeq          22
+      13: aload_0
+      14: invokestatic  #490                // Method com/chuckegg/hytrackhud/MurdererFinder.getSelfRole:(Lnet/minecraft/class_310;)I
+      17: iconst_2
+      18: if_icmpeq     22
+      21: return
+      22: invokestatic  #496                // Method java/lang/System.currentTimeMillis:()J
+      25: lstore_1
+      26: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+      29: invokeinterface #319,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      34: invokeinterface #322,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      39: astore_3
+      40: aload_3
+      41: invokeinterface #145,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      46: ifeq          135
+      49: aload_3
+      50: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      55: checkcast     #7                  // class com/chuckegg/hytrackhud/KnifeTracker$Track
+      58: astore        4
+      60: aload         4
+      62: getfield      #339                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.inDanger:Z
+      65: ifne          71
+      68: goto          40
+      71: lload_1
+      72: aload         4
+      74: getfield      #499                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.lastBellTime:J
+      77: lsub
+      78: ldc2_w        #64                 // long 130l
+      81: lcmp
+      82: ifge          88
+      85: goto          40
+      88: aload         4
+      90: lload_1
+      91: putfield      #499                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.lastBellTime:J
+      94: ldc_w         #501                // String knife_alert
+      97: aload         4
+      99: getfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+     102: invokedynamic #504,  0            // InvokeDynamic #3:makeConcatWithConstants:(I)Ljava/lang/String;
+     107: invokestatic  #448                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     110: aload_0
+     111: invokevirtual #508                // Method net/minecraft/class_310.method_1483:()Lnet/minecraft/class_1144;
+     114: getstatic     #514                // Field net/minecraft/class_3417.field_14793:Lnet/minecraft/class_6880$class_6883;
+     117: invokevirtual #517                // Method net/minecraft/class_6880$class_6883.comp_349:()Ljava/lang/Object;
+     120: checkcast     #519                // class net/minecraft/class_3414
+     123: fconst_2
+     124: fconst_1
+     125: invokestatic  #525                // Method net/minecraft/class_1109.method_4757:(Lnet/minecraft/class_3414;FF)Lnet/minecraft/class_1109;
+     128: invokevirtual #531                // Method net/minecraft/class_1144.method_4873:(Lnet/minecraft/class_1113;)Lnet/minecraft/class_1140$class_11518;
+     131: pop
+     132: goto          40
+     135: return
+
+  private static net.minecraft.class_243 hytrack$lateralShift(net.minecraft.class_310);
+    Code:
+       0: aload_0
+       1: getfield      #536                // Field net/minecraft/class_310.field_1773:Lnet/minecraft/class_757;
+       4: invokevirtual #542                // Method net/minecraft/class_757.method_19418:()Lnet/minecraft/class_4184;
+       7: astore_1
+       8: new           #544                // class org/joml/Vector3f
+      11: dup
+      12: fconst_1
+      13: fconst_0
+      14: fconst_0
+      15: invokespecial #547                // Method org/joml/Vector3f."<init>":(FFF)V
+      18: aload_1
+      19: invokevirtual #553                // Method net/minecraft/class_4184.method_23767:()Lorg/joml/Quaternionf;
+      22: invokevirtual #557                // Method org/joml/Vector3f.rotate:(Lorg/joml/Quaternionfc;)Lorg/joml/Vector3f;
+      25: astore_2
+      26: new           #305                // class net/minecraft/class_243
+      29: dup
+      30: aload_2
+      31: getfield      #560                // Field org/joml/Vector3f.x:F
+      34: f2d
+      35: dconst_0
+      36: aload_2
+      37: getfield      #562                // Field org/joml/Vector3f.z:F
+      40: f2d
+      41: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+      44: astore_3
+      45: aload_3
+      46: invokevirtual #565                // Method net/minecraft/class_243.method_1027:()D
+      49: ldc2_w        #566                // double 1.0E-8d
+      52: dcmpg
+      53: ifge          60
+      56: getstatic     #570                // Field net/minecraft/class_243.field_1353:Lnet/minecraft/class_243;
+      59: areturn
+      60: aload_3
+      61: invokevirtual #574                // Method net/minecraft/class_243.method_1029:()Lnet/minecraft/class_243;
+      64: ldc2_w        #37                 // double -1.0d
+      67: invokevirtual #349                // Method net/minecraft/class_243.method_1021:(D)Lnet/minecraft/class_243;
+      70: areturn
+
+  public static void render(net.minecraft.class_332);
+    Code:
+       0: invokestatic  #586                // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+       3: astore_1
+       4: getstatic     #92                 // Field com/chuckegg/hytrackhud/HyTrackConfig.murdererFinderEnabled:Z
+       7: ifeq          16
+      10: getstatic     #95                 // Field com/chuckegg/hytrackhud/HyTrackConfig.knifeTrackEnabled:Z
+      13: ifne          17
+      16: return
+      17: aload_1
+      18: getfield      #101                // Field net/minecraft/class_310.field_1724:Lnet/minecraft/class_746;
+      21: ifnull        31
+      24: aload_1
+      25: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      28: ifnonnull     32
+      31: return
+      32: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+      35: invokeinterface #121,  1          // InterfaceMethod java/util/Map.isEmpty:()Z
+      40: ifeq          44
+      43: return
+      44: aload_1
+      45: getfield      #536                // Field net/minecraft/class_310.field_1773:Lnet/minecraft/class_757;
+      48: invokevirtual #542                // Method net/minecraft/class_757.method_19418:()Lnet/minecraft/class_4184;
+      51: astore_2
+      52: aload_2
+      53: invokevirtual #589                // Method net/minecraft/class_4184.method_71156:()Lnet/minecraft/class_243;
+      56: astore_3
+      57: new           #591                // class org/joml/Quaternionf
+      60: dup
+      61: aload_2
+      62: invokevirtual #553                // Method net/minecraft/class_4184.method_23767:()Lorg/joml/Quaternionf;
+      65: invokespecial #594                // Method org/joml/Quaternionf."<init>":(Lorg/joml/Quaternionfc;)V
+      68: invokevirtual #597                // Method org/joml/Quaternionf.conjugate:()Lorg/joml/Quaternionf;
+      71: astore        4
+      73: invokestatic  #603                // Method com/chuckegg/hytrackhud/ProjectionCapture.tanHalfFov:()F
+      76: fstore        5
+      78: fload         5
+      80: ldc_w         #604                // float 1.0E-4f
+      83: fcmpg
+      84: ifgt          88
+      87: return
+      88: fconst_1
+      89: fload         5
+      91: fdiv
+      92: fstore        6
+      94: aload_0
+      95: invokevirtual #609                // Method net/minecraft/class_332.method_51421:()I
+      98: istore        7
+     100: aload_0
+     101: invokevirtual #612                // Method net/minecraft/class_332.method_51443:()I
+     104: istore        8
+     106: iload         7
+     108: ifle          116
+     111: iload         8
+     113: ifgt          117
+     116: return
+     117: iload         7
+     119: iload         8
+     121: invokestatic  #616                // Method com/chuckegg/hytrackhud/ProjectionCapture.aspect:(II)F
+     124: fstore        9
+     126: ldc_w         #617                // int -16777216
+     129: invokestatic  #620                // Method com/chuckegg/hytrackhud/HyTrackConfig.getOutlineMurderer:()I
+     132: ior
+     133: istore        10
+     135: aload_1
+     136: invokevirtual #624                // Method net/minecraft/class_310.method_61966:()Lnet/minecraft/class_9779;
+     139: iconst_0
+     140: invokeinterface #630,  2          // InterfaceMethod net/minecraft/class_9779.method_60637:(Z)F
+     145: fstore        11
+     147: getstatic     #107                // Field TRACKS:Ljava/util/Map;
+     150: invokeinterface #319,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+     155: invokeinterface #322,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+     160: astore        12
+     162: aload         12
+     164: invokeinterface #145,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     169: ifeq          318
+     172: aload         12
+     174: invokeinterface #149,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     179: checkcast     #7                  // class com/chuckegg/hytrackhud/KnifeTracker$Track
+     182: astore        13
+     184: aload         13
+     186: getfield      #403                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.pathStart:Lnet/minecraft/class_243;
+     189: ifnull        162
+     192: aload         13
+     194: getfield      #409                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.pathEnd:Lnet/minecraft/class_243;
+     197: ifnonnull     203
+     200: goto          162
+     203: aload         13
+     205: getfield      #403                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.pathStart:Lnet/minecraft/class_243;
+     208: astore        14
+     210: aload         13
+     212: getfield      #409                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.pathEnd:Lnet/minecraft/class_243;
+     215: astore        15
+     217: aload_1
+     218: getfield      #105                // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+     221: aload         13
+     223: getfield      #214                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.entityId:I
+     226: invokevirtual #326                // Method net/minecraft/class_638.method_8469:(I)Lnet/minecraft/class_1297;
+     229: astore        16
+     231: aload         16
+     233: ifnull        268
+     236: aload         16
+     238: fload         11
+     240: invokevirtual #634                // Method net/minecraft/class_1297.method_30950:(F)Lnet/minecraft/class_243;
+     243: aload         14
+     245: invokevirtual #406                // Method net/minecraft/class_243.method_1020:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     248: astore        17
+     250: aload         14
+     252: aload         17
+     254: invokevirtual #357                // Method net/minecraft/class_243.method_1019:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     257: astore        14
+     259: aload         15
+     261: aload         17
+     263: invokevirtual #357                // Method net/minecraft/class_243.method_1019:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     266: astore        15
+     268: aload_1
+     269: invokestatic  #353                // Method hytrack$lateralShift:(Lnet/minecraft/class_310;)Lnet/minecraft/class_243;
+     272: astore        17
+     274: aload         14
+     276: aload         17
+     278: invokevirtual #357                // Method net/minecraft/class_243.method_1019:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     281: astore        14
+     283: aload         15
+     285: aload         17
+     287: invokevirtual #357                // Method net/minecraft/class_243.method_1019:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+     290: astore        15
+     292: aload_0
+     293: aload         13
+     295: aload         14
+     297: aload         15
+     299: iload         10
+     301: aload_3
+     302: aload         4
+     304: fload         6
+     306: fload         9
+     308: iload         7
+     310: iload         8
+     312: invokestatic  #638                // Method hytrack$drawPathBox:(Lnet/minecraft/class_332;Lcom/chuckegg/hytrackhud/KnifeTracker$Track;Lnet/minecraft/class_243;Lnet/minecraft/class_243;ILnet/minecraft/class_243;Lorg/joml/Quaternionf;FFII)V
+     315: goto          162
+     318: return
+
+  private static void hytrack$drawPathBox(net.minecraft.class_332, com.chuckegg.hytrackhud.KnifeTracker$Track, net.minecraft.class_243, net.minecraft.class_243, int, net.minecraft.class_243, org.joml.Quaternionf, float, float, int, int);
+    Code:
+       0: aload_1
+       1: getfield      #226                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHalfWidth:D
+       4: dstore        11
+       6: aload_1
+       7: getfield      #229                // Field com/chuckegg/hytrackhud/KnifeTracker$Track.boxHeight:D
+      10: dstore        13
+      12: aload_3
+      13: aload_2
+      14: invokevirtual #406                // Method net/minecraft/class_243.method_1020:(Lnet/minecraft/class_243;)Lnet/minecraft/class_243;
+      17: astore        15
+      19: new           #305                // class net/minecraft/class_243
+      22: dup
+      23: aload         15
+      25: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+      28: dneg
+      29: dconst_0
+      30: aload         15
+      32: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+      35: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+      38: astore        16
+      40: aload         16
+      42: invokevirtual #565                // Method net/minecraft/class_243.method_1027:()D
+      45: ldc2_w        #566                // double 1.0E-8d
+      48: dcmpg
+      49: ifge          67
+      52: new           #305                // class net/minecraft/class_243
+      55: dup
+      56: dconst_1
+      57: dconst_0
+      58: dconst_0
+      59: invokespecial #313                // Method net/minecraft/class_243."<init>":(DDD)V
+      62: astore        16
+      64: goto          74
+      67: aload         16
+      69: invokevirtual #574                // Method net/minecraft/class_243.method_1029:()Lnet/minecraft/class_243;
+      72: astore        16
+      74: aload         16
+      76: dload         11
+      78: invokevirtual #349                // Method net/minecraft/class_243.method_1021:(D)Lnet/minecraft/class_243;
+      81: astore        16
+      83: bipush        8
+      85: anewarray     #544                // class org/joml/Vector3f
+      88: astore        17
+      90: aload         17
+      92: iconst_0
+      93: aload_2
+      94: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+      97: aload         16
+      99: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     102: dsub
+     103: aload_2
+     104: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     107: aload_2
+     108: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     111: aload         16
+     113: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     116: dsub
+     117: aload         5
+     119: aload         6
+     121: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     124: aastore
+     125: aload         17
+     127: iconst_1
+     128: aload_2
+     129: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     132: aload         16
+     134: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     137: dadd
+     138: aload_2
+     139: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     142: aload_2
+     143: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     146: aload         16
+     148: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     151: dadd
+     152: aload         5
+     154: aload         6
+     156: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     159: aastore
+     160: aload         17
+     162: iconst_2
+     163: aload_2
+     164: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     167: aload         16
+     169: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     172: dsub
+     173: aload_2
+     174: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     177: dload         13
+     179: dadd
+     180: aload_2
+     181: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     184: aload         16
+     186: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     189: dsub
+     190: aload         5
+     192: aload         6
+     194: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     197: aastore
+     198: aload         17
+     200: iconst_3
+     201: aload_2
+     202: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     205: aload         16
+     207: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     210: dadd
+     211: aload_2
+     212: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     215: dload         13
+     217: dadd
+     218: aload_2
+     219: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     222: aload         16
+     224: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     227: dadd
+     228: aload         5
+     230: aload         6
+     232: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     235: aastore
+     236: aload         17
+     238: iconst_4
+     239: aload_3
+     240: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     243: aload         16
+     245: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     248: dsub
+     249: aload_3
+     250: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     253: aload_3
+     254: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     257: aload         16
+     259: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     262: dsub
+     263: aload         5
+     265: aload         6
+     267: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     270: aastore
+     271: aload         17
+     273: iconst_5
+     274: aload_3
+     275: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     278: aload         16
+     280: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     283: dadd
+     284: aload_3
+     285: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     288: aload_3
+     289: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     292: aload         16
+     294: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     297: dadd
+     298: aload         5
+     300: aload         6
+     302: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     305: aastore
+     306: aload         17
+     308: bipush        6
+     310: aload_3
+     311: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     314: aload         16
+     316: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     319: dsub
+     320: aload_3
+     321: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     324: dload         13
+     326: dadd
+     327: aload_3
+     328: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     331: aload         16
+     333: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     336: dsub
+     337: aload         5
+     339: aload         6
+     341: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     344: aastore
+     345: aload         17
+     347: bipush        7
+     349: aload_3
+     350: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     353: aload         16
+     355: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     358: dadd
+     359: aload_3
+     360: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     363: dload         13
+     365: dadd
+     366: aload_3
+     367: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     370: aload         16
+     372: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     375: dadd
+     376: aload         5
+     378: aload         6
+     380: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     383: aastore
+     384: bipush        8
+     386: anewarray     #657                // class "[F"
+     389: astore        18
+     391: iconst_0
+     392: istore        19
+     394: iload         19
+     396: bipush        8
+     398: if_icmpge     439
+     401: aload         17
+     403: iload         19
+     405: aaload
+     406: ifnonnull     412
+     409: goto          433
+     412: aload         18
+     414: iload         19
+     416: aload         17
+     418: iload         19
+     420: aaload
+     421: fload         7
+     423: fload         8
+     425: iload         9
+     427: iload         10
+     429: invokestatic  #665                // Method com/chuckegg/hytrackhud/BoxEspRenderer.project:(Lorg/joml/Vector3f;FFII)[F
+     432: aastore
+     433: iinc          19, 1
+     436: goto          394
+     439: aload_0
+     440: aload         18
+     442: iconst_0
+     443: aaload
+     444: aload         18
+     446: iconst_2
+     447: aaload
+     448: aload         18
+     450: bipush        6
+     452: aaload
+     453: aload         18
+     455: iconst_4
+     456: aaload
+     457: ldc           #67                 // int 1308557312
+     459: invokestatic  #669                // Method hytrack$fillQuad:(Lnet/minecraft/class_332;[F[F[F[FI)V
+     462: aload_0
+     463: aload         18
+     465: iconst_1
+     466: aaload
+     467: aload         18
+     469: iconst_3
+     470: aaload
+     471: aload         18
+     473: bipush        7
+     475: aaload
+     476: aload         18
+     478: iconst_5
+     479: aaload
+     480: ldc           #67                 // int 1308557312
+     482: invokestatic  #669                // Method hytrack$fillQuad:(Lnet/minecraft/class_332;[F[F[F[FI)V
+     485: aload_0
+     486: aload         18
+     488: iconst_2
+     489: aaload
+     490: aload         18
+     492: iconst_3
+     493: aaload
+     494: aload         18
+     496: bipush        7
+     498: aaload
+     499: aload         18
+     501: bipush        6
+     503: aaload
+     504: ldc           #67                 // int 1308557312
+     506: invokestatic  #669                // Method hytrack$fillQuad:(Lnet/minecraft/class_332;[F[F[F[FI)V
+     509: aload_0
+     510: aload         18
+     512: iconst_0
+     513: aaload
+     514: aload         18
+     516: iconst_1
+     517: aaload
+     518: aload         18
+     520: iconst_5
+     521: aaload
+     522: aload         18
+     524: iconst_4
+     525: aaload
+     526: ldc           #67                 // int 1308557312
+     528: invokestatic  #669                // Method hytrack$fillQuad:(Lnet/minecraft/class_332;[F[F[F[FI)V
+     531: aload_0
+     532: aload         18
+     534: iconst_0
+     535: aaload
+     536: aload         18
+     538: iconst_1
+     539: aaload
+     540: aload         18
+     542: iconst_3
+     543: aaload
+     544: aload         18
+     546: iconst_2
+     547: aaload
+     548: ldc           #67                 // int 1308557312
+     550: invokestatic  #669                // Method hytrack$fillQuad:(Lnet/minecraft/class_332;[F[F[F[FI)V
+     553: aload_0
+     554: aload         18
+     556: iconst_4
+     557: aaload
+     558: aload         18
+     560: iconst_5
+     561: aaload
+     562: aload         18
+     564: bipush        7
+     566: aaload
+     567: aload         18
+     569: bipush        6
+     571: aaload
+     572: ldc           #67                 // int 1308557312
+     574: invokestatic  #669                // Method hytrack$fillQuad:(Lnet/minecraft/class_332;[F[F[F[FI)V
+     577: aload_0
+     578: aload         17
+     580: iconst_0
+     581: aaload
+     582: aload         17
+     584: iconst_1
+     585: aaload
+     586: iload         4
+     588: fload         7
+     590: fload         8
+     592: iload         9
+     594: iload         10
+     596: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     599: aload_0
+     600: aload         17
+     602: iconst_1
+     603: aaload
+     604: aload         17
+     606: iconst_3
+     607: aaload
+     608: iload         4
+     610: fload         7
+     612: fload         8
+     614: iload         9
+     616: iload         10
+     618: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     621: aload_0
+     622: aload         17
+     624: iconst_3
+     625: aaload
+     626: aload         17
+     628: iconst_2
+     629: aaload
+     630: iload         4
+     632: fload         7
+     634: fload         8
+     636: iload         9
+     638: iload         10
+     640: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     643: aload_0
+     644: aload         17
+     646: iconst_2
+     647: aaload
+     648: aload         17
+     650: iconst_0
+     651: aaload
+     652: iload         4
+     654: fload         7
+     656: fload         8
+     658: iload         9
+     660: iload         10
+     662: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     665: aload_0
+     666: aload         17
+     668: iconst_4
+     669: aaload
+     670: aload         17
+     672: iconst_5
+     673: aaload
+     674: iload         4
+     676: fload         7
+     678: fload         8
+     680: iload         9
+     682: iload         10
+     684: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     687: aload_0
+     688: aload         17
+     690: iconst_5
+     691: aaload
+     692: aload         17
+     694: bipush        7
+     696: aaload
+     697: iload         4
+     699: fload         7
+     701: fload         8
+     703: iload         9
+     705: iload         10
+     707: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     710: aload_0
+     711: aload         17
+     713: bipush        7
+     715: aaload
+     716: aload         17
+     718: bipush        6
+     720: aaload
+     721: iload         4
+     723: fload         7
+     725: fload         8
+     727: iload         9
+     729: iload         10
+     731: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     734: aload_0
+     735: aload         17
+     737: bipush        6
+     739: aaload
+     740: aload         17
+     742: iconst_4
+     743: aaload
+     744: iload         4
+     746: fload         7
+     748: fload         8
+     750: iload         9
+     752: iload         10
+     754: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     757: aload_0
+     758: aload         17
+     760: iconst_0
+     761: aaload
+     762: aload         17
+     764: iconst_4
+     765: aaload
+     766: iload         4
+     768: fload         7
+     770: fload         8
+     772: iload         9
+     774: iload         10
+     776: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     779: aload_0
+     780: aload         17
+     782: iconst_1
+     783: aaload
+     784: aload         17
+     786: iconst_5
+     787: aaload
+     788: iload         4
+     790: fload         7
+     792: fload         8
+     794: iload         9
+     796: iload         10
+     798: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     801: aload_0
+     802: aload         17
+     804: iconst_2
+     805: aaload
+     806: aload         17
+     808: bipush        6
+     810: aaload
+     811: iload         4
+     813: fload         7
+     815: fload         8
+     817: iload         9
+     819: iload         10
+     821: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     824: aload_0
+     825: aload         17
+     827: iconst_3
+     828: aaload
+     829: aload         17
+     831: bipush        7
+     833: aaload
+     834: iload         4
+     836: fload         7
+     838: fload         8
+     840: iload         9
+     842: iload         10
+     844: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     847: aload_2
+     848: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     851: aload_2
+     852: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     855: dload         13
+     857: ldc2_w        #49                 // double 0.5d
+     860: dmul
+     861: dadd
+     862: aload_2
+     863: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     866: aload         5
+     868: aload         6
+     870: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     873: astore        19
+     875: aload_3
+     876: getfield      #367                // Field net/minecraft/class_243.field_1352:D
+     879: aload_3
+     880: getfield      #370                // Field net/minecraft/class_243.field_1351:D
+     883: dload         13
+     885: ldc2_w        #49                 // double 0.5d
+     888: dmul
+     889: dadd
+     890: aload_3
+     891: getfield      #373                // Field net/minecraft/class_243.field_1350:D
+     894: aload         5
+     896: aload         6
+     898: invokestatic  #655                // Method com/chuckegg/hytrackhud/BoxEspRenderer.toCamera:(DDDLnet/minecraft/class_243;Lorg/joml/Quaternionf;)Lorg/joml/Vector3f;
+     901: astore        20
+     903: aload_0
+     904: aload         19
+     906: aload         20
+     908: iload         4
+     910: fload         7
+     912: fload         8
+     914: iload         9
+     916: iload         10
+     918: invokestatic  #673                // Method com/chuckegg/hytrackhud/BoxEspRenderer.drawEdge:(Lnet/minecraft/class_332;Lorg/joml/Vector3f;Lorg/joml/Vector3f;IFFII)V
+     921: return
+
+  private static void hytrack$fillQuad(net.minecraft.class_332, float[], float[], float[], float[], int);
+    Code:
+       0: aload_1
+       1: ifnull        17
+       4: aload_2
+       5: ifnull        17
+       8: aload_3
+       9: ifnull        17
+      12: aload         4
+      14: ifnonnull     18
+      17: return
+      18: aload_1
+      19: iconst_1
+      20: faload
+      21: aload_2
+      22: iconst_1
+      23: faload
+      24: invokestatic  #689                // Method java/lang/Math.min:(FF)F
+      27: aload_3
+      28: iconst_1
+      29: faload
+      30: aload         4
+      32: iconst_1
+      33: faload
+      34: invokestatic  #689                // Method java/lang/Math.min:(FF)F
+      37: invokestatic  #689                // Method java/lang/Math.min:(FF)F
+      40: fstore        6
+      42: aload_1
+      43: iconst_1
+      44: faload
+      45: aload_2
+      46: iconst_1
+      47: faload
+      48: invokestatic  #692                // Method java/lang/Math.max:(FF)F
+      51: aload_3
+      52: iconst_1
+      53: faload
+      54: aload         4
+      56: iconst_1
+      57: faload
+      58: invokestatic  #692                // Method java/lang/Math.max:(FF)F
+      61: invokestatic  #692                // Method java/lang/Math.max:(FF)F
+      64: fstore        7
+      66: fload         6
+      68: f2d
+      69: invokestatic  #695                // Method java/lang/Math.floor:(D)D
+      72: d2i
+      73: istore        8
+      75: fload         7
+      77: f2d
+      78: invokestatic  #698                // Method java/lang/Math.ceil:(D)D
+      81: d2i
+      82: istore        9
+      84: iconst_4
+      85: anewarray     #657                // class "[F"
+      88: dup
+      89: iconst_0
+      90: aload_1
+      91: aastore
+      92: dup
+      93: iconst_1
+      94: aload_2
+      95: aastore
+      96: dup
+      97: iconst_2
+      98: aload_3
+      99: aastore
+     100: dup
+     101: iconst_3
+     102: aload         4
+     104: aastore
+     105: astore        10
+     107: iload         8
+     109: istore        11
+     111: iload         11
+     113: iload         9
+     115: if_icmpge     349
+     118: iload         11
+     120: i2f
+     121: ldc_w         #699                // float 0.5f
+     124: fadd
+     125: fstore        12
+     127: ldc_w         #700                // float 3.4028235E38f
+     130: fstore        13
+     132: ldc_w         #701                // float -3.4028235E38f
+     135: fstore        14
+     137: iconst_0
+     138: istore        15
+     140: iload         15
+     142: iconst_4
+     143: if_icmpge     292
+     146: aload         10
+     148: iload         15
+     150: aaload
+     151: astore        16
+     153: aload         10
+     155: iload         15
+     157: iconst_1
+     158: iadd
+     159: iconst_4
+     160: irem
+     161: aaload
+     162: astore        17
+     164: aload         16
+     166: iconst_1
+     167: faload
+     168: aload         17
+     170: iconst_1
+     171: faload
+     172: fcmpl
+     173: ifne          179
+     176: goto          286
+     179: aload         16
+     181: iconst_1
+     182: faload
+     183: aload         17
+     185: iconst_1
+     186: faload
+     187: invokestatic  #689                // Method java/lang/Math.min:(FF)F
+     190: fstore        18
+     192: aload         16
+     194: iconst_1
+     195: faload
+     196: aload         17
+     198: iconst_1
+     199: faload
+     200: invokestatic  #692                // Method java/lang/Math.max:(FF)F
+     203: fstore        19
+     205: fload         12
+     207: fload         18
+     209: fcmpg
+     210: iflt          286
+     213: fload         12
+     215: fload         19
+     217: fcmpl
+     218: iflt          224
+     221: goto          286
+     224: fload         12
+     226: aload         16
+     228: iconst_1
+     229: faload
+     230: fsub
+     231: aload         17
+     233: iconst_1
+     234: faload
+     235: aload         16
+     237: iconst_1
+     238: faload
+     239: fsub
+     240: fdiv
+     241: fstore        20
+     243: aload         16
+     245: iconst_0
+     246: faload
+     247: aload         17
+     249: iconst_0
+     250: faload
+     251: aload         16
+     253: iconst_0
+     254: faload
+     255: fsub
+     256: fload         20
+     258: fmul
+     259: fadd
+     260: fstore        21
+     262: fload         21
+     264: fload         13
+     266: fcmpg
+     267: ifge          274
+     270: fload         21
+     272: fstore        13
+     274: fload         21
+     276: fload         14
+     278: fcmpl
+     279: ifle          286
+     282: fload         21
+     284: fstore        14
+     286: iinc          15, 1
+     289: goto          140
+     292: fload         13
+     294: fload         14
+     296: fcmpl
+     297: ifle          303
+     300: goto          343
+     303: fload         13
+     305: invokestatic  #705                // Method java/lang/Math.round:(F)I
+     308: istore        15
+     310: fload         14
+     312: invokestatic  #705                // Method java/lang/Math.round:(F)I
+     315: istore        16
+     317: iload         16
+     319: iload         15
+     321: if_icmpgt     327
+     324: goto          343
+     327: aload_0
+     328: iload         15
+     330: iload         11
+     332: iload         16
+     334: iload         11
+     336: iconst_1
+     337: iadd
+     338: iload         5
+     340: invokevirtual #709                // Method net/minecraft/class_332.method_25294:(IIIII)V
+     343: iinc          11, 1
+     346: goto          111
+     349: return
+
+  static {};
+    Code:
+       0: new           #727                // class java/util/HashMap
+       3: dup
+       4: invokespecial #728                // Method java/util/HashMap."<init>":()V
+       7: putstatic     #107                // Field TRACKS:Ljava/util/Map;
+      10: lconst_0
+      11: putstatic     #86                 // Field TICK:J
+      14: lconst_0
+      15: putstatic     #115                // Field lastEntityScanTick:J
+      18: new           #730                // class java/util/ArrayList
+      21: dup
+      22: invokespecial #731                // Method java/util/ArrayList."<init>":()V
+      25: putstatic     #125                // Field cachedKnifeEntities:Ljava/util/List;
+      28: return
+}

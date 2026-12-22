@@ -56,22 +56,19 @@ private void hytrack$boostEntityRenderDistance(
         double vanillaMultiplier
 ) {
 
-    if (!HyTrackConfig.renderEnabled) {
+    // Always boost render distance for players/tracers, even when render is off
+    // (players must remain visible for tracers to function)
+    // Keep the boost active regardless of renderEnabled
 
-        Entity.setRenderDistanceMultiplier(
-                vanillaMultiplier
+    if (HyTrackConfig.debugLogging) {
+        DebugLog.log(
+                "boost",
+                "fillEntityRenderStates multiplier: vanilla="
+                        + vanillaMultiplier
+                        + " -> boosted="
+                        + MAX_RENDER_DISTANCE_MULTIPLIER
         );
-
-        return;
     }
-
-    DebugLog.log(
-            "boost",
-            "fillEntityRenderStates multiplier: vanilla="
-                    + vanillaMultiplier
-                    + " -> boosted="
-                    + MAX_RENDER_DISTANCE_MULTIPLIER
-    );
 
     Entity.setRenderDistanceMultiplier(
             MAX_RENDER_DISTANCE_MULTIPLIER
@@ -90,10 +87,7 @@ private boolean hytrack$alwaysRenderingReady(
         BlockPos pos
 ) {
 
-    if (!HyTrackConfig.renderEnabled) {
-        return worldRenderer.isRenderingReady(pos);
-    }
-
+    // Always ready, even when render is off, so tracers/entities remain visible
     boolean ready =
             worldRenderer.isRenderingReady(pos);
 
@@ -143,6 +137,10 @@ private boolean hytrack$forceEntityVisible(
         double z
 ) {
 
+    if (entity instanceof PlayerEntity) {
+        return true;
+    }
+
     if (!HyTrackConfig.renderEnabled) {
         return manager.shouldRender(
                 entity,
@@ -151,10 +149,6 @@ private boolean hytrack$forceEntityVisible(
                 y,
                 z
         );
-    }
-
-    if (entity instanceof PlayerEntity) {
-        return true;
     }
 
     if (entity instanceof ItemEntity

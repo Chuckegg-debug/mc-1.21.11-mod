@@ -15,6 +15,7 @@ private TextFieldWidget formatField;
 private TextFieldWidget colorField;
 private TextFieldWidget xField;
 private TextFieldWidget yField;
+private TextFieldWidget urlField;
 
 private ConfigSlider scaleSlider;
 private ConfigSlider opacitySlider;
@@ -84,13 +85,14 @@ protected void init() {
             colorField
     );
 
-    // X position
+    // X position (half width) + Y position (half width) same line
+    int halfWidth = (fieldWidth - 10) / 2;
     xField =
             new TextFieldWidget(
                     this.textRenderer,
                     left,
                     145,
-                    fieldWidth,
+                    halfWidth,
                     20,
                     Text.literal("X position")
             );
@@ -107,13 +109,13 @@ protected void init() {
             xField
     );
 
-    // Y position
+    // Y position (half width)
     yField =
             new TextFieldWidget(
                     this.textRenderer,
-                    left,
-                    195,
-                    fieldWidth,
+                    left + halfWidth + 10,
+                    145,
+                    halfWidth,
                     20,
                     Text.literal("Y position")
             );
@@ -130,11 +132,32 @@ protected void init() {
             yField
     );
 
+    // Playercount URL
+    urlField =
+            new TextFieldWidget(
+                    this.textRenderer,
+                    left,
+                    185,
+                    fieldWidth,
+                    20,
+                    Text.literal("Playercount URL")
+            );
+
+    urlField.setText(
+            HyTrackConfig.playerCountUrl == null ? "" : HyTrackConfig.playerCountUrl
+    );
+
+    urlField.setMaxLength(500);
+
+    this.addDrawableChild(
+            urlField
+    );
+
     // Scale
     scaleSlider =
             new ConfigSlider(
                     left,
-                    245,
+                    215,
                     fieldWidth,
                     20,
                     (HyTrackConfig.scale - 0.5) / 2.0
@@ -168,11 +191,11 @@ protected void init() {
             scaleSlider
     );
 
-    // Background opacity
+    // Background opacity - keep at 245, buttons start at 275 for spacing
     opacitySlider =
             new ConfigSlider(
                     left,
-                    295,
+                    245,
                     fieldWidth,
                     20,
                     HyTrackConfig.backgroundOpacity
@@ -225,7 +248,7 @@ protected void init() {
                     }
             ).dimensions(
                     centerX - 155,
-                    345,
+                    275,
                     100,
                     20
             ).build()
@@ -248,7 +271,7 @@ protected void init() {
                     }
             ).dimensions(
                     centerX - 50,
-                    345,
+                    275,
                     100,
                     20
             ).build()
@@ -271,7 +294,7 @@ protected void init() {
                     }
             ).dimensions(
                     centerX + 55,
-                    345,
+                    275,
                     100,
                     20
             ).build()
@@ -294,7 +317,7 @@ protected void init() {
                     }
             ).dimensions(
                     centerX - 155,
-                    375,
+                    305,
                     100,
                     20
             ).build()
@@ -317,7 +340,7 @@ protected void init() {
                     }
             ).dimensions(
                     centerX + 55,
-                    375,
+                    305,
                     100,
                     20
             ).build()
@@ -328,19 +351,30 @@ protected void init() {
             ButtonWidget.builder(
                     Text.literal("Debug..."),
                     button -> {
-
                         if (this.client != null) {
-
-                            this.client.setScreen(
-                                    new DebugConfigScreen(
-                                            this
-                                    )
-                            );
+                            this.client.setScreen(new DebugConfigScreen(this));
                         }
                     }
             ).dimensions(
-                    centerX - 155,
-                    465,
+                    centerX - 50,
+                    305,
+                    100,
+                    20
+            ).build()
+    );
+
+    // Overlay settings - between Reset and Done
+    this.addDrawableChild(
+            ButtonWidget.builder(
+                    Text.literal("Overlay..."),
+                    button -> {
+                        if (this.client != null) {
+                            this.client.setScreen(new OverlayConfigScreen(this));
+                        }
+                    }
+            ).dimensions(
+                    centerX - 50,
+                    365,
                     100,
                     20
             ).build()
@@ -362,8 +396,8 @@ protected void init() {
                         }
                     }
             ).dimensions(
-                    centerX + 55,
-                    405,
+                    centerX - 155,
+                    335,
                     100,
                     20
             ).build()
@@ -381,8 +415,8 @@ protected void init() {
                         );
                     }
             ).dimensions(
-                    centerX + 55,
-                    430,
+                    centerX - 50,
+                    335,
                     100,
                     20
             ).build()
@@ -402,8 +436,8 @@ protected void init() {
                         }
                     }
             ).dimensions(
-                    centerX - 155,
-                    405,
+                    centerX + 55,
+                    335,
                     100,
                     20
             ).build()
@@ -417,7 +451,7 @@ protected void init() {
                             resetFields()
             ).dimensions(
                     centerX - 155,
-                    435,
+                    365,
                     100,
                     20
             ).build()
@@ -431,7 +465,26 @@ protected void init() {
                             saveAndClose()
             ).dimensions(
                     centerX + 55,
-                    460,
+                    365,
+                    100,
+                    20
+            ).build()
+    );
+
+    // Clutch Assist settings
+    this.addDrawableChild(
+            ButtonWidget.builder(
+                    Text.literal("Clutch Assist..."),
+                    button -> {
+                        if (this.client != null) {
+                            this.client.setScreen(
+                                    new ClutchAssistConfigScreen(this)
+                            );
+                        }
+                    }
+            ).dimensions(
+                    centerX + 55,
+                    395,
                     100,
                     20
             ).build()
@@ -460,6 +513,10 @@ private void resetFields() {
             String.valueOf(
                     HyTrackConfig.y
             )
+    );
+
+    urlField.setText(
+            HyTrackConfig.playerCountUrl == null ? "" : HyTrackConfig.playerCountUrl
     );
 
     scaleSlider.setValuePublic(
@@ -513,6 +570,8 @@ private void saveAndClose() {
 
     } catch (NumberFormatException ignored) {
     }
+
+    HyTrackConfig.playerCountUrl = urlField.getText().trim();
 
     HyTrackConfig.save();
 
@@ -572,7 +631,7 @@ public void render(
     context.drawTextWithShadow(
             this.textRenderer,
             Text.literal(
-                    "X position (0–100%)"
+                    "X position"
             ),
             centerX - 150,
             132,
@@ -582,10 +641,20 @@ public void render(
     context.drawTextWithShadow(
             this.textRenderer,
             Text.literal(
-                    "Y position (0–100%)"
+                    "Y position"
+            ),
+            centerX + 5,
+            132,
+            0xFFAAAAAA
+    );
+
+    context.drawTextWithShadow(
+            this.textRenderer,
+            Text.literal(
+                    "Playercount URL"
             ),
             centerX - 150,
-            182,
+            170,
             0xFFAAAAAA
     );
 
@@ -595,7 +664,7 @@ public void render(
                     "Use {count} and {delta} in the format"
             ),
             centerX - 150,
-            490,
+            395,
             0xFFAAAAAA
     );
 

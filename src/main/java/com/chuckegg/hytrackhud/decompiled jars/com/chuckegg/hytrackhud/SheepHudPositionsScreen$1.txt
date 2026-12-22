@@ -1,0 +1,52 @@
+﻿Compiled from "SheepHudPositionsScreen.java"
+class com.chuckegg.hytrackhud.SheepHudPositionsScreen$1 extends com.chuckegg.hytrackhud.HyTrackConfigScreen$ConfigSlider {
+  final java.util.function.DoubleConsumer val$apply;
+
+  com.chuckegg.hytrackhud.SheepHudPositionsScreen$1(com.chuckegg.hytrackhud.SheepHudPositionsScreen, int, int, int, int, double, java.util.function.DoubleConsumer);
+    Code:
+       0: aload_0
+       1: aload         8
+       3: putfield      #25                 // Field val$apply:Ljava/util/function/DoubleConsumer;
+       6: aload_0
+       7: iload_2
+       8: iload_3
+       9: iload         4
+      11: iload         5
+      13: dload         6
+      15: invokespecial #28                 // Method com/chuckegg/hytrackhud/HyTrackConfigScreen$ConfigSlider."<init>":(IIIID)V
+      18: return
+
+  protected void method_25346();
+    Code:
+       0: aload_0
+       1: ldc           #37                 // String Scale: %.2fx
+       3: iconst_1
+       4: anewarray     #39                 // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: ldc2_w        #40                 // double 0.5d
+      12: aload_0
+      13: getfield      #44                 // Field field_22753:D
+      16: ldc2_w        #45                 // double 2.0d
+      19: dmul
+      20: dadd
+      21: invokestatic  #52                 // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      24: aastore
+      25: invokestatic  #58                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      28: invokestatic  #64                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      31: invokevirtual #68                 // Method method_25355:(Lnet/minecraft/class_2561;)V
+      34: return
+
+  protected void method_25344();
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field val$apply:Ljava/util/function/DoubleConsumer;
+       4: ldc2_w        #40                 // double 0.5d
+       7: aload_0
+       8: getfield      #44                 // Field field_22753:D
+      11: ldc2_w        #45                 // double 2.0d
+      14: dmul
+      15: dadd
+      16: invokeinterface #75,  3           // InterfaceMethod java/util/function/DoubleConsumer.accept:(D)V
+      21: return
+}

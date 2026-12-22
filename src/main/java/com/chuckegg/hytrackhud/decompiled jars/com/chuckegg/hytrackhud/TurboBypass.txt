@@ -1,0 +1,1085 @@
+﻿Compiled from "TurboBypass.java"
+public final class com.chuckegg.hytrackhud.TurboBypass {
+  private static boolean hytrack$discovered;
+
+  private static java.lang.reflect.Method hytrack$setTurbo;
+
+  private static boolean hytrack$setTurboStatic;
+
+  private static java.lang.reflect.Method hytrack$isTurbo;
+
+  private static boolean hytrack$isTurboStatic;
+
+  private static java.lang.reflect.Method hytrack$stopTurbo;
+
+  private static boolean hytrack$available;
+
+  private static final java.lang.String[] FALLBACK_CLASSES;
+
+  private com.chuckegg.hytrackhud.TurboBypass();
+    Code:
+       0: aload_0
+       1: invokespecial #25                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void tick();
+    Code:
+       0: getstatic     #33                 // Field com/chuckegg/hytrackhud/HyTrackConfig.renderEnabled:Z
+       3: ifne          7
+       6: return
+       7: invokestatic  #39                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      10: astore_0
+      11: aload_0
+      12: getfield      #43                 // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      15: ifnonnull     19
+      18: return
+      19: getstatic     #45                 // Field hytrack$discovered:Z
+      22: ifne          32
+      25: iconst_1
+      26: putstatic     #45                 // Field hytrack$discovered:Z
+      29: invokestatic  #48                 // Method discover:()V
+      32: getstatic     #50                 // Field hytrack$available:Z
+      35: ifne          39
+      38: return
+      39: getstatic     #53                 // Field com/chuckegg/hytrackhud/HyTrackConfig.passiveMobEspEnabled:Z
+      42: istore_1
+      43: aload_0
+      44: getfield      #43                 // Field net/minecraft/class_310.field_1687:Lnet/minecraft/class_638;
+      47: invokevirtual #59                 // Method net/minecraft/class_638.method_18112:()Ljava/lang/Iterable;
+      50: invokeinterface #65,  1           // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      55: astore_2
+      56: aload_2
+      57: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      62: ifeq          180
+      65: aload_2
+      66: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      71: checkcast     #77                 // class net/minecraft/class_1297
+      74: astore_3
+      75: aload_3
+      76: instanceof    #79                 // class net/minecraft/class_1657
+      79: ifeq          120
+      82: aload_3
+      83: checkcast     #79                 // class net/minecraft/class_1657
+      86: astore        4
+      88: aload         4
+      90: invokevirtual #82                 // Method net/minecraft/class_1657.method_5805:()Z
+      93: ifeq          56
+      96: aload         4
+      98: invokevirtual #85                 // Method net/minecraft/class_1657.method_7325:()Z
+     101: ifeq          107
+     104: goto          56
+     107: aload         4
+     109: aload         4
+     111: invokestatic  #89                 // Method hytrack$entityLabel:(Lnet/minecraft/class_1297;)Ljava/lang/String;
+     114: invokestatic  #93                 // Method clearTurbo:(Lnet/minecraft/class_1297;Ljava/lang/String;)V
+     117: goto          56
+     120: aload_3
+     121: instanceof    #95                 // class net/minecraft/class_1542
+     124: ifeq          148
+     127: aload_3
+     128: aload_3
+     129: invokevirtual #99                 // Method net/minecraft/class_1297.method_5477:()Lnet/minecraft/class_2561;
+     132: invokeinterface #105,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+     137: invokedynamic #117,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     142: invokestatic  #93                 // Method clearTurbo:(Lnet/minecraft/class_1297;Ljava/lang/String;)V
+     145: goto          56
+     148: iload_1
+     149: ifeq          177
+     152: aload_3
+     153: instanceof    #119                // class net/minecraft/class_1296
+     156: ifeq          177
+     159: aload_3
+     160: aload_3
+     161: invokevirtual #99                 // Method net/minecraft/class_1297.method_5477:()Lnet/minecraft/class_2561;
+     164: invokeinterface #105,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+     169: invokedynamic #122,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     174: invokestatic  #93                 // Method clearTurbo:(Lnet/minecraft/class_1297;Ljava/lang/String;)V
+     177: goto          56
+     180: return
+
+  public static void clearTurbo(net.minecraft.class_1297, java.lang.String);
+    Code:
+       0: getstatic     #45                 // Field hytrack$discovered:Z
+       3: ifne          13
+       6: iconst_1
+       7: putstatic     #45                 // Field hytrack$discovered:Z
+      10: invokestatic  #48                 // Method discover:()V
+      13: getstatic     #50                 // Field hytrack$available:Z
+      16: ifne          20
+      19: return
+      20: aload_0
+      21: invokestatic  #136                // Method hytrack$readIsTurbo:(Lnet/minecraft/class_1297;)Z
+      24: istore_2
+      25: iload_2
+      26: ifne          30
+      29: return
+      30: getstatic     #138                // Field hytrack$setTurboStatic:Z
+      33: ifeq          62
+      36: getstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+      39: aconst_null
+      40: iconst_2
+      41: anewarray     #4                  // class java/lang/Object
+      44: dup
+      45: iconst_0
+      46: aload_0
+      47: aastore
+      48: dup
+      49: iconst_1
+      50: iconst_0
+      51: invokestatic  #146                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      54: aastore
+      55: invokevirtual #152                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+      58: pop
+      59: goto          81
+      62: getstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+      65: aload_0
+      66: iconst_1
+      67: anewarray     #4                  // class java/lang/Object
+      70: dup
+      71: iconst_0
+      72: iconst_0
+      73: invokestatic  #146                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      76: aastore
+      77: invokevirtual #152                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+      80: pop
+      81: goto          101
+      84: astore_3
+      85: ldc           #154                // String turbo-err
+      87: aload_1
+      88: aload_3
+      89: invokestatic  #159                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      92: invokedynamic #164,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      97: invokestatic  #170                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     100: return
+     101: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     104: ifnull        138
+     107: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     110: aload_0
+     111: iconst_0
+     112: anewarray     #4                  // class java/lang/Object
+     115: invokevirtual #152                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     118: pop
+     119: goto          138
+     122: astore_3
+     123: ldc           #154                // String turbo-err
+     125: aload_1
+     126: aload_3
+     127: invokestatic  #159                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+     130: invokedynamic #175,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     135: invokestatic  #170                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     138: aload_0
+     139: invokestatic  #136                // Method hytrack$readIsTurbo:(Lnet/minecraft/class_1297;)Z
+     142: istore_3
+     143: ldc           #177                // String turbo-clear
+     145: aload_1
+     146: iload_2
+     147: iload_3
+     148: getstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+     151: invokevirtual #181                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+     154: invokevirtual #186                // Method java/lang/Class.getName:()Ljava/lang/String;
+     157: getstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+     160: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+     163: getstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+     166: invokestatic  #191                // Method parameterTypes:(Ljava/lang/reflect/Method;)Ljava/lang/String;
+     169: getstatic     #138                // Field hytrack$setTurboStatic:Z
+     172: ifeq          180
+     175: ldc           #193                // String  static
+     177: goto          182
+     180: ldc           #195                // String  instance
+     182: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     185: ifnull        193
+     188: ldc           #197                // String  +stopTurbo
+     190: goto          195
+     193: ldc           #199                // String
+     195: invokedynamic #204,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     200: invokestatic  #170                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     203: return
+    Exception table:
+       from    to  target type
+          30    81    84   Class java/lang/Throwable
+         107   119   122   Class java/lang/Throwable
+
+  private static java.lang.String hytrack$entityLabel(net.minecraft.class_1297);
+    Code:
+       0: aload_0
+       1: instanceof    #79                 // class net/minecraft/class_1657
+       4: ifeq          23
+       7: aload_0
+       8: checkcast     #79                 // class net/minecraft/class_1657
+      11: astore_1
+      12: aload_1
+      13: invokestatic  #213                // Method hytrack$profileName:(Lnet/minecraft/class_1657;)Ljava/lang/String;
+      16: astore_2
+      17: aload_2
+      18: ifnull        23
+      21: aload_2
+      22: areturn
+      23: aload_0
+      24: invokevirtual #99                 // Method net/minecraft/class_1297.method_5477:()Lnet/minecraft/class_2561;
+      27: invokeinterface #105,  1          // InterfaceMethod net/minecraft/class_2561.getString:()Ljava/lang/String;
+      32: areturn
+
+  private static java.lang.String hytrack$profileName(net.minecraft.class_1657);
+    Code:
+       0: aload_0
+       1: invokevirtual #217                // Method net/minecraft/class_1657.method_7334:()Lcom/mojang/authlib/GameProfile;
+       4: astore_1
+       5: aload_1
+       6: ifnull        16
+       9: aload_1
+      10: invokevirtual #221                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      13: ifnonnull     18
+      16: aconst_null
+      17: areturn
+      18: aload_1
+      19: invokevirtual #221                // Method com/mojang/authlib/GameProfile.name:()Ljava/lang/String;
+      22: areturn
+
+  private static boolean hytrack$readIsTurbo(net.minecraft.class_1297);
+    Code:
+       0: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+       3: ifnonnull     8
+       6: iconst_0
+       7: ireturn
+       8: getstatic     #227                // Field hytrack$isTurboStatic:Z
+      11: ifeq          63
+      14: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+      17: invokevirtual #231                // Method java/lang/reflect/Method.getParameterCount:()I
+      20: ifne          41
+      23: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+      26: aconst_null
+      27: iconst_0
+      28: anewarray     #4                  // class java/lang/Object
+      31: invokevirtual #152                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+      34: checkcast     #142                // class java/lang/Boolean
+      37: invokevirtual #234                // Method java/lang/Boolean.booleanValue:()Z
+      40: ireturn
+      41: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+      44: aconst_null
+      45: iconst_1
+      46: anewarray     #4                  // class java/lang/Object
+      49: dup
+      50: iconst_0
+      51: aload_0
+      52: aastore
+      53: invokevirtual #152                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+      56: checkcast     #142                // class java/lang/Boolean
+      59: invokevirtual #234                // Method java/lang/Boolean.booleanValue:()Z
+      62: ireturn
+      63: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+      66: aload_0
+      67: iconst_0
+      68: anewarray     #4                  // class java/lang/Object
+      71: invokevirtual #152                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+      74: checkcast     #142                // class java/lang/Boolean
+      77: invokevirtual #234                // Method java/lang/Boolean.booleanValue:()Z
+      80: ireturn
+      81: astore_1
+      82: iconst_0
+      83: ireturn
+    Exception table:
+       from    to  target type
+           8    40    81   Class java/lang/Throwable
+          41    62    81   Class java/lang/Throwable
+          63    80    81   Class java/lang/Throwable
+
+  private static void discover();
+    Code:
+       0: new           #236                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #237                // Method java/util/ArrayList."<init>":()V
+       7: astore_0
+       8: ldc           #77                 // class net/minecraft/class_1297
+      10: aload_0
+      11: invokestatic  #241                // Method collectMethods:(Ljava/lang/Class;Ljava/util/List;)V
+      14: iconst_0
+      15: istore_1
+      16: aload_0
+      17: invokeinterface #244,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      22: astore_2
+      23: aload_2
+      24: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      29: ifeq          62
+      32: aload_2
+      33: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      38: checkcast     #156                // class java/lang/String
+      41: astore_3
+      42: aload_3
+      43: invokevirtual #247                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      46: ldc           #249                // String turbo
+      48: invokevirtual #253                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      51: ifeq          59
+      54: iconst_1
+      55: istore_1
+      56: goto          62
+      59: goto          23
+      62: iload_1
+      63: ifne          172
+      66: getstatic     #255                // Field FALLBACK_CLASSES:[Ljava/lang/String;
+      69: astore_2
+      70: aload_2
+      71: arraylength
+      72: istore_3
+      73: iconst_0
+      74: istore        4
+      76: iload         4
+      78: iload_3
+      79: if_icmpge     172
+      82: aload_2
+      83: iload         4
+      85: aaload
+      86: astore        5
+      88: aload         5
+      90: invokestatic  #260                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+      93: astore        6
+      95: new           #236                // class java/util/ArrayList
+      98: dup
+      99: invokespecial #237                // Method java/util/ArrayList."<init>":()V
+     102: astore        7
+     104: aload         6
+     106: aload         7
+     108: invokestatic  #241                // Method collectMethods:(Ljava/lang/Class;Ljava/util/List;)V
+     111: aload         7
+     113: invokeinterface #244,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     118: astore        8
+     120: aload         8
+     122: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     127: ifeq          161
+     130: aload         8
+     132: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     137: checkcast     #156                // class java/lang/String
+     140: astore        9
+     142: aload_0
+     143: aload         5
+     145: aload         9
+     147: invokedynamic #263,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     152: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     157: pop
+     158: goto          120
+     161: goto          166
+     164: astore        6
+     166: iinc          4, 1
+     169: goto          76
+     172: ldc           #77                 // class net/minecraft/class_1297
+     174: invokestatic  #271                // Method resolveSetTurbo:(Ljava/lang/Class;)Z
+     177: pop
+     178: ldc           #77                 // class net/minecraft/class_1297
+     180: invokestatic  #274                // Method resolveIsTurbo:(Ljava/lang/Class;)Z
+     183: pop
+     184: ldc           #77                 // class net/minecraft/class_1297
+     186: invokestatic  #277                // Method resolveStopTurbo:(Ljava/lang/Class;)Z
+     189: pop
+     190: getstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+     193: ifnonnull     247
+     196: getstatic     #255                // Field FALLBACK_CLASSES:[Ljava/lang/String;
+     199: astore_2
+     200: aload_2
+     201: arraylength
+     202: istore_3
+     203: iconst_0
+     204: istore        4
+     206: iload         4
+     208: iload_3
+     209: if_icmpge     247
+     212: aload_2
+     213: iload         4
+     215: aaload
+     216: astore        5
+     218: aload         5
+     220: invokestatic  #260                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+     223: astore        6
+     225: aload         6
+     227: invokestatic  #271                // Method resolveSetTurbo:(Ljava/lang/Class;)Z
+     230: ifeq          236
+     233: goto          247
+     236: goto          241
+     239: astore        6
+     241: iinc          4, 1
+     244: goto          206
+     247: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     250: ifnonnull     304
+     253: getstatic     #255                // Field FALLBACK_CLASSES:[Ljava/lang/String;
+     256: astore_2
+     257: aload_2
+     258: arraylength
+     259: istore_3
+     260: iconst_0
+     261: istore        4
+     263: iload         4
+     265: iload_3
+     266: if_icmpge     304
+     269: aload_2
+     270: iload         4
+     272: aaload
+     273: astore        5
+     275: aload         5
+     277: invokestatic  #260                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+     280: astore        6
+     282: aload         6
+     284: invokestatic  #274                // Method resolveIsTurbo:(Ljava/lang/Class;)Z
+     287: ifeq          293
+     290: goto          304
+     293: goto          298
+     296: astore        6
+     298: iinc          4, 1
+     301: goto          263
+     304: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     307: ifnonnull     361
+     310: getstatic     #255                // Field FALLBACK_CLASSES:[Ljava/lang/String;
+     313: astore_2
+     314: aload_2
+     315: arraylength
+     316: istore_3
+     317: iconst_0
+     318: istore        4
+     320: iload         4
+     322: iload_3
+     323: if_icmpge     361
+     326: aload_2
+     327: iload         4
+     329: aaload
+     330: astore        5
+     332: aload         5
+     334: invokestatic  #260                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+     337: astore        6
+     339: aload         6
+     341: invokestatic  #277                // Method resolveStopTurbo:(Ljava/lang/Class;)Z
+     344: ifeq          350
+     347: goto          361
+     350: goto          355
+     353: astore        6
+     355: iinc          4, 1
+     358: goto          320
+     361: getstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+     364: ifnull        371
+     367: iconst_1
+     368: goto          372
+     371: iconst_0
+     372: putstatic     #50                 // Field hytrack$available:Z
+     375: aload_0
+     376: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     379: ifnull        424
+     382: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     385: invokevirtual #181                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+     388: invokevirtual #186                // Method java/lang/Class.getName:()Ljava/lang/String;
+     391: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     394: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+     397: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     400: invokestatic  #191                // Method parameterTypes:(Ljava/lang/reflect/Method;)Ljava/lang/String;
+     403: getstatic     #227                // Field hytrack$isTurboStatic:Z
+     406: ifeq          414
+     409: ldc           #193                // String  static
+     411: goto          416
+     414: ldc           #195                // String  instance
+     416: invokedynamic #282,  0            // InvokeDynamic #6:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     421: goto          427
+     424: ldc_w         #284                // String NOT FOUND
+     427: invokedynamic #287,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     432: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     437: pop
+     438: aload_0
+     439: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     442: ifnull        474
+     445: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     448: invokevirtual #181                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+     451: invokevirtual #186                // Method java/lang/Class.getName:()Ljava/lang/String;
+     454: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     457: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+     460: getstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+     463: invokestatic  #191                // Method parameterTypes:(Ljava/lang/reflect/Method;)Ljava/lang/String;
+     466: invokedynamic #292,  0            // InvokeDynamic #8:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     471: goto          477
+     474: ldc_w         #284                // String NOT FOUND
+     477: invokedynamic #295,  0            // InvokeDynamic #9:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     482: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     487: pop
+     488: aload_0
+     489: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     492: ifnull        524
+     495: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     498: invokevirtual #181                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+     501: invokevirtual #186                // Method java/lang/Class.getName:()Ljava/lang/String;
+     504: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     507: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+     510: getstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     513: invokestatic  #191                // Method parameterTypes:(Ljava/lang/reflect/Method;)Ljava/lang/String;
+     516: invokedynamic #298,  0            // InvokeDynamic #10:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     521: goto          527
+     524: ldc_w         #284                // String NOT FOUND
+     527: invokedynamic #287,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     532: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     537: pop
+     538: aload_0
+     539: getstatic     #50                 // Field hytrack$available:Z
+     542: invokedynamic #303,  0            // InvokeDynamic #11:makeConcatWithConstants:(Z)Ljava/lang/String;
+     547: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     552: pop
+     553: ldc_w         #305                // String turbo-discover
+     556: aload_0
+     557: invokestatic  #309                // Method logDump:(Ljava/lang/String;Ljava/util/List;)V
+     560: ldc_w         #311                // String turbo-wr
+     563: ldc_w         #313                // class net/minecraft/class_761
+     566: invokestatic  #317                // Method logClassSurface:(Ljava/lang/String;Ljava/lang/Class;)V
+     569: ldc_w         #319                // String turbo-erm
+     572: ldc_w         #321                // class net/minecraft/class_898
+     575: invokestatic  #317                // Method logClassSurface:(Ljava/lang/String;Ljava/lang/Class;)V
+     578: return
+    Exception table:
+       from    to  target type
+          88   161   164   Class java/lang/Throwable
+         218   233   239   Class java/lang/Throwable
+         275   290   296   Class java/lang/Throwable
+         332   347   353   Class java/lang/Throwable
+
+  private static boolean resolveSetTurbo(java.lang.Class<?>);
+    Code:
+       0: aload_0
+       1: invokestatic  #336                // Method allMethods:(Ljava/lang/Class;)Ljava/util/List;
+       4: invokeinterface #244,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_1
+      10: aload_1
+      11: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          223
+      19: aload_1
+      20: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #148                // class java/lang/reflect/Method
+      28: astore_2
+      29: aload_2
+      30: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      33: invokevirtual #247                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      36: astore_3
+      37: aload_3
+      38: ldc_w         #338                // String setturbo
+      41: invokevirtual #253                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      44: ifne          50
+      47: goto          10
+      50: aload_2
+      51: invokevirtual #341                // Method java/lang/reflect/Method.getModifiers:()I
+      54: invokestatic  #347                // Method java/lang/reflect/Modifier.isStatic:(I)Z
+      57: istore        4
+      59: aload_2
+      60: invokevirtual #231                // Method java/lang/reflect/Method.getParameterCount:()I
+      63: iconst_2
+      64: if_icmpne     97
+      67: aload_2
+      68: invokevirtual #351                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+      71: iconst_1
+      72: aaload
+      73: getstatic     #354                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+      76: if_acmpne     97
+      79: aload_2
+      80: invokevirtual #351                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+      83: iconst_0
+      84: aaload
+      85: ldc           #77                 // class net/minecraft/class_1297
+      87: invokevirtual #357                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+      90: ifeq          97
+      93: iconst_1
+      94: goto          98
+      97: iconst_0
+      98: istore        5
+     100: iload         5
+     102: ifeq          125
+     105: iload         4
+     107: ifeq          125
+     110: aload_2
+     111: iconst_1
+     112: invokevirtual #361                // Method java/lang/reflect/Method.setAccessible:(Z)V
+     115: aload_2
+     116: putstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+     119: iconst_1
+     120: putstatic     #138                // Field hytrack$setTurboStatic:Z
+     123: iconst_1
+     124: ireturn
+     125: iload         4
+     127: ifne          154
+     130: aload_2
+     131: invokevirtual #231                // Method java/lang/reflect/Method.getParameterCount:()I
+     134: iconst_1
+     135: if_icmpne     154
+     138: aload_2
+     139: invokevirtual #351                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+     142: iconst_0
+     143: aaload
+     144: getstatic     #354                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+     147: if_acmpne     154
+     150: iconst_1
+     151: goto          155
+     154: iconst_0
+     155: istore        6
+     157: iload         6
+     159: ifeq          177
+     162: aload_2
+     163: iconst_1
+     164: invokevirtual #361                // Method java/lang/reflect/Method.setAccessible:(Z)V
+     167: aload_2
+     168: putstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+     171: iconst_0
+     172: putstatic     #138                // Field hytrack$setTurboStatic:Z
+     175: iconst_1
+     176: ireturn
+     177: iload         4
+     179: ifeq          220
+     182: aload_2
+     183: invokevirtual #231                // Method java/lang/reflect/Method.getParameterCount:()I
+     186: iconst_1
+     187: if_icmpne     220
+     190: aload_2
+     191: invokevirtual #351                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+     194: iconst_0
+     195: aaload
+     196: getstatic     #354                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+     199: if_acmpne     220
+     202: ldc_w         #363                // String turbo-global
+     205: aload_2
+     206: invokevirtual #181                // Method java/lang/reflect/Method.getDeclaringClass:()Ljava/lang/Class;
+     209: invokevirtual #186                // Method java/lang/Class.getName:()Ljava/lang/String;
+     212: invokedynamic #366,  0            // InvokeDynamic #12:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     217: invokestatic  #170                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+     220: goto          10
+     223: iconst_0
+     224: ireturn
+
+  private static boolean resolveIsTurbo(java.lang.Class<?>);
+    Code:
+       0: aload_0
+       1: invokestatic  #336                // Method allMethods:(Ljava/lang/Class;)Ljava/util/List;
+       4: invokeinterface #244,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_1
+      10: aload_1
+      11: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          151
+      19: aload_1
+      20: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #148                // class java/lang/reflect/Method
+      28: astore_2
+      29: aload_2
+      30: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      33: invokevirtual #247                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      36: astore_3
+      37: aload_3
+      38: ldc_w         #372                // String isturbo
+      41: invokevirtual #253                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      44: ifne          50
+      47: goto          10
+      50: aload_2
+      51: invokevirtual #341                // Method java/lang/reflect/Method.getModifiers:()I
+      54: invokestatic  #347                // Method java/lang/reflect/Modifier.isStatic:(I)Z
+      57: istore        4
+      59: iload         4
+      61: ifeq          111
+      64: aload_2
+      65: invokevirtual #231                // Method java/lang/reflect/Method.getParameterCount:()I
+      68: iconst_1
+      69: if_icmpne     111
+      72: aload_2
+      73: invokevirtual #351                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+      76: iconst_0
+      77: aaload
+      78: ldc           #77                 // class net/minecraft/class_1297
+      80: invokevirtual #357                // Method java/lang/Class.isAssignableFrom:(Ljava/lang/Class;)Z
+      83: ifeq          111
+      86: aload_2
+      87: invokevirtual #375                // Method java/lang/reflect/Method.getReturnType:()Ljava/lang/Class;
+      90: getstatic     #354                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+      93: if_acmpne     111
+      96: aload_2
+      97: iconst_1
+      98: invokevirtual #361                // Method java/lang/reflect/Method.setAccessible:(Z)V
+     101: aload_2
+     102: putstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     105: iconst_1
+     106: putstatic     #227                // Field hytrack$isTurboStatic:Z
+     109: iconst_1
+     110: ireturn
+     111: iload         4
+     113: ifne          148
+     116: aload_2
+     117: invokevirtual #231                // Method java/lang/reflect/Method.getParameterCount:()I
+     120: ifne          148
+     123: aload_2
+     124: invokevirtual #375                // Method java/lang/reflect/Method.getReturnType:()Ljava/lang/Class;
+     127: getstatic     #354                // Field java/lang/Boolean.TYPE:Ljava/lang/Class;
+     130: if_acmpne     148
+     133: aload_2
+     134: iconst_1
+     135: invokevirtual #361                // Method java/lang/reflect/Method.setAccessible:(Z)V
+     138: aload_2
+     139: putstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+     142: iconst_0
+     143: putstatic     #227                // Field hytrack$isTurboStatic:Z
+     146: iconst_1
+     147: ireturn
+     148: goto          10
+     151: iconst_0
+     152: ireturn
+
+  private static boolean resolveStopTurbo(java.lang.Class<?>);
+    Code:
+       0: aload_0
+       1: invokestatic  #336                // Method allMethods:(Ljava/lang/Class;)Ljava/util/List;
+       4: invokeinterface #244,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_1
+      10: aload_1
+      11: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          85
+      19: aload_1
+      20: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #148                // class java/lang/reflect/Method
+      28: astore_2
+      29: aload_2
+      30: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      33: invokevirtual #247                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      36: astore_3
+      37: aload_3
+      38: ldc_w         #377                // String stopturbo
+      41: invokevirtual #253                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      44: ifne          50
+      47: goto          10
+      50: aload_2
+      51: invokevirtual #341                // Method java/lang/reflect/Method.getModifiers:()I
+      54: invokestatic  #347                // Method java/lang/reflect/Modifier.isStatic:(I)Z
+      57: istore        4
+      59: iload         4
+      61: ifne          82
+      64: aload_2
+      65: invokevirtual #231                // Method java/lang/reflect/Method.getParameterCount:()I
+      68: ifne          82
+      71: aload_2
+      72: iconst_1
+      73: invokevirtual #361                // Method java/lang/reflect/Method.setAccessible:(Z)V
+      76: aload_2
+      77: putstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+      80: iconst_1
+      81: ireturn
+      82: goto          10
+      85: iconst_0
+      86: ireturn
+
+  private static void collectMethods(java.lang.Class<?>, java.util.List<java.lang.String>);
+    Code:
+       0: aload_0
+       1: invokestatic  #336                // Method allMethods:(Ljava/lang/Class;)Ljava/util/List;
+       4: invokeinterface #244,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       9: astore_2
+      10: aload_2
+      11: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          101
+      19: aload_2
+      20: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      25: checkcast     #148                // class java/lang/reflect/Method
+      28: astore_3
+      29: aload_3
+      30: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      33: invokevirtual #247                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      36: astore        4
+      38: aload         4
+      40: ldc           #249                // String turbo
+      42: invokevirtual #253                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      45: ifne          61
+      48: aload_3
+      49: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      52: ldc_w         #381                // String lunar$
+      55: invokevirtual #385                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      58: ifeq          98
+      61: aload_1
+      62: aload_3
+      63: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      66: aload_3
+      67: invokestatic  #191                // Method parameterTypes:(Ljava/lang/reflect/Method;)Ljava/lang/String;
+      70: aload_3
+      71: invokevirtual #341                // Method java/lang/reflect/Method.getModifiers:()I
+      74: invokestatic  #347                // Method java/lang/reflect/Modifier.isStatic:(I)Z
+      77: ifeq          85
+      80: ldc           #193                // String  static
+      82: goto          87
+      85: ldc           #199                // String
+      87: invokedynamic #388,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      92: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      97: pop
+      98: goto          10
+     101: return
+
+  private static void logClassSurface(java.lang.String, java.lang.Class<?>);
+    Code:
+       0: new           #236                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #237                // Method java/util/ArrayList."<init>":()V
+       7: astore_2
+       8: aload_1
+       9: invokevirtual #394                // Method java/lang/Class.getDeclaredMethods:()[Ljava/lang/reflect/Method;
+      12: astore_3
+      13: aload_3
+      14: arraylength
+      15: istore        4
+      17: iconst_0
+      18: istore        5
+      20: iload         5
+      22: iload         4
+      24: if_icmpge     95
+      27: aload_3
+      28: iload         5
+      30: aaload
+      31: astore        6
+      33: aload         6
+      35: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      38: invokevirtual #247                // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      41: astore        7
+      43: aload         7
+      45: ldc           #249                // String turbo
+      47: invokevirtual #253                // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+      50: ifne          67
+      53: aload         6
+      55: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      58: ldc_w         #381                // String lunar$
+      61: invokevirtual #385                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+      64: ifeq          89
+      67: aload_2
+      68: aload         6
+      70: invokevirtual #187                // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+      73: aload         6
+      75: invokestatic  #191                // Method parameterTypes:(Ljava/lang/reflect/Method;)Ljava/lang/String;
+      78: invokedynamic #399,  0            // InvokeDynamic #14:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      83: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      88: pop
+      89: iinc          5, 1
+      92: goto          20
+      95: aload_2
+      96: invokeinterface #402,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+     101: ifeq          114
+     104: aload_2
+     105: ldc_w         #404                // String (none)
+     108: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     113: pop
+     114: aload_0
+     115: aload_2
+     116: invokestatic  #309                // Method logDump:(Ljava/lang/String;Ljava/util/List;)V
+     119: return
+
+  private static java.util.List<java.lang.reflect.Method> allMethods(java.lang.Class<?>);
+    Code:
+       0: new           #236                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #237                // Method java/util/ArrayList."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: astore_2
+      10: aload_2
+      11: ifnull        99
+      14: aload_2
+      15: invokevirtual #394                // Method java/lang/Class.getDeclaredMethods:()[Ljava/lang/reflect/Method;
+      18: astore_3
+      19: aload_3
+      20: arraylength
+      21: istore        4
+      23: iconst_0
+      24: istore        5
+      26: iload         5
+      28: iload         4
+      30: if_icmpge     54
+      33: aload_3
+      34: iload         5
+      36: aaload
+      37: astore        6
+      39: aload_1
+      40: aload         6
+      42: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      47: pop
+      48: iinc          5, 1
+      51: goto          26
+      54: aload_2
+      55: invokevirtual #409                // Method java/lang/Class.getInterfaces:()[Ljava/lang/Class;
+      58: astore_3
+      59: aload_3
+      60: arraylength
+      61: istore        4
+      63: iconst_0
+      64: istore        5
+      66: iload         5
+      68: iload         4
+      70: if_icmpge     91
+      73: aload_3
+      74: iload         5
+      76: aaload
+      77: astore        6
+      79: aload         6
+      81: aload_1
+      82: invokestatic  #414                // Method addInterfaceMethods:(Ljava/lang/Class;Ljava/util/List;)V
+      85: iinc          5, 1
+      88: goto          66
+      91: aload_2
+      92: invokevirtual #417                // Method java/lang/Class.getSuperclass:()Ljava/lang/Class;
+      95: astore_2
+      96: goto          10
+      99: aload_0
+     100: invokevirtual #420                // Method java/lang/Class.getMethods:()[Ljava/lang/reflect/Method;
+     103: astore_3
+     104: aload_3
+     105: arraylength
+     106: istore        4
+     108: iconst_0
+     109: istore        5
+     111: iload         5
+     113: iload         4
+     115: if_icmpge     150
+     118: aload_3
+     119: iload         5
+     121: aaload
+     122: astore        6
+     124: aload_1
+     125: aload         6
+     127: invokeinterface #422,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+     132: ifne          144
+     135: aload_1
+     136: aload         6
+     138: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     143: pop
+     144: iinc          5, 1
+     147: goto          111
+     150: aload_1
+     151: areturn
+
+  private static void addInterfaceMethods(java.lang.Class<?>, java.util.List<java.lang.reflect.Method>);
+    Code:
+       0: aload_0
+       1: invokevirtual #394                // Method java/lang/Class.getDeclaredMethods:()[Ljava/lang/reflect/Method;
+       4: astore_2
+       5: aload_2
+       6: arraylength
+       7: istore_3
+       8: iconst_0
+       9: istore        4
+      11: iload         4
+      13: iload_3
+      14: if_icmpge     38
+      17: aload_2
+      18: iload         4
+      20: aaload
+      21: astore        5
+      23: aload_1
+      24: aload         5
+      26: invokeinterface #267,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      31: pop
+      32: iinc          4, 1
+      35: goto          11
+      38: aload_0
+      39: invokevirtual #409                // Method java/lang/Class.getInterfaces:()[Ljava/lang/Class;
+      42: astore_2
+      43: aload_2
+      44: arraylength
+      45: istore_3
+      46: iconst_0
+      47: istore        4
+      49: iload         4
+      51: iload_3
+      52: if_icmpge     73
+      55: aload_2
+      56: iload         4
+      58: aaload
+      59: astore        5
+      61: aload         5
+      63: aload_1
+      64: invokestatic  #414                // Method addInterfaceMethods:(Ljava/lang/Class;Ljava/util/List;)V
+      67: iinc          4, 1
+      70: goto          49
+      73: return
+
+  private static java.lang.String parameterTypes(java.lang.reflect.Method);
+    Code:
+       0: new           #430                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #431                // Method java/lang/StringBuilder."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: invokevirtual #351                // Method java/lang/reflect/Method.getParameterTypes:()[Ljava/lang/Class;
+      12: astore_2
+      13: iconst_0
+      14: istore_3
+      15: iload_3
+      16: aload_2
+      17: arraylength
+      18: if_icmpge     49
+      21: iload_3
+      22: ifle          32
+      25: aload_1
+      26: bipush        44
+      28: invokevirtual #435                // Method java/lang/StringBuilder.append:(C)Ljava/lang/StringBuilder;
+      31: pop
+      32: aload_1
+      33: aload_2
+      34: iload_3
+      35: aaload
+      36: invokevirtual #438                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+      39: invokevirtual #441                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      42: pop
+      43: iinc          3, 1
+      46: goto          15
+      49: aload_1
+      50: invokevirtual #444                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      53: areturn
+
+  private static void logDump(java.lang.String, java.util.List<java.lang.String>);
+    Code:
+       0: new           #430                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #431                // Method java/lang/StringBuilder."<init>":()V
+       7: astore_2
+       8: aload_1
+       9: invokeinterface #244,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      14: astore_3
+      15: aload_3
+      16: invokeinterface #71,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      21: ifeq          60
+      24: aload_3
+      25: invokeinterface #75,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      30: checkcast     #156                // class java/lang/String
+      33: astore        4
+      35: aload_2
+      36: invokevirtual #455                // Method java/lang/StringBuilder.length:()I
+      39: ifle          50
+      42: aload_2
+      43: ldc_w         #457                // String  |
+      46: invokevirtual #441                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      49: pop
+      50: aload_2
+      51: aload         4
+      53: invokevirtual #441                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      56: pop
+      57: goto          15
+      60: aload_0
+      61: aload_0
+      62: aload_2
+      63: invokestatic  #159                // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+      66: invokedynamic #460,  0            // InvokeDynamic #15:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      71: invokestatic  #170                // Method com/chuckegg/hytrackhud/DebugLog.log:(Ljava/lang/String;Ljava/lang/String;)V
+      74: return
+
+  static {};
+    Code:
+       0: iconst_0
+       1: putstatic     #45                 // Field hytrack$discovered:Z
+       4: aconst_null
+       5: putstatic     #140                // Field hytrack$setTurbo:Ljava/lang/reflect/Method;
+       8: iconst_0
+       9: putstatic     #138                // Field hytrack$setTurboStatic:Z
+      12: aconst_null
+      13: putstatic     #225                // Field hytrack$isTurbo:Ljava/lang/reflect/Method;
+      16: iconst_0
+      17: putstatic     #227                // Field hytrack$isTurboStatic:Z
+      20: aconst_null
+      21: putstatic     #172                // Field hytrack$stopTurbo:Ljava/lang/reflect/Method;
+      24: iconst_0
+      25: putstatic     #50                 // Field hytrack$available:Z
+      28: iconst_2
+      29: anewarray     #156                // class java/lang/String
+      32: dup
+      33: iconst_0
+      34: ldc_w         #464                // String com.moonsworth.lunar.ICRRICRRRCICORORIRRCHIORCICOHO.OOIRHHHHCOOOHOHRHRHHCCIIIOOIRO.CRHOIHOORHICOCOCCCCRRIRICCIRCR.CRHOIHOORHICOCOCCCCRRIRICCIRCR
+      37: aastore
+      38: dup
+      39: iconst_1
+      40: ldc_w         #466                // String com.moonsworth.lunar.client.OCOHHCCOROOHIHHRRIIHRHCIRIHIRI.OIHCRCHCIHORRCCIHOCIOHHHHCCRCH.CRHOIHOORHICOCOCCCCRRIRICCIRCR.ROROOCIIRHIOOCHORIOHIHHHOCHRIO.HRIIRRIOOCRCCIOHOOOOCCHCCICCHR.CRHOIHOORHICOCOCCCCRRIRICCIRCR
+      43: aastore
+      44: putstatic     #255                // Field FALLBACK_CLASSES:[Ljava/lang/String;
+      47: return
+}

@@ -1,0 +1,63 @@
+﻿Compiled from "BlinkManager.java"
+public final class com.chuckegg.hytrackhud.BlinkManager$TransferOrigin extends java.lang.Enum<com.chuckegg.hytrackhud.BlinkManager$TransferOrigin> {
+  public static final com.chuckegg.hytrackhud.BlinkManager$TransferOrigin OUTGOING;
+
+  public static final com.chuckegg.hytrackhud.BlinkManager$TransferOrigin INCOMING;
+
+  private static final com.chuckegg.hytrackhud.BlinkManager$TransferOrigin[] $VALUES;
+
+  public static com.chuckegg.hytrackhud.BlinkManager$TransferOrigin[] values();
+    Code:
+       0: getstatic     #18                 // Field $VALUES:[Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+       3: invokevirtual #23                 // Method "[Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;".clone:()Ljava/lang/Object;
+       6: checkcast     #19                 // class "[Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;"
+       9: areturn
+
+  public static com.chuckegg.hytrackhud.BlinkManager$TransferOrigin valueOf(java.lang.String);
+    Code:
+       0: ldc           #2                  // class com/chuckegg/hytrackhud/BlinkManager$TransferOrigin
+       2: aload_0
+       3: invokestatic  #29                 // Method java/lang/Enum.valueOf:(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+       6: checkcast     #2                  // class com/chuckegg/hytrackhud/BlinkManager$TransferOrigin
+       9: areturn
+
+  private com.chuckegg.hytrackhud.BlinkManager$TransferOrigin();
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #35                 // Method java/lang/Enum."<init>":(Ljava/lang/String;I)V
+       6: return
+
+  private static com.chuckegg.hytrackhud.BlinkManager$TransferOrigin[] $values();
+    Code:
+       0: iconst_2
+       1: anewarray     #2                  // class com/chuckegg/hytrackhud/BlinkManager$TransferOrigin
+       4: dup
+       5: iconst_0
+       6: getstatic     #39                 // Field OUTGOING:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+       9: aastore
+      10: dup
+      11: iconst_1
+      12: getstatic     #41                 // Field INCOMING:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      15: aastore
+      16: areturn
+
+  static {};
+    Code:
+       0: new           #2                  // class com/chuckegg/hytrackhud/BlinkManager$TransferOrigin
+       3: dup
+       4: ldc           #43                 // String OUTGOING
+       6: iconst_0
+       7: invokespecial #44                 // Method "<init>":(Ljava/lang/String;I)V
+      10: putstatic     #39                 // Field OUTGOING:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      13: new           #2                  // class com/chuckegg/hytrackhud/BlinkManager$TransferOrigin
+      16: dup
+      17: ldc           #45                 // String INCOMING
+      19: iconst_1
+      20: invokespecial #44                 // Method "<init>":(Ljava/lang/String;I)V
+      23: putstatic     #41                 // Field INCOMING:Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      26: invokestatic  #47                 // Method $values:()[Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      29: putstatic     #18                 // Field $VALUES:[Lcom/chuckegg/hytrackhud/BlinkManager$TransferOrigin;
+      32: return
+}

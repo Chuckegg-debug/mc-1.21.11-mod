@@ -13,9 +13,11 @@ public final class DiscordRPC {
     private static RandomAccessFile pipe;
     private static volatile boolean connected = false;
     private static Thread reader;
+    private static long startTimestampMs = 0;
 
     public static synchronized void connect() {
         if (connected) return;
+        if (startTimestampMs == 0) startTimestampMs = System.currentTimeMillis();
         for (int i = 0; i < 10 && !connected; i++) {
             try {
                 File f = new File("\\\\.\\pipe\\discord-ipc-" + i);
@@ -45,14 +47,27 @@ public final class DiscordRPC {
     }
 
     public static void updatePresence(String details, String state, String largeImageKey, String largeImageText) {
+        updatePresence(details, state, largeImageKey, largeImageText, "Hypixel", 1, 6);
+    }
+
+    public static void updatePresence(String details, String state, String largeImageKey, String largeImageText, int partyCurrent, int partyMax) {
+        updatePresence(details, state, largeImageKey, largeImageText, "Hypixel", partyCurrent, partyMax);
+    }
+
+    public static void updatePresence(String details, String state, String largeImageKey, String largeImageText, String name, int partyCurrent, int partyMax) {
         if (!connected || pipe == null) return;
         try {
+            if (startTimestampMs == 0) startTimestampMs = System.currentTimeMillis();
+            long startSec = startTimestampMs / 1000;
             StringBuilder sb = new StringBuilder();
             sb.append("{\"cmd\":\"SET_ACTIVITY\",\"args\":{\"pid\":").append(ProcessHandle.current().pid())
               .append(",\"activity\":{");
+            if (name != null) sb.append("\"name\":\"").append(escape(name)).append("\",");
             if (details != null) sb.append("\"details\":\"").append(escape(details)).append("\",");
             if (state != null) sb.append("\"state\":\"").append(escape(state)).append("\",");
-            sb.append("\"type\":3");
+            sb.append("\"timestamps\":{\"start\":").append(startSec).append("},");
+            sb.append("\"party\":{\"id\":\"hytrack\",\"size\":[").append(partyCurrent).append(",").append(partyMax).append("]},");
+            sb.append("\"type\":0");
             if (largeImageKey != null) {
                 sb.append(",\"assets\":{\"large_image\":\"").append(escape(largeImageKey)).append("\"");
                 if (largeImageText != null) sb.append(",\"large_text\":\"").append(escape(largeImageText)).append("\"");

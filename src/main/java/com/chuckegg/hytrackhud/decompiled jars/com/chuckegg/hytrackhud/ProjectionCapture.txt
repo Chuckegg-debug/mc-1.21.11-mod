@@ -1,0 +1,94 @@
+﻿Compiled from "ProjectionCapture.java"
+public final class com.chuckegg.hytrackhud.ProjectionCapture {
+  private static float hytrack$tanHalfFov;
+
+  private static float hytrack$aspect;
+
+  private com.chuckegg.hytrackhud.ProjectionCapture();
+    Code:
+       0: aload_0
+       1: invokespecial #12                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void set(org.joml.Matrix4f);
+    Code:
+       0: aload_0
+       1: invokevirtual #23                 // Method org/joml/Matrix4f.m11:()F
+       4: fstore_1
+       5: aload_0
+       6: invokevirtual #26                 // Method org/joml/Matrix4f.m00:()F
+       9: fstore_2
+      10: fload_1
+      11: fconst_0
+      12: fcmpl
+      13: ifeq          22
+      16: fload_2
+      17: fconst_0
+      18: fcmpl
+      19: ifne          23
+      22: return
+      23: fconst_1
+      24: fload_1
+      25: fdiv
+      26: putstatic     #28                 // Field hytrack$tanHalfFov:F
+      29: fload_1
+      30: fload_2
+      31: fdiv
+      32: putstatic     #30                 // Field hytrack$aspect:F
+      35: return
+
+  public static float tanHalfFov();
+    Code:
+       0: getstatic     #28                 // Field hytrack$tanHalfFov:F
+       3: ldc           #33                 // float 1.0E-4f
+       5: fcmpl
+       6: ifle          13
+       9: getstatic     #28                 // Field hytrack$tanHalfFov:F
+      12: freturn
+      13: invokestatic  #39                 // Method net/minecraft/class_310.method_1551:()Lnet/minecraft/class_310;
+      16: astore_0
+      17: aload_0
+      18: getfield      #43                 // Field net/minecraft/class_310.field_1690:Lnet/minecraft/class_315;
+      21: invokevirtual #49                 // Method net/minecraft/class_315.method_41808:()Lnet/minecraft/class_7172;
+      24: invokevirtual #55                 // Method net/minecraft/class_7172.method_41753:()Ljava/lang/Object;
+      27: checkcast     #57                 // class java/lang/Integer
+      30: invokevirtual #61                 // Method java/lang/Integer.intValue:()I
+      33: i2f
+      34: fstore_1
+      35: fload_1
+      36: ldc           #62                 // float 0.017453292f
+      38: fmul
+      39: fconst_2
+      40: fdiv
+      41: f2d
+      42: invokestatic  #68                 // Method java/lang/Math.tan:(D)D
+      45: d2f
+      46: freturn
+
+  public static float aspect(int, int);
+    Code:
+       0: getstatic     #30                 // Field hytrack$aspect:F
+       3: ldc           #33                 // float 1.0E-4f
+       5: fcmpl
+       6: ifle          13
+       9: getstatic     #30                 // Field hytrack$aspect:F
+      12: freturn
+      13: iload_1
+      14: ifgt          19
+      17: fconst_1
+      18: freturn
+      19: iload_0
+      20: i2f
+      21: iload_1
+      22: i2f
+      23: fdiv
+      24: freturn
+
+  static {};
+    Code:
+       0: ldc           #78                 // float -1.0f
+       2: putstatic     #28                 // Field hytrack$tanHalfFov:F
+       5: ldc           #78                 // float -1.0f
+       7: putstatic     #30                 // Field hytrack$aspect:F
+      10: return
+}

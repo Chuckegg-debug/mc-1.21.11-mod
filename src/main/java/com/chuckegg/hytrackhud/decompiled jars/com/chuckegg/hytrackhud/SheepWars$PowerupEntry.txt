@@ -1,0 +1,28 @@
+﻿Compiled from "SheepWars.java"
+final class com.chuckegg.hytrackhud.SheepWars$PowerupEntry {
+  final java.lang.String name;
+
+  final long expireTick;
+
+  final boolean buff;
+
+  final boolean fromBow;
+
+  com.chuckegg.hytrackhud.SheepWars$PowerupEntry(java.lang.String, long, boolean, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #20                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #22                 // Field name:Ljava/lang/String;
+       9: aload_0
+      10: lload_2
+      11: putfield      #24                 // Field expireTick:J
+      14: aload_0
+      15: iload         4
+      17: putfield      #26                 // Field buff:Z
+      20: aload_0
+      21: iload         5
+      23: putfield      #28                 // Field fromBow:Z
+      26: return
+}

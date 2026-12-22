@@ -1,0 +1,28 @@
+﻿Compiled from "TimerManager.java"
+public final class com.chuckegg.hytrackhud.TimerManager {
+  public static float timerSpeed;
+
+  public com.chuckegg.hytrackhud.TimerManager();
+    Code:
+       0: aload_0
+       1: invokespecial #11                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void setSpeed(float);
+    Code:
+       0: fload_0
+       1: putstatic     #18                 // Field timerSpeed:F
+       4: return
+
+  public static void reset();
+    Code:
+       0: fconst_1
+       1: putstatic     #18                 // Field timerSpeed:F
+       4: return
+
+  static {};
+    Code:
+       0: fconst_1
+       1: putstatic     #18                 // Field timerSpeed:F
+       4: return
+}

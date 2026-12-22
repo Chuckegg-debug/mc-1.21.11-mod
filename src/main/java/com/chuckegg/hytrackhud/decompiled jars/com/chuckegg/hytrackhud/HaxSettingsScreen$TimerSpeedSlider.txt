@@ -1,0 +1,60 @@
+﻿Compiled from "HaxSettingsScreen.java"
+class com.chuckegg.hytrackhud.HaxSettingsScreen$TimerSpeedSlider extends net.minecraft.class_357 {
+  public com.chuckegg.hytrackhud.HaxSettingsScreen$TimerSpeedSlider(com.chuckegg.hytrackhud.HaxSettingsScreen, int, int, int, int);
+    Code:
+       0: aload_0
+       1: iload_2
+       2: iload_3
+       3: iload         4
+       5: iload         5
+       7: ldc           #21                 // String Timer Speed: 1.00
+       9: invokestatic  #27                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      12: getstatic     #33                 // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+      15: ldc           #34                 // float 0.01f
+      17: fsub
+      18: ldc           #35                 // float 0.99f
+      20: fdiv
+      21: f2d
+      22: invokespecial #38                 // Method net/minecraft/class_357."<init>":(IIIILnet/minecraft/class_2561;D)V
+      25: aload_0
+      26: invokevirtual #42                 // Method method_25346:()V
+      29: return
+
+  protected void method_25346();
+    Code:
+       0: aload_0
+       1: ldc           #47                 // String %.2f
+       3: iconst_1
+       4: anewarray     #49                 // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: getstatic     #33                 // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+      12: invokestatic  #55                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+      15: aastore
+      16: invokestatic  #61                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      19: invokedynamic #73,  0             // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      24: invokestatic  #27                 // InterfaceMethod net/minecraft/class_2561.method_43470:(Ljava/lang/String;)Lnet/minecraft/class_5250;
+      27: invokevirtual #77                 // Method method_25355:(Lnet/minecraft/class_2561;)V
+      30: return
+
+  protected void method_25344();
+    Code:
+       0: ldc2_w        #79                 // double 0.01d
+       3: aload_0
+       4: getfield      #84                 // Field field_22753:D
+       7: ldc2_w        #85                 // double 0.99d
+      10: dmul
+      11: dadd
+      12: d2f
+      13: putstatic     #33                 // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+      16: ldc           #87                 // float 0.05f
+      18: fconst_1
+      19: getstatic     #33                 // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+      22: invokestatic  #93                 // Method java/lang/Math.min:(FF)F
+      25: invokestatic  #96                 // Method java/lang/Math.max:(FF)F
+      28: putstatic     #33                 // Field com/chuckegg/hytrackhud/HyTrackConfig.timerSpeedSetting:F
+      31: aload_0
+      32: invokevirtual #42                 // Method method_25346:()V
+      35: invokestatic  #99                 // Method com/chuckegg/hytrackhud/HyTrackConfig.save:()V
+      38: return
+}
