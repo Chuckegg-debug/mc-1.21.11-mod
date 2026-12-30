@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PlayerListHud.class)
 public class PlayerListHudMixin {
 
-	@Inject(
+		@Inject(
 			method = "getPlayerName(Lnet/minecraft/client/network/PlayerListEntry;)Lnet/minecraft/text/Text;",
 			at = @At("RETURN"),
 			cancellable = true
@@ -41,24 +41,16 @@ public class PlayerListHudMixin {
 			String currentMode = com.chuckegg.hytrackhud.HyTrackConfig.getCurrentGamemode();
 			String statName = com.chuckegg.hytrackhud.HyTrackConfig.overlayStatName;
 			String fmt = com.chuckegg.hytrackhud.HyTrackConfig.overlaySuffixFormat;
-			boolean usedPerGamePrefix = false;
-			boolean usedPerGameSuffix = false;
 			if (currentMode != null) {
 				var pgPrefixMap = com.chuckegg.hytrackhud.HyTrackConfig.overlayPerGamePrefix;
 				var pgSuffixMap = com.chuckegg.hytrackhud.HyTrackConfig.overlayPerGameSuffix;
-				// Only override with per-game values if the mode is configured in the maps.
-				// If the per-game value is empty, that means "don't show this field" - do NOT fall back to global.
 				if (pgPrefixMap.containsKey(currentMode)) {
 					statName = pgPrefixMap.get(currentMode);
-					usedPerGamePrefix = true;
 				}
 				if (pgSuffixMap.containsKey(currentMode)) {
 					fmt = pgSuffixMap.get(currentMode);
-					usedPerGameSuffix = true;
 				}
 			}
-			// If statName is empty (per-game explicitly set to empty), no prefix will be shown.
-			// Don't fall back to global - the user chose to leave it blank for this game.
 			String prefixStat = com.chuckegg.hytrackhud.StatsClient.normalizeStat(statName);
 			com.chuckegg.hytrackhud.DebugLog.log(
 					"overlay_debug_render",
@@ -66,22 +58,15 @@ public class PlayerListHudMixin {
 							" statName=" + statName + " prefixStat=" + prefixStat +
 							" suffixFmt=" + fmt
 			);
-			// If statName is empty (per-game prefix explicitly blank), skip prefix entirely
+
 			if (prefixStat.isEmpty()) {
-				// Still apply suffix if configured
 				if (fmt != null && !fmt.isEmpty()) {
 					String suffix = StatsClient.buildSuffix(ign, fmt);
-					if (suffix == null) {
-						for (String s : StatsClient.suffixStats(fmt)) {
-							StatsClient.fetchSuffixAsync(ign, s, fmt, com.chuckegg.hytrackhud.HyTrackConfig.overlayApiMode);
-						}
-					} else {
+					if (suffix != null) {
 						decorated = decorated.copy().append(Text.literal(" " + suffix));
 					}
 				}
-				// Fall through to final setReturnValue below
 			} else if ("murdermystery.prefix".equals(prefixStat)) {
-				// Check manual prefix override first (bypasses fetch/cache entirely)
 				String manualPrefix = com.chuckegg.hytrackhud.AddPrefixCommand.MANUAL_PREFIXES.get(ign.toLowerCase());
 				if (manualPrefix != null && !manualPrefix.isEmpty()) {
 					com.chuckegg.hytrackhud.DebugLog.log(
@@ -90,27 +75,20 @@ public class PlayerListHudMixin {
 					);
 					net.minecraft.text.MutableText prefix = net.minecraft.text.Text.literal(manualPrefix);
 					decorated = prefix.append(decorated);
-					// Apply suffix even if we have a prefix
 					if (fmt != null && !fmt.isEmpty()) {
 						String suffix = StatsClient.buildSuffix(ign, fmt);
-						if (suffix == null) {
-							for (String s : StatsClient.suffixStats(fmt)) {
-								StatsClient.fetchSuffixAsync(ign, s, fmt, com.chuckegg.hytrackhud.HyTrackConfig.overlayApiMode);
-							}
-						} else {
+						if (suffix != null) {
 							decorated = decorated.copy().append(Text.literal(" " + suffix));
 						}
 					}
-					// Fall through to final setReturnValue below
 				} else {
 					java.util.List<com.chuckegg.hytrackhud.StatsClient.PrefixSegment> segments =
 							com.chuckegg.hytrackhud.StatsClient.getCachedMurderPrefix(ign);
 					if (segments == null) {
 						com.chuckegg.hytrackhud.DebugLog.log(
 								"overlay_debug_render",
-								"render ign=" + ign + " statName=" + statName + " -> MURDER_PREFIX_CACHE MISS, fetching"
+								"render ign=" + ign + " statName=" + statName + " -> MURDER_PREFIX_CACHE MISS (waiting for prefetch)"
 						);
-						StatsClient.fetchAsync(ign, statName, fmt, com.chuckegg.hytrackhud.HyTrackConfig.overlayApiMode);
 					} else if (segments.isEmpty()) {
 						com.chuckegg.hytrackhud.DebugLog.log(
 								"overlay_debug_render",
@@ -121,7 +99,6 @@ public class PlayerListHudMixin {
 								"overlay_debug_render",
 								"render ign=" + ign + " statName=" + statName + " -> MURDER_PREFIX_CACHE HIT, segments=" + segments.size()
 						);
-						// Build prefix string with & color codes, then convert & -> § for Minecraft
 						StringBuilder sb = new StringBuilder();
 						for (com.chuckegg.hytrackhud.StatsClient.PrefixSegment seg : segments) {
 							String code = hexToColorCode(seg.colorHex());
@@ -129,32 +106,25 @@ public class PlayerListHudMixin {
 							if (seg.underline()) sb.append('&').append('n');
 							sb.append(seg.text());
 						}
-						sb.append(' '); // space after prefix
-						String prefixStr = sb.toString().replace('&', '\u00A7'); // § symbol
+						sb.append(' ');
+						String prefixStr = sb.toString().replace('&', '\u00A7');
 						net.minecraft.text.MutableText prefix = net.minecraft.text.Text.literal(prefixStr);
 						decorated = prefix.append(decorated);
 					}
-					// Apply suffix even if we have a prefix
 					if (fmt != null && !fmt.isEmpty()) {
 						String suffix = StatsClient.buildSuffix(ign, fmt);
-						if (suffix == null) {
-							for (String s : StatsClient.suffixStats(fmt)) {
-								StatsClient.fetchSuffixAsync(ign, s, fmt, com.chuckegg.hytrackhud.HyTrackConfig.overlayApiMode);
-							}
-						} else {
+						if (suffix != null) {
 							decorated = decorated.copy().append(Text.literal(" " + suffix));
 						}
 					}
-					// Fall through to final setReturnValue below
 				}
 			} else {
 				Integer stat = StatsClient.getCached(ign, statName);
 				if (stat == null) {
 					com.chuckegg.hytrackhud.DebugLog.log(
 							"overlay_debug_render",
-							"render ign=" + ign + " statName=" + statName + " -> CACHE MISS, fetching"
+							"render ign=" + ign + " statName=" + statName + " -> CACHE MISS (waiting for prefetch)"
 					);
-					StatsClient.fetchAsync(ign, statName, fmt, com.chuckegg.hytrackhud.HyTrackConfig.overlayApiMode);
 				} else if (stat >= 0) {
 					com.chuckegg.hytrackhud.DebugLog.log(
 							"overlay_debug_render",
@@ -167,19 +137,12 @@ public class PlayerListHudMixin {
 							"render ign=" + ign + " statName=" + statName + " -> CACHE HIT=" + stat + " (negative, hiding prefix)"
 					);
 				}
-				// Suffix stat (optional if format empty)
 				if (fmt != null && !fmt.isEmpty()) {
 					String suffix = StatsClient.buildSuffix(ign, fmt);
-					if (suffix == null) {
-						for (String s : StatsClient.suffixStats(fmt)) {
-							StatsClient.fetchSuffixAsync(ign, s, fmt, com.chuckegg.hytrackhud.HyTrackConfig.overlayApiMode);
-						}
-					} else {
+					if (suffix != null) {
 						decorated = decorated.copy().append(Text.literal(" " + suffix));
 					}
 				}
-				// stat == -1 means negative cache (404/NPC) - hide prefix, don't refetch
-				// Fall through to final setReturnValue below
 			}
 		}
 
@@ -196,6 +159,7 @@ public class PlayerListHudMixin {
 			);
 		}
 	}
+
 
 	/** Map a hex color (#RRGGBB) to the nearest Minecraft & color code. */
 	private static String hexToColorCode(String hex) {

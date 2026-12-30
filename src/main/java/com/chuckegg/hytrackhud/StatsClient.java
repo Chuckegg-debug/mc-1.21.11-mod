@@ -9,33 +9,42 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class StatsClient {
     public static final String BASE_URL = "http://127.0.0.1:8000/api/stats";
-    private static final Map<String, Integer> CACHE = new LinkedHashMap<String, Integer>(16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) {
-            return size() > 200;
-        }
-    };
-    private static final Map<String, Double> SUFFIX_CACHE = new LinkedHashMap<String, Double>(16, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, Double> eldest) {
-            return size() > 200;
-        }
-    };
+    private static final int MAX_CACHE_ENTRIES = 2000;
+    private static final long RETRY_COOLDOWN_MS = 15_000L;
+    private static final Set<String> IN_FLIGHT = ConcurrentHashMap.newKeySet();
+    private static final ConcurrentHashMap<String, Long> LAST_ATTEMPT = new ConcurrentHashMap<>();
+
+    private static final Map<String, Integer> CACHE = Collections.synchronizedMap(
+            new LinkedHashMap<String, Integer>(256, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Integer> eldest) {
+                    return size() > MAX_CACHE_ENTRIES;
+                }
+            });
+    private static final Map<String, Double> SUFFIX_CACHE = Collections.synchronizedMap(
+            new LinkedHashMap<String, Double>(256, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Double> eldest) {
+                    return size() > MAX_CACHE_ENTRIES;
+                }
+            });
     /** Cached Murder Mystery prefix segments per ign, keyed by lowercase ign. */
-    private static final Map<String, List<PrefixSegment>> MURDER_PREFIX_CACHE =
-            new LinkedHashMap<String, List<PrefixSegment>>(16, 0.75f, true) {
+    private static final Map<String, List<PrefixSegment>> MURDER_PREFIX_CACHE = Collections.synchronizedMap(
+            new LinkedHashMap<String, List<PrefixSegment>>(256, 0.75f, true) {
                 @Override
                 protected boolean removeEldestEntry(Map.Entry<String, List<PrefixSegment>> eldest) {
-                    return size() > 200;
+                    return size() > MAX_CACHE_ENTRIES;
                 }
-            };
+            });
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
 
     private StatsClient() {}
@@ -174,10 +183,16 @@ public final class StatsClient {
         if (fmt != null && !fmt.isEmpty()) {
             for (String s : suffixStats(fmt)) {
                 String ck = key + "|" + s;
-                if (!SUFFIX_CACHE.containsKey(ck)) needed.add(s);
+                if (!SUFFIX_CACHE.containsKey(ck) && !needed.contains(s)) needed.add(s);
             }
         }
         if (needed.isEmpty()) return;
+        String requestKey = key + "|" + mode + "|" + prefixStat + "|" + (fmt == null ? "" : fmt);
+        long now = System.currentTimeMillis();
+        Long last = LAST_ATTEMPT.get(requestKey);
+        if (last != null && now - last < RETRY_COOLDOWN_MS) return;
+        if (!IN_FLIGHT.add(requestKey)) return;
+        LAST_ATTEMPT.put(requestKey, now);
         DebugLog.log("player_count", "fetch combined start " + ign + " stats=" + String.join(",", needed));
         String joined = String.join(",", needed);
         Thread.ofVirtual().start(() -> {
@@ -321,6 +336,8 @@ public final class StatsClient {
                             "fetch ign=" + ign + " stat=" + prefixStat + " -> EXCEPTION: " + e.getMessage() + ", cached as -1, no retry"
                     );
                 }
+            } finally {
+                IN_FLIGHT.remove(requestKey);
             }
         });
     }

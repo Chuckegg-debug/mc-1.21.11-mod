@@ -29,6 +29,7 @@ import java.util.concurrent.atomic.AtomicLong;
 public class HyTrackPlayerCountHudClient implements ClientModInitializer {
 
     private static final AtomicLong LAST_REQUEST = new AtomicLong(0);
+    private static final java.util.concurrent.atomic.AtomicLong LAST_PREFETCH = new java.util.concurrent.atomic.AtomicLong(0L);
     private static final AtomicInteger PLAYERS = new AtomicInteger(0);
     private static final AtomicInteger DELTA = new AtomicInteger(0);
 
@@ -379,7 +380,8 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
             ClutchAssist.tick(client);
             // Prefetch tablist stats in background so prefixes appear instantly when Tab held
             try {
-                if (client.getNetworkHandler() != null) {
+                if (client.getNetworkHandler() != null && now - LAST_PREFETCH.get() >= 1000L) {
+                    LAST_PREFETCH.set(now);
                     for (var entry : client.getNetworkHandler().getPlayerList()) {
                         if (entry == null || entry.getProfile() == null) continue;
                         String ign = entry.getProfile().name();
@@ -414,8 +416,9 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
                         }
 
                         // Skip prefix fetch if statName is empty (per-game explicitly blank)
+                        boolean needFetch = false;
+                        // Skip prefix check if statName is empty (per-game explicitly blank)
                         if (!statName.isEmpty()) {
-                            boolean needFetch;
                             if ("murdermystery.prefix".equals(com.chuckegg.hytrackhud.StatsClient.normalizeStat(statName))) {
                                 var mpCache = com.chuckegg.hytrackhud.StatsClient.getCachedMurderPrefix(ign);
                                 needFetch = mpCache == null;
@@ -428,20 +431,21 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
                             } else {
                                 needFetch = StatsClient.getCached(ign, statName) == null;
                             }
-                            if (needFetch) {
-                                DebugLog.log(
-                                        "overlay_debug_prefetch",
-                                        "prefetch ign=" + ign + " statName=" + statName + " -> CACHE MISS, fetching"
-                                );
-                                StatsClient.fetchAsync(ign, statName, fmt, HyTrackConfig.overlayApiMode);
-                            }
                         }
-                        if (fmt != null && !fmt.isEmpty()) {
+                        if (!needFetch && fmt != null && !fmt.isEmpty()) {
                             for (String s : StatsClient.suffixStats(fmt)) {
                                 if (StatsClient.getCachedSuffix(ign, s) == null) {
-                                    StatsClient.fetchSuffixAsync(ign, s, fmt, HyTrackConfig.overlayApiMode);
+                                    needFetch = true;
+                                    break;
                                 }
                             }
+                        }
+                        if (needFetch) {
+                            DebugLog.log(
+                                    "overlay_debug_prefetch",
+                                    "prefetch ign=" + ign + " statName=" + statName + " -> CACHE MISS, fetching"
+                            );
+                            StatsClient.fetchAsync(ign, statName, fmt, HyTrackConfig.overlayApiMode);
                         }
                     }
                 }
