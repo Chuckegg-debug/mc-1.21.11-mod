@@ -147,6 +147,9 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
 
         SheepWars.init();
 
+        // Load saved config (including per-game overlay prefix/suffix)
+        HyTrackConfig.load();
+
         // Load murderer item paths so knife/murderer detection works without
         // requiring the user to manually click "Reload items list" in the config screen.
         MurdererFinder.loadMurderItemPaths();
@@ -156,6 +159,10 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
         RamCommand.register();
         MouseCommand.register();
         ReloadCommand.register();
+        CacheCommand.register();
+        FetchCommand.register();
+        PrefixCommand.register();
+        AddPrefixCommand.register();
         // Apply stored snap key codes (from config) to KeyBindings so polling works without restart
         try {
             if (HyTrackConfig.snapSecondKeyCode >= 0 && snapSecondKey != null) snapSecondKey.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(HyTrackConfig.snapSecondKeyCode));
@@ -377,14 +384,62 @@ public class HyTrackPlayerCountHudClient implements ClientModInitializer {
                         if (entry == null || entry.getProfile() == null) continue;
                         String ign = entry.getProfile().name();
                         if (ign == null) continue;
-                        if (StatsClient.getCached(ign) == null) {
-                            StatsClient.fetchAsync(ign, HyTrackConfig.overlayStatName, HyTrackConfig.overlayApiMode);
-                        }
+
+                        String currentMode = HyTrackConfig.getCurrentGamemode();
+                        String statName = HyTrackConfig.overlayStatName;
                         String fmt = HyTrackConfig.overlaySuffixFormat;
+                        boolean usedPerGamePrefix = false;
+                        boolean usedPerGameSuffix = false;
+                        if (currentMode != null) {
+                            // Only override with per-game values if the mode is configured in the maps.
+                            // If the per-game value is empty, that means "don't show this field" - do NOT fall back to global.
+                            if (HyTrackConfig.overlayPerGamePrefix.containsKey(currentMode)) {
+                                statName = HyTrackConfig.overlayPerGamePrefix.get(currentMode);
+                                usedPerGamePrefix = true;
+                            }
+                            if (HyTrackConfig.overlayPerGameSuffix.containsKey(currentMode)) {
+                                fmt = HyTrackConfig.overlayPerGameSuffix.get(currentMode);
+                                usedPerGameSuffix = true;
+                            }
+                        }
+                        if (HyTrackConfig.debugLogging && HyTrackConfig.debugKeyEnabled("overlay_debug")) {
+                            DebugLog.log(
+                                    "overlay_debug_prefetch",
+                                    "prefetch ign=" + ign +
+                                            " gamemode=" + (currentMode == null ? "null" : currentMode) +
+                                            " statName=" + statName + (usedPerGamePrefix ? " (PER-GAME)" : " (GLOBAL)") +
+                                            " suffixFormat=" + (fmt == null ? "null" : fmt) + (usedPerGameSuffix ? " (PER-GAME)" : " (GLOBAL)") +
+                                            " cached=" + StatsClient.getCached(ign, statName)
+                            );
+                        }
+
+                        // Skip prefix fetch if statName is empty (per-game explicitly blank)
+                        if (!statName.isEmpty()) {
+                            boolean needFetch;
+                            if ("murdermystery.prefix".equals(com.chuckegg.hytrackhud.StatsClient.normalizeStat(statName))) {
+                                var mpCache = com.chuckegg.hytrackhud.StatsClient.getCachedMurderPrefix(ign);
+                                needFetch = mpCache == null;
+                                if (com.chuckegg.hytrackhud.HyTrackConfig.debugLogging && com.chuckegg.hytrackhud.HyTrackConfig.debugKeyEnabled("overlay_debug_prefetch")) {
+                                    com.chuckegg.hytrackhud.DebugLog.log(
+                                            "overlay_debug_prefetch",
+                                            "prefetch ign=" + ign + " statName=" + statName + " murderPrefixCache=" + (mpCache == null ? "NULL" : (mpCache.isEmpty() ? "EMPTY" : "HIT(" + mpCache.size() + ")"))
+                                    );
+                                }
+                            } else {
+                                needFetch = StatsClient.getCached(ign, statName) == null;
+                            }
+                            if (needFetch) {
+                                DebugLog.log(
+                                        "overlay_debug_prefetch",
+                                        "prefetch ign=" + ign + " statName=" + statName + " -> CACHE MISS, fetching"
+                                );
+                                StatsClient.fetchAsync(ign, statName, fmt, HyTrackConfig.overlayApiMode);
+                            }
+                        }
                         if (fmt != null && !fmt.isEmpty()) {
                             for (String s : StatsClient.suffixStats(fmt)) {
                                 if (StatsClient.getCachedSuffix(ign, s) == null) {
-                                    StatsClient.fetchSuffixAsync(ign, s, HyTrackConfig.overlayApiMode);
+                                    StatsClient.fetchSuffixAsync(ign, s, fmt, HyTrackConfig.overlayApiMode);
                                 }
                             }
                         }

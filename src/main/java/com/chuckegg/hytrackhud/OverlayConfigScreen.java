@@ -56,6 +56,15 @@ public class OverlayConfigScreen extends Screen {
         suffixField.setMaxLength(200);
         this.addDrawableChild(suffixField);
 
+        // Per-Game Stats submenu button
+        this.addDrawableChild(
+                ButtonWidget.builder(Text.literal("Per-Game Stats"), b -> {
+                    if (this.client != null) {
+                        this.client.setScreen(new PerGameOverlayConfigScreen(this));
+                    }
+                }).dimensions(left, 225, fieldWidth, 20).build()
+        );
+
         this.addDrawableChild(ButtonWidget.builder(Text.literal("Reset"), b -> resetFields()).dimensions(centerX - 155, 265, 100, 20).build());
         this.addDrawableChild(ButtonWidget.builder(Text.literal("Done"), b -> saveAndClose()).dimensions(centerX + 55, 265, 100, 20).build());
     }

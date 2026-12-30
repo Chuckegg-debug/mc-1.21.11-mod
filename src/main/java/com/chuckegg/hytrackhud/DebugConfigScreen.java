@@ -54,7 +54,11 @@ private static final String[] KEYS = {
         "debug_mm_utils_player",
         "debug_mm_utils_detect",
         "debug_mm_utils_render",
-        "clutch_assist"
+        "clutch_assist",
+        "overlay_debug_gamemode",
+        "overlay_debug_prefetch",
+        "overlay_debug_render",
+        "overlay_debug_fetch"
 };
 
 private static final int PER_PAGE = 12;

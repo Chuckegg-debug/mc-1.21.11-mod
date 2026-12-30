@@ -42,7 +42,25 @@ public static String playerCountUrl = "";
 public static String overlayStatName = "general.level";
 public static String overlayApiMode = "partial-player";
 public static String overlaySuffixFormat = "";
+
+public static final Map<String, String> overlayPerGamePrefix = new LinkedHashMap<>();
+public static final Map<String, String> overlayPerGameSuffix = new LinkedHashMap<>();
+
+public static final String[] PER_GAME_MODES = {
+        "disasters", "arcade_lobby", "wool_games_lobby", "sheep_wars",
+        "wool_wars", "capture_the_wool", "murder_mystery_lobby",
+        "murder_mystery_classic", "murder_mystery_double_up",
+        "murder_mystery_assassins", "murder_mystery_infection"
+};
+
+public static final String[] PER_GAME_LABELS = {
+        "Disasters", "Arcade Lobby", "Wool Games Lobby", "Sheep Wars",
+        "Wool Wars", "Capture the Wool", "Murder Mystery Lobby",
+        "Murder Mystery Classic", "Murder Mystery Double Up",
+        "Murder Mystery Assassins", "Murder Mystery Infection"
+};
 public static boolean overlayEnabled = true;
+public static String currentGamemode = null;
 
 public static double backgroundOpacity =
         0.25;
@@ -491,6 +509,20 @@ public static void load() {
             overlaySuffixFormat =
                     json.get("overlaySuffixFormat")
                             .getAsString();
+        }
+
+        if (json.has("overlayPerGamePrefix")) {
+            JsonObject obj = json.getAsJsonObject("overlayPerGamePrefix");
+            for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
+                overlayPerGamePrefix.put(entry.getKey(), entry.getValue().getAsString());
+            }
+        }
+
+        if (json.has("overlayPerGameSuffix")) {
+            JsonObject obj = json.getAsJsonObject("overlayPerGameSuffix");
+            for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
+                overlayPerGameSuffix.put(entry.getKey(), entry.getValue().getAsString());
+            }
         }
 
         if (json.has("overlayEnabled")) {
@@ -1227,6 +1259,18 @@ public static void save() {
                 overlaySuffixFormat
         );
 
+        JsonObject prefixObj = new JsonObject();
+        for (Map.Entry<String, String> entry : overlayPerGamePrefix.entrySet()) {
+            prefixObj.addProperty(entry.getKey(), entry.getValue());
+        }
+        json.add("overlayPerGamePrefix", prefixObj);
+
+        JsonObject suffixObj = new JsonObject();
+        for (Map.Entry<String, String> entry : overlayPerGameSuffix.entrySet()) {
+            suffixObj.addProperty(entry.getKey(), entry.getValue());
+        }
+        json.add("overlayPerGameSuffix", suffixObj);
+
         json.addProperty(
                 "overlayEnabled",
                 overlayEnabled
@@ -1800,6 +1844,12 @@ public static void reset() {
     overlayApiMode = "partial-player";
     overlaySuffixFormat = "";
     overlayEnabled = true;
+
+    overlayPerGamePrefix.clear();
+    overlayPerGameSuffix.clear();
+    // Do NOT pre-populate all modes with empty strings. Only add entries when
+    // the user explicitly configures a per-game value. If a mode is not in the
+    // map, the global overlayStatName/overlaySuffixFormat is used instead.
 
     backgroundOpacity =
             0.25;
@@ -2568,6 +2618,46 @@ public static int getItemOutlineRgba() {
             itemOutlineColor,
             0xFF19FFFF
     );
+
+}
+
+/**
+ * Detects the current Hypixel gamemode from DiscordRpcManager.currentGame.
+ * Returns one of the PER_GAME_MODES IDs, or null if no match.
+ */
+public static String getCurrentGamemode() {
+    String game = DiscordRpcManager.currentGame;
+    if (game == null || game.isEmpty()) {
+        if (HyTrackConfig.debugLogging && HyTrackConfig.debugKeyEnabled("overlay_debug")) {
+            DebugLog.log(
+                    "overlay_debug",
+                    "getCurrentGamemode: currentGame=null or empty"
+            );
+        }
+        return null;
+    }
+    String gl = game.toLowerCase();
+    String detected = null;
+    if (gl.contains("disasters")) detected = "disasters";
+    else if (gl.contains("arcade")) detected = "arcade_lobby";
+    else if (gl.contains("wool games")) detected = "wool_games_lobby";
+    else if (gl.contains("sheep wars")) detected = "sheep_wars";
+    else if (gl.contains("wool wars")) detected = "wool_wars";
+    else if (gl.contains("capture the wool")) detected = "capture_the_wool";
+    else if (gl.contains("murder mystery") || gl.contains("mm double") || gl.contains("mm classic") || gl.contains("mm assassin") || gl.contains("mm infection")) {
+        if (gl.contains("classic")) detected = "murder_mystery_classic";
+        else if (gl.contains("double")) detected = "murder_mystery_double_up";
+        else if (gl.contains("assassin")) detected = "murder_mystery_assassins";
+        else if (gl.contains("infection")) detected = "murder_mystery_infection";
+        else detected = "murder_mystery_lobby";
+    }
+    if (HyTrackConfig.debugLogging && HyTrackConfig.debugKeyEnabled("overlay_debug")) {
+        DebugLog.log(
+                "overlay_debug",
+                "getCurrentGamemode: currentGame=" + game + " detected=" + detected
+        );
+    }
+    return detected;
 }
 
 }

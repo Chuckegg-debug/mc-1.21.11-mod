@@ -7,13 +7,20 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.util.PlayerInput;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.world.World;
 
+import java.util.ArrayList;
 import java.util.List;
  
 public final class ClutchLogicImpl implements ClutchLogic {
@@ -57,6 +64,7 @@ public final class ClutchLogicImpl implements ClutchLogic {
     private static float aimDurationTicks = Float.NaN;
 
     private static Target lockedTarget = null;
+    private static int placeRetryFrames = 0;
 
     @Override
     public void tick(MinecraftClient client) {
@@ -84,11 +92,21 @@ public final class ClutchLogicImpl implements ClutchLogic {
         float currentYaw = player.getYaw();
         float currentPitch = player.getPitch();
 
-        if (player.isOnGround() || player.isClimbing()) {
+        if (player.isClimbing()) {
             suppressedUntilLanded = false;
             if (mode == Mode.AIMING) {
                 beginReturn(currentYaw, currentPitch);
             }
+            return;
+        }
+
+        if (player.isOnGround()) {
+            suppressedUntilLanded = false;
+            if (mode == Mode.AIMING) {
+                beginReturn(currentYaw, currentPitch);
+            }
+            // Never run trajectory/prediction while grounded: walking toward an
+            // edge would otherwise predict a fall and move the camera.
             return;
         }
 
@@ -121,8 +139,35 @@ public final class ClutchLogicImpl implements ClutchLogic {
         int scanDepth = Math.max(1, HyTrackConfig.clutchAssistScanDepth);
         int predictionTicks = Math.max(0, HyTrackConfig.clutchAssistPredictionTicks);
 
-        if (player.fallDistance < minFallDistance) {
-            DebugLog.log(KEY, "fall too low: %.2f < %.2f".formatted(player.fallDistance, minFallDistance));
+        // Only consider a clutch once the player is genuinely falling. A 1-tick
+        // step off a ledge (vel.y = -0.08) with a pillar in front makes the
+        // 60-tick held-input trajectory hallucinate a deep fall and fire on a
+        // nearby block. Require real downward motion first; a 5+ block fall
+        // still has 3.5+ blocks left to clutch after this threshold.
+        // 2.0 blocks exceeds the ~1.25-block apex of a normal jump, so jumping
+        // near a ledge/pillar can no longer pass this gate on the way down.
+        double confirmFall = Math.min(2.0, minFallDistance * 0.4);
+        if (player.getVelocity().y > -0.7 || player.fallDistance < confirmFall) {
+            DebugLog.log(
+                    KEY,
+                    "not falling yet: fall=%.2f vy=%.2f (need %.2f / -0.7)"
+                            .formatted(player.fallDistance, player.getVelocity().y, confirmFall)
+            );
+            hardReset();
+            return;
+        }
+
+        Trajectory fallPrediction = new Trajectory(world, player, 60);
+        double predictedFallDistance = fallPrediction.maxPredictedFallDistance();
+
+        // Allow a small margin for trajectory rounding (a 4.94 predicted fall
+        // with minFall 5.00 is still a real 5-block drop).
+        if (predictedFallDistance < minFallDistance - 0.5) {
+            DebugLog.log(
+                    KEY,
+                    "predicted fall too low: %.2f < %.2f"
+                            .formatted(predictedFallDistance, minFallDistance)
+            );
             hardReset();
             return;
         }
@@ -159,6 +204,17 @@ public final class ClutchLogicImpl implements ClutchLogic {
         }
 
         if (lockedTarget == null) {
+            // If the crosshair is already on a reachable block surface, the
+            // player is aiming at something specific - do not take the camera.
+            HitResult crosshair = client.crosshairTarget;
+            if (crosshair instanceof BlockHitResult blockHit
+                    && crosshair.getType() == HitResult.Type.BLOCK
+                    && player.getEyePos().distanceTo(blockHit.getPos()) <= placeReach) {
+                DebugLog.log(KEY, "already aiming at an interactable block - skipping");
+                hardReset();
+                return;
+            }
+
             ScanResult scan = findClutchTarget(world, player, scanDepth, maxReach, placeReach, predictionTicks);
             Target target = scan.target;
             if (target == null) {
@@ -187,6 +243,18 @@ public final class ClutchLogicImpl implements ClutchLogic {
             } else {
                 toYaw = currentYaw;
                 toPitch = pitchToPoint(scan.enterEye, target.aimPoint);
+            }
+
+            if (toPitch < 45.0f) {
+                // A near-horizontal aim means the target face is level with the
+                // eye (e.g. a block right in front), not something to clutch on.
+                DebugLog.log(
+                        KEY,
+                        "target pitch too shallow (%.1f) - skipping %s"
+                                .formatted(toPitch, target.solid)
+                );
+                hardReset();
+                return;
             }
 
             fromYaw = currentYaw;
@@ -251,6 +319,11 @@ public final class ClutchLogicImpl implements ClutchLogic {
             return;
         }
 
+        if (placeRetryFrames > 0) {
+            placeRetryFrames--;
+        }
+        tryAutoPlace(client, player);
+
         if (viewMovedByPlayer(player.getYaw(), player.getPitch())) {
             DebugLog.log(
                     KEY,
@@ -274,13 +347,16 @@ public final class ClutchLogicImpl implements ClutchLogic {
             if (t != null && isSideFace(t)) {
                 AimSolution aim = calculateSideFaceAim(t, player.getEyePos(),
                         player.getBlockInteractionRange());
-                if (aim.valid) {
+                if (aim.valid && aim.pitch >= 45.0f) {
                     applyLikeMouse(player, aim.yaw, aim.pitch);
                     return;
                 }
             } else if (t != null) {
-                applyLikeMouse(player, player.getYaw(), pitchToPoint(player.getEyePos(), t.aimPoint));
-                return;
+                float p = pitchToPoint(player.getEyePos(), t.aimPoint);
+                if (p >= 45.0f) {
+                    applyLikeMouse(player, player.getYaw(), p);
+                    return;
+                }
             }
             // Before the face enters reach, let the normal easing finish its
             // pre-aim. Once it enters reach this branch takes over.
@@ -390,6 +466,71 @@ public final class ClutchLogicImpl implements ClutchLogic {
         return testMode;
     }
 
+    /**
+     * Places immediately once the game's own crosshair raycast lands on our
+     * locked face. Uses ClientPlayerInteractionManager.interactBlock, which
+     * sends the placement packet directly and bypasses itemUseCooldown (the
+     * fastplace delay), so held right-click cannot miss the reach window.
+     */
+    private static void tryAutoPlace(MinecraftClient client, PlayerEntity player) {
+        if (testMode || mode != Mode.AIMING || lockedTarget == null || placeRetryFrames > 0) {
+            return;
+        }
+        Target target = lockedTarget;
+        if (!client.world.getBlockState(target.placePos).isAir() || !isHoldingPlaceableBlock(player)) {
+            return;
+        }
+        HitResult hit = client.crosshairTarget;
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) {
+            return;
+        }
+        Direction side = faceDirection(target.face);
+        if (side == null
+                || !blockHit.getBlockPos().equals(target.solid)
+                || blockHit.getSide() != side) {
+            return;
+        }
+        Hand hand = isBlockItem(player.getMainHandStack()) ? Hand.MAIN_HAND : Hand.OFF_HAND;
+
+        // Sneaking makes shouldCancelInteraction() return true, so
+        // interactBlockInternal returns PASS without placing anything. Sneaking
+        // is normal when approaching an edge, so clear the sneak flag only for
+        // this call and restore it immediately afterwards.
+        PlayerInput input = client.player.input.playerInput;
+        ActionResult result;
+        if (input.sneak()) {
+            client.player.input.playerInput = new PlayerInput(
+                    input.forward(), input.backward(), input.left(), input.right(),
+                    input.jump(), false, input.sprint()
+            );
+        }
+        try {
+            result = client.interactionManager.interactBlock(client.player, hand, blockHit);
+        } finally {
+            if (input.sneak()) {
+                client.player.input.playerInput = input;
+            }
+        }
+
+        placeRetryFrames = 2;
+        DebugLog.log(
+                KEY_PLACED,
+                "auto-placed into %s via %s face (hand=%s result=%s)"
+                        .formatted(target.placePos, target.face, hand, result)
+        );
+    }
+
+    private static Direction faceDirection(String face) {
+        return switch (face) {
+            case "top" -> Direction.UP;
+            case "+X" -> Direction.EAST;
+            case "-X" -> Direction.WEST;
+            case "+Z" -> Direction.SOUTH;
+            case "-Z" -> Direction.NORTH;
+            default -> null;
+        };
+    }
+
     private static void beginReturn(float yaw, float pitch) {
         mode = Mode.RETURNING;
         fromYaw = yaw;
@@ -462,14 +603,21 @@ public final class ClutchLogicImpl implements ClutchLogic {
                     }
                     solid++;
 
-                    Target candidate = facingPlayerTarget(world, solidPos, focus);
+                    // Check against the column the trajectory predicts we will
+                    // be in when we actually reach THIS block's height, not a
+                    // fixed 4-tick-ahead column (wrong for deep targets where
+                    // horizontal drift keeps accumulating).
+                    double landTicks = timeToReachFeetY(trajectory, solidPos.getY() + 1.0);
+                    BlockPos landingBlock = BlockPos.ofFloored(trajectory.positionAt(landTicks));
+
+                    Target candidate = facingPlayerTarget(world, solidPos, landingBlock);
                     if (candidate == null) {
                         continue;
                     }
                     airFacing++;
 
-                    if (candidate.placePos.getX() != focus.getX() ||
-                            candidate.placePos.getZ() != focus.getZ()) {
+                    if (candidate.placePos.getX() != landingBlock.getX() ||
+                            candidate.placePos.getZ() != landingBlock.getZ()) {
                         offColumn++;
                         continue;
                     }
@@ -625,6 +773,17 @@ public final class ClutchLogicImpl implements ClutchLogic {
         return 60.0;
     }
 
+    /** First t (ticks) at which the predicted feet fall to targetFeetY. */
+    private static double timeToReachFeetY(Trajectory trajectory, double targetFeetY) {
+        for (int i = 0; i <= 600; i++) {
+            double t = i * 0.1;
+            if (trajectory.positionAt(t).y <= targetFeetY) {
+                return t;
+            }
+        }
+        return 60.0;
+    }
+
     /** First t (ticks) at which the falling eye is within reach of the face. */
     private static double timeToEnterReach(
             Trajectory trajectory, double eyeHeight, Vec3d aimPoint, double reach
@@ -648,82 +807,249 @@ public final class ClutchLogicImpl implements ClutchLogic {
      */
     private static final class Trajectory {
         private static final int MAX_TICKS = 60;
+        private static final double SUPPORT_DEPTH = 0.0625;
+        private static final double SUPPORT_EPSILON = 1.0e-4;
+
         private final Vec3d[] positions = new Vec3d[MAX_TICKS + 1];
+        private final double[] fallDistances = new double[MAX_TICKS + 1];
 
         Trajectory(World world, PlayerEntity player, int ticks) {
             Vec3d position = player.getEntityPos();
             Vec3d velocity = player.getVelocity();
             Box box = player.getBoundingBox();
-            positions[0] = position;
 
-            // Vanilla's ordinary-player off-ground movement speed is 0.02F.
-            // These fields already include the client-side input speed factors.
-            Vec3d input = new Vec3d(player.sidewaysSpeed, 0.0, player.forwardSpeed);
+            positions[0] = position;
+            fallDistances[0] = 0.0;
+
+            Vec3d input = new Vec3d(
+                    player.sidewaysSpeed,
+                    0.0,
+                    player.forwardSpeed
+            );
+
             if (input.lengthSquared() > 1.0) {
                 input = input.normalize();
             }
-            input = input.multiply(0.02F);
 
             double yaw = Math.toRadians(player.getYaw());
             double sin = Math.sin(yaw);
             double cos = Math.cos(yaw);
-            Vec3d acceleration = new Vec3d(
+
+            Vec3d rotatedInput = new Vec3d(
                     input.x * cos - input.z * sin,
                     0.0,
                     input.z * cos + input.x * sin
             );
 
-            int count = Math.min(ticks, MAX_TICKS);
+            Vec3d airAcceleration = rotatedInput.multiply(0.02F);
+
+            // Actual collision support is authoritative. isOnGround() can
+            // become false near edges even while the bounding box is supported.
+            boolean grounded = velocity.y <= 0.0
+                    && hasSupport(world, player, box);
+
+            // For airborne starts, include any remaining upward travel.
+            // For grounded starts, begin measuring once support is lost.
+            double highestY = grounded ? Double.NaN : position.y;
+            double maximumFall = 0.0;
+
+            int count = Math.min(Math.max(0, ticks), MAX_TICKS);
+
             for (int tick = 1; tick <= count; tick++) {
-                // LivingEntity.updateVelocity adds the input acceleration
-                // before moving the entity.
-                velocity = velocity.add(acceleration);
+                boolean landedThisTick = false;
 
-                Vec3d requestedMovement = velocity;
-                List<VoxelShape> collisions = world.getEntityCollisions(
-                        player, box.stretch(requestedMovement));
-                Vec3d actualMovement = Entity.adjustMovementForCollisions(
-                        player, requestedMovement, box, world, collisions);
+                if (grounded) {
+                    BlockPos below = BlockPos.ofFloored(
+                            position.x,
+                            box.minY - 0.5000001,
+                            position.z
+                    );
 
-                position = position.add(actualMovement);
-                box = box.offset(actualMovement);
+                    float slipperiness = world.getBlockState(below)
+                            .getBlock()
+                            .getSlipperiness();
 
-                // Entity.move cancels velocity on axes blocked by collision.
-                if (actualMovement.x != requestedMovement.x) {
-                    velocity = velocity.withAxis(Direction.Axis.X, 0.0);
-                }
-                if (actualMovement.y != requestedMovement.y) {
-                    velocity = velocity.withAxis(Direction.Axis.Y, 0.0);
-                }
-                if (actualMovement.z != requestedMovement.z) {
-                    velocity = velocity.withAxis(Direction.Axis.Z, 0.0);
-                }
+                    double movementSpeed = player.getMovementSpeed();
+                    velocity = velocity.add(rotatedInput.multiply(movementSpeed));
 
-                // LivingEntity.travelMidAir applies gravity after movement.
-                if (player.hasStatusEffect(StatusEffects.LEVITATION)) {
-                    int amplifier = player.getStatusEffect(StatusEffects.LEVITATION).getAmplifier();
-                    velocity = velocity.add(0.0,
-                            (0.05 * (amplifier + 1) - velocity.y) * 0.2, 0.0);
-                } else {
-                    double gravity = player.getFinalGravity();
-                    if (velocity.y <= 0.0 && player.hasStatusEffect(StatusEffects.SLOW_FALLING)) {
-                        gravity = Math.min(gravity, 0.01);
+                    Vec3d requestedMovement = velocity;
+                    Box sweptBox = box.stretch(requestedMovement);
+
+                    List<VoxelShape> collisions = collectCollisions(
+                            world, player, sweptBox
+                    );
+
+                    Vec3d actualMovement = Entity.adjustMovementForCollisions(
+                            player, requestedMovement, box, world, collisions
+                    );
+
+                    position = position.add(actualMovement);
+                    box = box.offset(actualMovement);
+
+                    if (actualMovement.x != requestedMovement.x) {
+                        velocity = velocity.withAxis(Direction.Axis.X, 0.0);
                     }
-                    velocity = velocity.add(0.0, -gravity, 0.0);
+                    if (actualMovement.y != requestedMovement.y) {
+                        velocity = velocity.withAxis(Direction.Axis.Y, 0.0);
+                    }
+                    if (actualMovement.z != requestedMovement.z) {
+                        velocity = velocity.withAxis(Direction.Axis.Z, 0.0);
+                    }
+
+                    double groundDrag = slipperiness * 0.91;
+                    velocity = new Vec3d(
+                            velocity.x * groundDrag,
+                            velocity.y,
+                            velocity.z * groundDrag
+                    );
+
+                    // The instant support is lost becomes the start of the
+                    // airborne prediction. Positive vertical velocity is
+                    // handled by the airborne simulation from this point.
+                    if (velocity.y > 0.0 || !hasSupport(world, player, box)) {
+                        grounded = false;
+                        highestY = position.y;
+                    }
+                } else {
+                    velocity = velocity.add(airAcceleration);
+
+                    Vec3d requestedMovement = velocity;
+                    Box sweptBox = box.stretch(requestedMovement);
+
+                    List<VoxelShape> collisions = collectCollisions(
+                            world, player, sweptBox
+                    );
+
+                    Vec3d actualMovement = Entity.adjustMovementForCollisions(
+                            player, requestedMovement, box, world, collisions
+                    );
+
+                    position = position.add(actualMovement);
+                    box = box.offset(actualMovement);
+
+                    if (actualMovement.x != requestedMovement.x) {
+                        velocity = velocity.withAxis(Direction.Axis.X, 0.0);
+                    }
+                    if (actualMovement.y != requestedMovement.y) {
+                        velocity = velocity.withAxis(Direction.Axis.Y, 0.0);
+
+                        if (requestedMovement.y < 0.0 &&
+                                hasSupport(world, player, box)) {
+                            landedThisTick = true;
+                        }
+                    }
+                    if (actualMovement.z != requestedMovement.z) {
+                        velocity = velocity.withAxis(Direction.Axis.Z, 0.0);
+                    }
+
+                    if (player.hasStatusEffect(StatusEffects.LEVITATION)) {
+                        int amplifier = player.getStatusEffect(StatusEffects.LEVITATION)
+                                .getAmplifier();
+
+                        velocity = velocity.add(
+                                0.0,
+                                (0.05 * (amplifier + 1) - velocity.y) * 0.2,
+                                0.0
+                        );
+                    } else {
+                        double gravity = player.getFinalGravity();
+
+                        if (velocity.y <= 0.0 &&
+                                player.hasStatusEffect(StatusEffects.SLOW_FALLING)) {
+                            gravity = Math.min(gravity, 0.01);
+                        }
+
+                        velocity = velocity.add(0.0, -gravity, 0.0);
+                    }
+
+                    velocity = new Vec3d(
+                            velocity.x * 0.91,
+                            velocity.y * 0.98,
+                            velocity.z * 0.91
+                    );
+
+                    if (landedThisTick) {
+                        grounded = true;
+                        velocity = velocity.withAxis(Direction.Axis.Y, 0.0);
+                    }
                 }
 
-                // Normal player airborne drag: 0.91 horizontally, 0.98 vertically.
-                velocity = new Vec3d(
-                        velocity.x * 0.91,
-                        velocity.y * 0.98,
-                        velocity.z * 0.91
-                );
+                if (!grounded) {
+                    // Track the apex, not the departure height. This means
+                    // upward knockback is included before measuring the fall.
+                    highestY = Math.max(highestY, position.y);
+                    maximumFall = Math.max(
+                            maximumFall,
+                            highestY - position.y
+                    );
+                }
+
                 positions[tick] = position;
+                fallDistances[tick] = maximumFall;
             }
 
             for (int tick = count + 1; tick <= MAX_TICKS; tick++) {
                 positions[tick] = position;
+                fallDistances[tick] = maximumFall;
             }
+        }
+
+        private static List<VoxelShape> collectCollisions(
+                World world, PlayerEntity player, Box sweptBox
+        ) {
+            List<VoxelShape> collisions = new ArrayList<>(
+                    world.getEntityCollisions(player, sweptBox)
+            );
+
+            for (VoxelShape shape : world.getBlockCollisions(player, sweptBox)) {
+                collisions.add(shape);
+            }
+
+            return collisions;
+        }
+
+        private static boolean hasSupport(
+                World world, PlayerEntity player, Box playerBox
+        ) {
+            double feetY = playerBox.minY;
+
+            Box supportBox = new Box(
+                    playerBox.minX,
+                    feetY - SUPPORT_DEPTH,
+                    playerBox.minZ,
+                    playerBox.maxX,
+                    feetY + SUPPORT_EPSILON,
+                    playerBox.maxZ
+            );
+
+            for (VoxelShape shape : world.getBlockCollisions(player, supportBox)) {
+                for (Box collisionBox : shape.getBoundingBoxes()) {
+                    boolean overlapsX = collisionBox.maxX > playerBox.minX
+                            && collisionBox.minX < playerBox.maxX;
+                    boolean overlapsZ = collisionBox.maxZ > playerBox.minZ
+                            && collisionBox.minZ < playerBox.maxZ;
+
+                    boolean topNearFeet =
+                            collisionBox.maxY <= feetY + SUPPORT_EPSILON
+                            && collisionBox.maxY >= feetY - SUPPORT_DEPTH;
+
+                    if (overlapsX && overlapsZ && topNearFeet) {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        double maxPredictedFallDistance() {
+            double maximum = 0.0;
+
+            for (double distance : fallDistances) {
+                maximum = Math.max(maximum, distance);
+            }
+
+            return maximum;
         }
 
         Vec3d positionAt(double ticks) {
@@ -731,7 +1057,11 @@ public final class ClutchLogicImpl implements ClutchLogic {
             int wholeTicks = (int) Math.floor(clamped);
             int nextTick = Math.min(MAX_TICKS, wholeTicks + 1);
             double fraction = clamped - wholeTicks;
-            return positions[wholeTicks].lerp(positions[nextTick], fraction);
+
+            return positions[wholeTicks].lerp(
+                    positions[nextTick],
+                    fraction
+            );
         }
 
         Vec3d eyeAt(double ticks, double eyeHeight) {
@@ -830,6 +1160,7 @@ public final class ClutchLogicImpl implements ClutchLogic {
         progress = 0.0f;
         aimDurationTicks = Float.NaN;
         lockedTarget = null;
+        placeRetryFrames = 0;
     }
 
     @Override
